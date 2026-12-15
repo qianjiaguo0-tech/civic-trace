@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Civic Trace · 政务热线协同研判</title>
+<link href="/style.css" rel="stylesheet"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+<rect width="36" height="36" rx="11" fill="#36dcc0"/><path d="M24 9H14L8 18L14 27H24M14 18H28" stroke="#102d37" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="18" r="3.5" fill="#102d37"/></svg>Civic Trace</div>
+<span class="bar"></span><span>12345 热线协同研判</span><div class="spacer"></div>
+<button id="bench">检索评测</button><a href="/docs" target="_blank" rel="noopener">API 文档 ↗</a>
+</nav></header>
+<main>
+<div class="intro"><div><small>CASE REVIEW &nbsp; / &nbsp; 01</small>
+<h1>工单研判工作台</h1></div><div id="meta"></div></div>
+<div class="layout">
+<section class="left">
+<div class="row"><h2>工单信息</h2><button id="reset">重置</button></div>
+<div id="samples"></div>
+<form id="form">
+<label>诉求描述<textarea name="text" required maxlength="800" minlength="2"></textarea></label>
+<div class="pair"><label>事发辖区<select name="district"></select></label><label>受理日期<input type="date" name="date" required></label></div>
+<div class="pair"><label>原承办部门<select name="department"></select></label><label>退单次数<input type="number" min="0" max="99" name="returns" required></label></div>
+<label>退单理由<textarea name="reason" maxlength="240" placeholder="首次派单可留空"></textarea></label>
+<button id="submit" type="submit">开始研判 <span>→</span></button>
+</form>
+<p class="notice">仅供合成数据演示。请勿输入真实姓名、电话或工单内容。</p>
+</section>
+<div aria-live="polite" id="result"></div>
+</div>
+<footer>虚构政策与部门 · 结果仅供技术演示，不作为实际派单依据</footer>
+</main>
+<dialog id="metrics"><div class="row"><h2>检索评测</h2><button id="close">关闭 ×</button></div><div id="report"></div></dialog>
+</body></html>

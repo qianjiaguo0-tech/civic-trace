@@ -1,0 +1,38 @@
+{
+  "queries": 32,
+  "candidate_cutoff": 24,
+  "encoder": "LSA",
+  "ranker": "pairwise",
+  "scores": {
+    "bm25": {
+      "Recall@1": 0.0625,
+      "Recall@5": 0.3125,
+      "Recall@10": 0.5625,
+      "MRR": 0.1847
+    },
+    "dense": {
+      "Recall@1": 0.0625,
+      "Recall@5": 0.375,
+      "Recall@10": 0.7188,
+      "MRR": 0.2325
+    },
+    "rrf": {
+      "Recall@1": 0.0625,
+      "Recall@5": 0.375,
+      "Recall@10": 0.6562,
+      "MRR": 0.2099
+    },
+    "rewrite": {
+      "Recall@1": 0.0,
+      "Recall@5": 0.875,
+      "Recall@10": 0.9062,
+      "MRR": 0.3782
+    },
+    "rank": {
+      "Recall@1": 0.875,
+      "Recall@5": 0.9375,
+      "Recall@10": 1.0,
+      "MRR": 0.9006
+    }
+  }
+}
