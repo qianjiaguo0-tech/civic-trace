@@ -85,13 +85,15 @@ def test_apis():
     meta = client.get("/api/shanghai/demo").raise_for_status().json()
     assert len(meta["districts"]) == 16 and meta["office_count"] == 112
     for i in range(len(meta["examples"])):
-        body = (
-            client.post("/api/shanghai/analyze", json=sample(i))
-            .raise_for_status()
-            .json()
-        )
+        case = meta["examples"][i].copy()
+        label = case.pop("label")
+        body = client.post("/api/shanghai/analyze", json=case).raise_for_status().json()
         r = Result.model_validate(body)
-        assert r.manual == (i >= 7)
+        if label == "口语来电":
+            assert r.intent.method in {"bge-qwen", "abstain"}
+            assert r.manual or r.department == "杨浦区生态环境局"
+        else:
+            assert r.manual == (i >= 7)
         if i == 3:
             assert "生态环境局" in r.department and "绿化和市容管理局" in r.department
     for bad in (

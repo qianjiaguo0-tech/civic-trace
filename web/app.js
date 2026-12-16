@@ -19,7 +19,7 @@ function citeShanghai(d,round){
     (d.context ? '<details><summary>'+ (d.original?'展开原文条款':'查看同一文件的已收录摘要')+'</summary>'+
       (d.child_id?'<div class="sub">命中片段 '+safe(d.child_id)+'</div>':'')+
       '<p>'+safe(d.context)+'</p></details>':'')+
-    sourceLink(d.url,'查看官方出处')+'</article>';
+    sourceLink(d.url,'查看官方出处')+(d.pdf_url?'　'+sourceLink(d.pdf_url,'核验原文 PDF'):'')+'</article>';
 }
 function directory(){
   const selected=form.elements.district.value;
@@ -90,7 +90,9 @@ function traceItem(t,i,rounds){
 }
 function render(r) {
   const answer = '<section class="hero"><div class="row"><span class="sub">'+(sh?"建议核实方向":"建议承办部门")+'</span><strong class="badge '+(r.manual?"warn":"")+'">'+
-    safe(r.verdict)+'</strong></div><h2>'+safe(r.department||"暂不推荐")+'</h2><p>'+safe(r.explanation)+'</p></section>';
+    safe(r.verdict)+'</strong></div><h2>'+safe(r.department||"暂不推荐")+'</h2><p>'+safe(r.explanation)+'</p>'+
+    (sh&&r.intent?'<p class="sub" style="margin-top:12px">'+safe(({rules:'规则识别',abstain:'信息待核实','bge-qwen':'BGE-M3 与 Qwen3 联合识别'})[r.intent.method])+
+    (r.intent.span?'　·　原话「'+safe(r.intent.span)+'」':'')+'</p>':'')+'</section>';
   const flow = '<div class="steps">'+r.trace.map((t,i)=>'<div class="step'+(t.round>1?" extra":"")+'"><span>'+(i+1)+'</span>'+safe(t.node)+'</div>').join('<b class="arrow">›</b>')+'</div>';
   const tabs=["依据溯源 · "+r.citations.length,"候选排序","执行记录 · "+r.attempts+" 轮"];
   const sourceRound=new Map();
@@ -104,6 +106,7 @@ function render(r) {
     body||hint("暂无可共同支持判责的条款和清单，请先补充信息。"),
     r.attempts ? hint("首轮查询　"+r.query)+(r.ranking.length ? table(["证据 ID","BM25","向量","RRF",sh?"综合分":"精排"],r.ranking.map(d=>[d.id,d.bm25,d.dense,d.rrf,d.score]))+
       hint(sh?"BM25 和向量列为名次，原问和扩词各自召回，加权 RRF 融合后精排。取前五条核对，缺项时回溯相关文件并重检。":"首轮最多展示 10 条，前 5 条用于职责匹配。补查结果见执行记录。BM25 和向量列为名次，精排分数不代表概率。") : hint("没有适用的候选条款。")) : hint("未触发检索。"),
+    (sh&&r.intent ? hint(r.intent.note+(r.intent.similarity==null?"":"　语义相似度 "+safe(r.intent.similarity)+"，不代表准确率。")):"")+
     hint("检索轮数　"+r.attempts+"　·　"+(r.manual?"需人工复核":"建议供坐席核实"))+
     r.trace.map((t,i)=>traceItem(t,i,r.rounds)).join("")
   ];

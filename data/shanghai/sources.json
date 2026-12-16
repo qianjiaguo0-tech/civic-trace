@@ -1,0 +1,14 @@
+{
+  "HOME4": {
+    "url": "https://static.shcn.gov.cn/cncms/2024/01/08/6bb70b03-bbcd-4cf5-b413-42d13561d2f0.pdf",
+    "sha256": "7045039e867059777ce955eb054d71fc6b0a3e3a660f251a500ea3d48fb5f304"
+  },
+  "PAY11": {
+    "url": "https://xzfg.moj.gov.cn/law/download?LawID=128&t=1794542833478&type=pdf",
+    "sha256": "d96b2f303d0c4215aa235055f3496f676df41525f6d9425ef02b129ba9334ad2"
+  },
+  "SHOP3": {
+    "url": "https://www.jingyuan.gov.cn/cms_files/filemanager/947189616/attach/20263/4f8abef090cc455e8d4b344e6fd2b7e0.pdf?fileName=%E5%B8%82%E5%9C%BA%E7%9B%91%E7%9D%A3%E7%AE%A1%E7%90%86%E6%8A%95%E8%AF%89%E4%B8%BE%E6%8A%A5%E5%A4%84%E7%90%86%E5%8A%9E%E6%B3%95.pdf",
+    "sha256": "7b0837e32d519edb2d5099d07a5d220f32dc16130f37c20df9859956b020f49c"
+  }
+}

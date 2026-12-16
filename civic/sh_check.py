@@ -7,9 +7,9 @@ from .sh_eval import engine, retrieve, score
 from .sh_kb import DATA, DISTRICTS
 
 
-def check():
+def check(name="challenge"):
     idx, graph = engine()
-    cases = json.loads((DATA / "challenge.json").read_text(encoding="utf8"))
+    cases = json.loads((DATA / f"{name}.json").read_text(encoding="utf8"))
     details = []
     for row in cases:
         code = DISTRICTS[row["district"]].code
@@ -30,7 +30,7 @@ def check():
     print(result)
     folder = ROOT / "artifacts" / idx.profile
     folder.mkdir(exist_ok=True, parents=True)
-    (folder / "challenge.json").write_text(
+    (folder / f"{name}.json").write_text(
         json.dumps(
             {"report": result, "records": details}, ensure_ascii=False, indent=2
         ),
@@ -39,4 +39,8 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--set", choices=["challenge", "holdout"], default="challenge")
+    check(parser.parse_args().set)

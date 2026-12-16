@@ -22,15 +22,18 @@
 
 ## PostgreSQL 与 BGE-M3 模式
 
-[检索设计、启动与实测](docs/retrieval.md) · [原回归集结果](docs/results/pg-bge.json) · [新增题结果](docs/results/challenge.json)
+[检索设计、启动与实测](docs/retrieval.md) · [回归集结果](docs/results/semantic.json) · [冻结后测试](docs/results/holdout.json)
 
-在 Windows 上启动 Docker Desktop 和 Ollama，使用项目虚拟环境执行。服务仅在本机使用，数据库密码保存在不纳入 Git 的 .env 中。
+在 Windows 上启动 Docker Desktop 和 Ollama，建议在 Python 3.10 或 3.11 虚拟环境执行。服务仅在本机使用，数据库密码保存在不纳入 Git 的 .env 中。
 
 ```powershell
 python -m pip install -r requirements-shanghai.txt
 ollama pull bge-m3
+ollama pull qwen3:4b
 .\scripts\shanghai.ps1 -FetchPdf
 ```
+
+选择「口语来电」可以看到 BGE-M3、Qwen3 和原话核验如何处理规则未识别的工单。数据库版默认使用基于冻结向量训练的神经排序网络。当前 42 条可检索记录中，8 条有完整条文，其他 34 条提供摘要或文件索引。
 
 脚本拉起 PostgreSQL 16，准备 pgvector 数据与向量，启动 8756 工作台。首次 PDF 下载失败时可去掉 -FetchPdf 运行摘要版。界面会显示实际后端。前五条用于初次职责核验。展开证据卡片可检查对应原文条款或同文件摘要。
 
@@ -61,7 +64,7 @@ docker build -t civic-trace .
 docker run --rm -p 127.0.0.1:8756:8000 civic-trace
 ```
 
-运行 `python -m civic.preview`，可将十张上海样例的实际结果导出到 `artifacts/preview.html`，方便无服务环境下展示。离线文件只支持样例回放。
+运行 `python -m civic.preview`，可将当前模式的上海样例的实际结果导出到 `artifacts/preview.html`，方便无服务环境下展示。离线文件只支持样例回放。
 
 ## 虚构数据实验与训练
 

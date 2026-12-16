@@ -23,6 +23,7 @@ def retrieve(row, graph):
     state = graph.invoke({"ticket": ticket})
     result = state["result"]
     return {
+        "intent": result.intent.model_dump(),
         "rounds": result.attempts,
         "graph_hits": list(state["hits"]),
         "manual": result.manual,

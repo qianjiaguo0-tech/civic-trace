@@ -11,9 +11,10 @@ from urllib.parse import urlparse
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from . import sh_rank
+from . import sh_rank, sh_semantic
 from .corpus import ROOT, Ticket
 from .search import HybridIndex
+from .sh_intent import IntentResolver
 from .sh_store import PgBGE, chunks, parent, read_articles
 
 DATA = ROOT / "data/shanghai"
@@ -62,6 +63,7 @@ class School(Source, Clause):
 class Evidence(Source, Clause):
     scope: str
     kind: Literal["policy", "district", "directory", "procedure"]
+    pdf_url: str | None = None
     valid_from: date | None = None
     valid_until: date | None = None
     department: str | None = None
@@ -276,6 +278,11 @@ class ShanghaiIndex:
             docs = self.store.docs
             self.articles = self.store.articles
             self.offices = {(d.scope, d.role): d for d in docs if d.kind == "directory"}
+        self.resolver = (
+            IntentResolver(self.store, self.issues)
+            if self.store and os.getenv("CIVIC_SH_INTENT", "auto") != "rules"
+            else None
+        )
         self.by_id = {d.id: d for d in docs}
         self.docs = [d for d in docs if d.kind != "directory"]
         self.parts = self.store.parts if self.store else chunks(docs, {})
@@ -289,6 +296,9 @@ class ShanghaiIndex:
             else ("Transformer" if self.local.encoder else "LSA")
         )
         self.weights = np.asarray(read("ranker")["weights"])
+        self.semantic = None
+        if self.store and os.getenv("CIVIC_SH_RANK", "semantic") == "semantic":
+            self.semantic = read("semantic_ranker")
         self.cross = None
         if model := os.getenv("CIVIC_SH_CROSS"):
             from .neural import CrossScorer
@@ -299,7 +309,10 @@ class ShanghaiIndex:
         return {
             "storage": "PostgreSQL + pgvector" if self.store else "JSON + RAM",
             "encoder": self.encoder,
-            "ranker": "Cross-Encoder" if self.cross else "Shanghai Pairwise",
+            "intent_parser": "规则 + BGE-M3 + Qwen3" if self.resolver else "规则",
+            "ranker": "Cross-Encoder"
+            if self.cross
+            else ("BGE + MLP" if self.semantic else "Shanghai Pairwise"),
             "snapshot_id": self.store.version if self.store else "offline",
             "chunks": len(self.parts),
             "originals": len(self.articles),
@@ -410,6 +423,17 @@ class ShanghaiIndex:
             float(sh_rank.features(rewritten, docs[k], region, day) @ self.weights)
             for k in keys
         ]
+        if self.semantic:
+            # Same summary embedding used by training. Long raw spans affect recall only.
+            x = np.asarray(
+                [
+                    sh_semantic.inputs(
+                        rewritten, docs[k], region, day, dense[-1].get(k + ":0", 0)
+                    )
+                    for k in keys
+                ]
+            )
+            rerank = sh_semantic.score(x, self.semantic)
         if self.cross:
             rerank = self.cross(
                 [

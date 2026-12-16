@@ -9,6 +9,7 @@ from fastapi import APIRouter, HTTPException, Query
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel
 
+from .sh_intent import IntentAudit, interpret
 from .sh_kb import (
     DISTRICTS,
     PROCEDURE,
@@ -45,6 +46,7 @@ class Event(BaseModel):
 
 
 class Result(BaseModel):
+    intent: IntentAudit
     district_code: str
     topics: list[str]
     department: str
@@ -62,6 +64,7 @@ class Result(BaseModel):
 
 
 class State(TypedDict, total=False):
+    intent: IntentAudit
     ticket: ShanghaiTicket
     issues: list[Issue]
     gaps: list[str]
@@ -78,7 +81,7 @@ class State(TypedDict, total=False):
 
 def guard(index, t, issues):
     problems = []
-    s = clean(t.text)
+    s = clean(t.text).replace("二〇二六年", "2026年").replace("二零二六年", "2026年")
     if not index.covered(t.date):
         problems.append(
             f"受理日期超出已核对窗口 {index.register.window_start} 至 {index.register.snapshot}，请核实对应版本。"
@@ -103,7 +106,7 @@ def guard(index, t, issues):
     ):
         problems.append("涉及其他辖区或特殊管理区域，请先核实管辖范围和授权。")
     if re.search(
-        r"并没有|不曾|未发生|并无|已无|不再|不是|并非|没有.{0,6}(油烟|欠薪|拖欠|垃圾|噪声)|不涉及|已解决|无需|不要投诉|非本区|辟谣|撤诉|同时|另外|以及|还要投诉|还反映|还有|另有|火灾|爆炸|受伤|被困|急救|人身危险",
+        r"并没有|不曾|未发生|并无|已无|不再|(?<!是)不是|并非|没有.{0,6}(油烟|欠薪|拖欠|垃圾|噪声)|不涉及|已解决|无需|不要投诉|非本区|辟谣|撤诉|同时|另外|以及|还要投诉|还反映|还有|另有|火灾|爆炸|受伤|被困|急救|人身危险",
         s,
     ):
         problems.append("存在否定、复杂诉求或紧急线索，请人工核实原意及处置优先级。")
@@ -144,10 +147,11 @@ def references(s):
 def build(index):
     def parse(s):
         t = s["ticket"]
-        issues = index.detect(t.text)
+        issues, audit = interpret(index, t.text)
         gaps = guard(index, t, issues)
-        query = t.text
+        query = t.text if audit.method != "bge-qwen" else f"{t.text} {issues[0].title}"
         return {
+            "intent": audit,
             "issues": issues,
             "query": query,
             "gaps": gaps,
@@ -159,7 +163,9 @@ def build(index):
                 Event(
                     node="诉求解析",
                     detail=f"{t.district} · {t.basis} · "
-                    + ("、".join(i.title for i in issues) or "待确认"),
+                    + ("、".join(i.title for i in issues) or "待确认")
+                    + " · "
+                    + audit.note,
                 )
             ],
         }
@@ -314,6 +320,7 @@ def build(index):
         message = (s["issues"][0].tip if office else "") + "".join(gaps)
         trace = s["trace"] + [Event(node="综合判责", detail=message)]
         result = Result(
+            intent=s["intent"],
             district_code=DISTRICTS[t.district].code,
             topics=[i.title for i in s["issues"]],
             department=office.department if office else "",
@@ -362,7 +369,7 @@ def demo():
     return {
         **idx.register.model_dump(mode="json"),
         "regions": list(DISTRICTS),
-        "examples": read("examples"),
+        "examples": read("examples") + ([read("voice")] if idx.resolver else []),
         "count": len(idx.docs),
         "office_count": len(idx.offices),
         **idx.status(),

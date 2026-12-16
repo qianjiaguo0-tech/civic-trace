@@ -1,0 +1,197 @@
+[
+  {
+    "topic": "fumes",
+    "style": "冻结后",
+    "district": "长宁区",
+    "text": "楼下烤串店把油烟都吹到我家了，孩子都不敢开窗，投诉该找哪里",
+    "main": "AIR18",
+    "gold": [
+      "AIR4",
+      "AIR9",
+      "AIR18",
+      "AIR16"
+    ]
+  },
+  {
+    "topic": "site",
+    "style": "冻结后",
+    "district": "静安区",
+    "text": "我想在临街的门面开个小饭铺做盖浇饭，怎么知道这个地方能不能开",
+    "main": "AIR7",
+    "gold": [
+      "AIR4",
+      "AIR7"
+    ]
+  },
+  {
+    "topic": "night",
+    "style": "冻结后",
+    "district": "普陀区",
+    "text": "房建项目要干到后半夜，管理人员在哪里申请夜间施工证明",
+    "main": "NIGHT3",
+    "gold": [
+      "NIGHT3",
+      "NIGHT12"
+    ]
+  },
+  {
+    "topic": "noise",
+    "style": "冻结后",
+    "district": "虹口区",
+    "text": "家门口道路半夜修路切割水泥的声音特别响，找谁管",
+    "main": "NIGHT13",
+    "gold": [
+      "NIGHT13"
+    ]
+  },
+  {
+    "topic": "collection",
+    "style": "冻结后",
+    "district": "杨浦区",
+    "text": "清运生活垃圾时把分拣过的厨余又装到其他垃圾里面，能不能管一管",
+    "main": "WASTE11",
+    "gold": [
+      "WASTE3",
+      "WASTE11",
+      "WASTE23"
+    ]
+  },
+  {
+    "topic": "street",
+    "style": "冻结后",
+    "district": "闵行区",
+    "text": "路边有人扔了很多家用垃圾，没人承认是自己的，我想请人收走",
+    "main": "WASTE21",
+    "gold": [
+      "WASTE3",
+      "WASTE21"
+    ]
+  },
+  {
+    "topic": "care",
+    "style": "冻结后",
+    "district": "宝山区",
+    "text": "新办的养老院第一批老人已经入住，备案找哪个部门办理",
+    "main": "CARE10",
+    "gold": [
+      "CARE4",
+      "CARE10"
+    ]
+  },
+  {
+    "topic": "zone",
+    "style": "冻结后",
+    "district": "嘉定区",
+    "text": "新建住宅要划分物业管理区域，想问应该向谁交材料",
+    "main": "HOME9",
+    "gold": [
+      "HOME4",
+      "HOME9",
+      "HOME10"
+    ]
+  },
+  {
+    "topic": "supervision",
+    "style": "冻结后",
+    "district": "浦东新区",
+    "text": "住宅区的物业服务公司平常谁来监管，主管部门是哪家",
+    "main": "HOME4",
+    "gold": [
+      "HOME4"
+    ]
+  },
+  {
+    "topic": "wage",
+    "style": "冻结后",
+    "district": "金山区",
+    "text": "我给厂里干活一直拿不到工资，应该往哪投诉",
+    "main": "LAB4",
+    "gold": [
+      "PAY11",
+      "PAY13",
+      "LAB4"
+    ]
+  },
+  {
+    "topic": "shop",
+    "style": "冻结后",
+    "district": "松江区",
+    "text": "商店卖给我的新鞋才穿半天就掉底了，老板又不肯退，投诉找谁",
+    "main": "SHOP13",
+    "gold": [
+      "SHOP3",
+      "SHOP13"
+    ]
+  },
+  {
+    "topic": "school",
+    "style": "冻结后",
+    "district": "青浦区",
+    "text": "咨询本市户籍的小朋友2026年上小学如何查对口地段",
+    "main": "EDU-{code}",
+    "gold": [
+      "EDU1",
+      "EDU-{code}"
+    ]
+  },
+  {
+    "topic": "out",
+    "district": "长宁区",
+    "text": "想投诉网上买的电视不能退货"
+  },
+  {
+    "topic": "out",
+    "district": "静安区",
+    "text": "老人院的饭钱太贵想退费"
+  },
+  {
+    "topic": "out",
+    "district": "普陀区",
+    "text": "夜里隔壁邻居打麻将太吵了"
+  },
+  {
+    "topic": "out",
+    "district": "虹口区",
+    "text": "申请加装电梯需要哪些材料"
+  },
+  {
+    "topic": "out",
+    "district": "杨浦区",
+    "text": "我已经领到全部工资，不是欠薪，我想开在职证明"
+  },
+  {
+    "topic": "out",
+    "district": "闵行区",
+    "text": "外卖店送过来的饭菜有异味"
+  },
+  {
+    "topic": "out",
+    "district": "宝山区",
+    "text": "餐馆没有油烟，主要是门口停车太乱"
+  },
+  {
+    "topic": "out",
+    "district": "嘉定区",
+    "text": "建筑垃圾能不能和生活垃圾混运"
+  },
+  {
+    "topic": "out",
+    "district": "浦东新区",
+    "text": "小区业主想要求物业公司退还多收的物业费"
+  },
+  {
+    "topic": "out",
+    "district": "金山区",
+    "text": "幼儿园今年什么时候可以报名"
+  },
+  {
+    "topic": "out",
+    "district": "松江区",
+    "text": "申请企业经营范围变更该去哪里"
+  },
+  {
+    "topic": "out",
+    "district": "青浦区",
+    "text": "公司如果发工资时扣税，怎样查询个税明细"
+  }
+]

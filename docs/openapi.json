@@ -3,7 +3,7 @@
   "info": {
     "title": "Civic Trace",
     "description": "上海公开资料试点使用 /api/shanghai，原 /api 为虚构对照组，禁止提交个人信息。",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "paths": {
     "/api/demo": {
@@ -820,6 +820,18 @@
             ],
             "title": "Kind"
           },
+          "pdf_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pdf Url"
+          },
           "valid_from": {
             "anyOf": [
               {
@@ -979,6 +991,52 @@
         ],
         "title": "Hit"
       },
+      "IntentAudit": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "rules",
+              "abstain",
+              "bge-qwen"
+            ],
+            "title": "Method"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "span": {
+            "type": "string",
+            "title": "Span",
+            "default": ""
+          },
+          "similarity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Similarity"
+          },
+          "candidates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Candidates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method",
+          "note"
+        ],
+        "title": "IntentAudit"
+      },
       "Metrics": {
         "properties": {
           "Recall@1": {
@@ -1083,6 +1141,9 @@
       },
       "Result": {
         "properties": {
+          "intent": {
+            "$ref": "#/components/schemas/IntentAudit"
+          },
           "district_code": {
             "type": "string",
             "title": "District Code"
@@ -1160,6 +1221,7 @@
         },
         "type": "object",
         "required": [
+          "intent",
           "district_code",
           "topics",
           "department",

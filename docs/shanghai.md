@@ -27,7 +27,7 @@ for item in result["citations"]:
 
 | 方法与路径 | 输入 | 返回 |
 | --- | --- | --- |
-| GET /api/shanghai/demo | 无 | window_start、snapshot、code_source、districts、regions、count、office_count、issues、encoder、ranker、storage、snapshot_id、chunks、originals、parents、examples。部门可单独指定来源，否则继承区级出处。提交 examples 前删除 label |
+| GET /api/shanghai/demo | 无 | window_start、snapshot、code_source、districts、regions、count、office_count、issues、encoder、ranker、intent_parser、storage、snapshot_id、chunks、originals、parents、examples。部门可单独指定来源，否则继承区级出处。提交 examples 前删除 label |
 | GET /api/shanghai/search | q 为 2 至 800 字，district 为区全名，day 为 YYYY-MM-DD，limit 默认 10，范围 1 至 24 | 条款候选列表。按全国、上海和本区筛选。排除办理程序和部门名录。窗口外返回空列表。语义通道允许没有字面重合的候选，返回条款不代表可派单 |
 | POST /api/shanghai/analyze | 下表中的标准工单，JSON 请求体 | Result。缺少业务证据返回 200 和人工核实提示。字段格式、区名、枚举、条数不符合契约返回 422 |
 
@@ -59,20 +59,21 @@ flowchart LR
 
 | 字段 | 写入及读取 |
 | --- | --- |
+| intent | parse 写入识别方式、说明和原文片段，judge 将审计信息写入响应。method 取 rules、bge-qwen 或 abstain。相似度只供检查 |
 | ticket | 调用方传入 ShanghaiTicket，四节点共享 |
 | issues | parse 识别受控事项，match 再据此核对证据与职责 |
 | gaps | parse 记录辖区、年度、特殊区域等问题，match 追加证据缺口，judge 汇总到 result.gaps |
-| query | parse 保留原文，retrieve 并行使用原文和规则扩展词，改写内容记录在 rounds 中 |
+| query | parse 保留原文，语义回退成功会附加事项标题，retrieve 并行使用查询和规则扩展词，改写内容记录在 rounds 中 |
 | hits | retrieve 按证据 ID 合并首轮前五名和补查结果，match 和 judge 按必需 ID 取证 |
 | ranking | retrieve 保存首轮最多十条候选供调试 |
 | request | 当前检索请求方为 parse、match 或 judge。用于限定回调方向和次数 |
 | missing | match 或 judge 写入待查条款 ID。补查后由请求方清空 |
 | office | match 依据业务区和角色核验公开机构记录。证据不足时为空 |
-| rounds | retrieve 追加 round、requester、return_to 和 queries，每条查询记录新增 ID |
+| rounds | retrieve 追加 round、requester、return_to 和 queries，每条查询记录新增 ID。证据 pdf_url 为已核验的原文链接，可能为空 |
 | trace | 各节点按执行顺序追加说明，不包含隐式推理内容 |
 | result | judge 输出 Result，工作流结束 |
 
-首轮不传候选部门。原问和扩词分别做 BM25 与稠密召回，按条款去重，加权 RRF 融合并用上海成对排序模型精排。职责补查会扩展职责、管辖与例外条件，回看首轮高排名来源的兄弟条款。程序补查单独检索房管办理规范。两个节点最多各补查一次，整图最多三轮。缺口 ID 只用于检查证据是否齐全。事项识别和职责关联仍依赖受控规则。详见[数据库、训练和检索实测](retrieval.md)。
+首轮不传候选部门。原问和扩词分别做 BM25 与稠密召回，按条款去重，加权 RRF 融合并用上海成对排序模型精排。职责补查会扩展职责、管辖与例外条件，回看首轮高排名来源的兄弟条款。程序补查单独检索房管办理规范。两个节点最多各补查一次，整图最多三轮。缺口 ID 只用于检查证据是否齐全。规则未命中时数据库版可用本地 BGE-M3 与 Qwen3 复核候选，职责关联仍由受控规则约束。详见[数据库、训练和检索实测](retrieval.md)。
 
 ## 知识库与适用边界
 

@@ -80,6 +80,9 @@ def read_articles(docs):
     if not RAW.exists():
         return {}
     by_id = {d.id: d for d in docs}
+    manifest = json.loads(
+        (ROOT / "data/shanghai/sources.json").read_text(encoding="utf8")
+    )
     result = {}
     for key, row in json.loads(RAW.read_text(encoding="utf8")).items():
         d = by_id[key]
@@ -89,6 +92,9 @@ def read_articles(docs):
             or row["hash"] != digest(row["article"])
         ):
             raise ValueError(f"原文版本与目录不匹配 {key}")
+        source = manifest.get(row.get("anchor"))
+        if source and row.get("file_sha256") == source["sha256"]:
+            d.pdf_url = source["url"]
         result[key] = row["article"]
     return result
 
@@ -241,5 +247,5 @@ class PgBGE:
                     ORDER BY similarity DESC,cid""",
                     (vector(x), self.version, region, day, day, procedure),
                 )
-                batches.append([r[0] for r in rows if r[1] > 0])
+                batches.append({r[0]: float(r[1]) for r in rows if r[1] > 0})
         return batches

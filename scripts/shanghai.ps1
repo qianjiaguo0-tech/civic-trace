@@ -8,7 +8,7 @@ if (!(Test-Path -LiteralPath ".env")) {
 docker compose up -d --wait db
 if($LASTEXITCODE){throw "PostgreSQL did not start"}
 if($FetchPdf){
-    & $Python -m civic.sh_import
+    & $Python -m civic.sh_import --all
     if($LASTEXITCODE){throw "PDF signature or download failed. Review the source before importing."}
 }
 $env:CIVIC_SH_PROFILE="pg-bge"

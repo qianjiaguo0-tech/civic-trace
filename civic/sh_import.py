@@ -13,15 +13,21 @@ import httpx
 from .sh_kb import read
 from .sh_store import RAW, digest
 
-HOME_SHA = "7045039e867059777ce955eb054d71fc6b0a3e3a660f251a500ea3d48fb5f304"
-
 
 def extract(blob):
     if blob.startswith(b"%PDF"):
         from pypdf import PdfReader
 
         pages = PdfReader(BytesIO(blob)).pages
-        return "\n".join(re.sub(r"^\s*\d+\s*\n", "", p.extract_text()) for p in pages)
+        cleaned = []
+        for page in pages:
+            block = re.sub(
+                r"^\s*国家市场监督管理总局规章\s*X\s*国家市场监督管理总局发布\s*",
+                "",
+                page.extract_text(),
+            )
+            cleaned.append(re.sub(r"^\s*-?\s*\d+\s*-?\s*\n", "", block))
+        return "\n".join(cleaned)
     from bs4 import BeautifulSoup
 
     soup = BeautifulSoup(blob, "html.parser")
@@ -62,31 +68,52 @@ def parse(text, policy):
     return found
 
 
+def verified(anchor, source, local=None, expected=None):
+    policy = next(
+        p for p in read("policies") if any(c["id"] == anchor for c in p["clauses"])
+    )
+    if local:
+        blob = local.read_bytes()
+    elif source:
+        blob = (
+            httpx.get(source["url"], timeout=45, follow_redirects=True)
+            .raise_for_status()
+            .content
+        )
+    else:
+        raise ValueError("没有登记该原文，请指定本地文件及其 SHA-256")
+    sha = hashlib.sha256(blob).hexdigest()
+    if sha != (expected or (source and source["sha256"])):
+        raise ValueError("文件校验不符，请核实修订版本和内容")
+    result = parse(extract(blob), policy)
+    for row in result.values():
+        row["file_sha256"] = sha
+        row["anchor"] = anchor
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--file", type=Path)
     parser.add_argument("--anchor", default="HOME4")
     parser.add_argument("--sha256")
+    parser.add_argument("--all", action="store_true")
     args = parser.parse_args()
-    policy = next(
-        p for p in read("policies") if any(c["id"] == args.anchor for c in p["clauses"])
-    )
-    if args.anchor != "HOME4" and not (args.file and args.sha256):
-        parser.error("Other documents require --file and a reviewed --sha256")
-    if args.file:
-        blob = args.file.read_bytes()
-    else:
-        blob = httpx.get(policy["url"], timeout=45).raise_for_status().content
-    if hashlib.sha256(blob).hexdigest() != (args.sha256 or HOME_SHA):
-        raise ValueError("文件校验不符，请核实修订版本和内容")
-    result = parse(extract(blob), policy)
+    if args.all and (args.file or args.sha256):
+        parser.error("--all cannot override file verification")
+    if args.sha256 and not args.file:
+        parser.error("--sha256 requires a local file")
+    manifest = read("sources")
+    # Verify the entire batch before replacing the previous register.
     data = json.loads(RAW.read_text(encoding="utf8")) if RAW.exists() else {}
-    data.update(result)
+    for key in list(manifest) if args.all else [args.anchor]:
+        result = verified(key, manifest.get(key), args.file, args.sha256)
+        data.update(result)
+        print(key, {k: len(v["article"]) for k, v in result.items()})
     RAW.parent.mkdir(exist_ok=True, parents=True)
     temp = RAW.with_suffix(".tmp")
     temp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf8")
     temp.replace(RAW)
-    print({k: len(v["article"]) for k, v in result.items()})
 
 
 if __name__ == "__main__":
