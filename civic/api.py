@@ -1,10 +1,12 @@
 import json
 from datetime import date
 from functools import lru_cache
+from typing import Annotated
 
-from fastapi import FastAPI, Query
+from fastapi import Body, FastAPI, Query
 from fastapi.staticfiles import StaticFiles
 
+from .api_docs import ANALYSIS_EXAMPLES, AnalysisResult, DemoResult, Evidence
 from .corpus import REGIONS, ROOT, Ticket
 from .graph import analyze, build
 from .search import Index
@@ -22,8 +24,13 @@ def engine():
     return idx, build(idx)
 
 
-@app.get("/api/demo")
+@app.get(
+    "/api/demo",
+    summary="获取示例工单与检索配置",
+    responses={200: {"model": DemoResult}},
+)
 def demo():
+    """返回样例、下拉选项、当前检索器和离线基准。提交工单前移除样例的 label。"""
     idx, _ = engine()
     return {
         "examples": json.loads(
@@ -40,19 +47,31 @@ def demo():
     }
 
 
-@app.post("/api/analyze")
-def route(ticket: Ticket):
+@app.post(
+    "/api/analyze",
+    summary="运行单张工单研判",
+    responses={200: {"model": AnalysisResult}},
+)
+def route(ticket: Annotated[Ticket, Body(openapi_examples=ANALYSIS_EXAMPLES)]):
+    """同步执行 LangGraph。建议仅供坐席核实，人工复核也返回 200。先检查 manual，再读取 verdict 和 citations。"""
     return analyze(engine()[1], ticket)
 
 
-@app.get("/api/search")
+@app.get(
+    "/api/search",
+    summary="按辖区与有效日期检索证据",
+    responses={200: {"model": list[Evidence]}},
+)
 def search(
-    day: date,
+    day: Annotated[date, Query(description="证据适用日，格式 YYYY-MM-DD")],
     q: str = Query(min_length=1, max_length=800),
     district: str = Query(pattern="^(澄东区|澄西区)$"),
-    department: str = Query("", max_length=40),
-    limit: int = Query(10, ge=1, le=24),
+    department: str = Query(
+        "", max_length=40, description="按部门全名精确过滤，留空则不限部门"
+    ),
+    limit: int = Query(10, ge=1, le=24, description="各路召回与最终返回条数上限"),
 ):
+    """只执行一次混合检索，无 Agent 回调。无匹配时返回空数组。"""
     return engine()[0].search(
         q, district, day.isoformat(), dept=department, limit=limit
     )

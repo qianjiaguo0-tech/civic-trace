@@ -4,6 +4,14 @@
 
 这是面向个人作品展示的独立实现。行政区、部门、政策、历史判责和工单全部虚构，不含企业源码、生产接口或真实业务记录。系统只生成建议，不执行派单。
 
+## 开发文档
+
+| 开发任务 | 从这里开始 |
+| --- | --- |
+| 理解四个 Agent 如何交接数据 | [共享 State 的 12 个字段与节点读写约定](docs/agent-state.md) · [重复退单的八步更新](docs/examples/state-steps.json) |
+| 接入工单、检索和演示接口 | [HTTP 接口、内部 Python 方法与模型适配器](docs/api.md) · [六个联调请求](docs/requests.http) |
+| 导入接口定义或核对返回值 | [OpenAPI 3.1](docs/openapi.json) · [首次派单](docs/examples/dispatch.json) · [重复退单](docs/examples/repeat.json) · [人工复核](docs/examples/unclear.json) |
+
 ## 快速开始
 
 使用 Python 3.10 或 3.11。默认模式在安装依赖后可离线运行，无需 GPU、密钥或外部数据库。在仓库根目录的 PowerShell 中执行

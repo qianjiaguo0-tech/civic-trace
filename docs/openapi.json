@@ -1,0 +1,886 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Civic Trace",
+    "description": "虚构工单实验环境，禁止提交个人信息。",
+    "version": "1.1.0"
+  },
+  "paths": {
+    "/api/demo": {
+      "get": {
+        "summary": "获取示例工单与检索配置",
+        "description": "返回样例、下拉选项、当前检索器和离线基准。提交工单前移除样例的 label。",
+        "operationId": "demo_api_demo_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analyze": {
+      "post": {
+        "summary": "运行单张工单研判",
+        "description": "同步执行 LangGraph。建议仅供坐席核实，人工复核也返回 200。先检查 manual，再读取 verdict 和 citations。",
+        "operationId": "route_api_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ticket"
+              },
+              "examples": {
+                "dispatch": {
+                  "summary": "首次派单",
+                  "value": {
+                    "text": "云杉路的路灯不亮了。",
+                    "district": "澄东区",
+                    "date": "2026-10-16"
+                  }
+                },
+                "repeat": {
+                  "summary": "重复退单与两次补查",
+                  "value": {
+                    "text": "新桥工地每天半夜打桩，声音很大，附近居民没法休息。",
+                    "district": "澄西区",
+                    "date": "2026-10-16",
+                    "department": "建设管理中心",
+                    "reason": "属于噪声，建议转其他部门。",
+                    "returns": 3
+                  }
+                },
+                "unclear": {
+                  "summary": "信息不足，转人工",
+                  "value": {
+                    "text": "家门口太吵了，晚上睡不着，请帮忙。",
+                    "district": "澄东区",
+                    "date": "2026-10-16"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/search": {
+      "get": {
+        "summary": "按辖区与有效日期检索证据",
+        "description": "只执行一次混合检索，无 Agent 回调。无匹配时返回空数组。",
+        "operationId": "search_api_search_get",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "证据适用日，格式 YYYY-MM-DD",
+              "title": "Day"
+            },
+            "description": "证据适用日，格式 YYYY-MM-DD"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 800,
+              "title": "Q"
+            }
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^(澄东区|澄西区)$",
+              "title": "District"
+            }
+          },
+          {
+            "name": "department",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 40,
+              "description": "按部门全名精确过滤，留空则不限部门",
+              "default": "",
+              "title": "Department"
+            },
+            "description": "按部门全名精确过滤，留空则不限部门"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 24,
+              "minimum": 1,
+              "description": "各路召回与最终返回条数上限",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "各路召回与最终返回条数上限"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Evidence"
+                  },
+                  "title": "Response 200 Search Api Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalysisResult": {
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "建议派单",
+              "建议留办",
+              "建议转派",
+              "退单依据不足",
+              "退单方向合理",
+              "人工复核"
+            ],
+            "title": "Verdict"
+          },
+          "department": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department",
+            "description": "建议承办部门，无法匹配时为 null"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation",
+            "description": "判责依据或需要人工补充的事实"
+          },
+          "manual": {
+            "type": "boolean",
+            "title": "Manual",
+            "description": "是否需要人工复核。请优先读取此字段"
+          },
+          "repeated": {
+            "type": "boolean",
+            "title": "Repeated",
+            "description": "退单次数是否至少为 2"
+          },
+          "topics": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Topics",
+            "description": "事项名称，内部 State 使用事项编号"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query",
+            "description": "初始查询文本，实际是否执行请查 attempts"
+          },
+          "attempts": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Attempts",
+            "description": "检索轮数，等于 rounds 长度"
+          },
+          "rounds": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievalRound"
+            },
+            "type": "array",
+            "title": "Rounds"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/TraceEntry"
+            },
+            "type": "array",
+            "title": "Trace"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array",
+            "title": "Citations",
+            "description": "最终引用，可能包含补查证据"
+          },
+          "ranking": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Ranking",
+            "description": "仅首轮前十条候选"
+          }
+        },
+        "type": "object",
+        "required": [
+          "verdict",
+          "department",
+          "explanation",
+          "manual",
+          "repeated",
+          "topics",
+          "query",
+          "attempts",
+          "rounds",
+          "trace",
+          "citations",
+          "ranking"
+        ],
+        "title": "AnalysisResult"
+      },
+      "Benchmark": {
+        "properties": {
+          "queries": {
+            "type": "integer",
+            "title": "Queries"
+          },
+          "candidate_cutoff": {
+            "type": "integer",
+            "title": "Candidate Cutoff"
+          },
+          "encoder": {
+            "type": "string",
+            "title": "Encoder"
+          },
+          "ranker": {
+            "type": "string",
+            "title": "Ranker"
+          },
+          "scores": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Metrics"
+            },
+            "type": "object",
+            "title": "Scores"
+          }
+        },
+        "type": "object",
+        "required": [
+          "queries",
+          "candidate_cutoff",
+          "encoder",
+          "ranker",
+          "scores"
+        ],
+        "title": "Benchmark"
+      },
+      "DemoResult": {
+        "properties": {
+          "examples": {
+            "items": {
+              "$ref": "#/components/schemas/DemoTicket"
+            },
+            "type": "array",
+            "title": "Examples"
+          },
+          "departments": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Departments"
+          },
+          "regions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Regions"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count",
+            "description": "知识库中的片段总数"
+          },
+          "encoder": {
+            "type": "string",
+            "enum": [
+              "LSA",
+              "Transformer"
+            ],
+            "title": "Encoder"
+          },
+          "ranker": {
+            "type": "string",
+            "enum": [
+              "Pairwise",
+              "Cross-Encoder"
+            ],
+            "title": "Ranker"
+          },
+          "benchmark": {
+            "$ref": "#/components/schemas/Benchmark",
+            "description": "随项目发布的默认离线评测，不随模型配置切换"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "examples",
+          "departments",
+          "regions",
+          "count",
+          "encoder",
+          "ranker",
+          "benchmark"
+        ],
+        "title": "DemoResult"
+      },
+      "DemoTicket": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 800,
+            "minLength": 2,
+            "title": "Text",
+            "description": "市民的原始诉求"
+          },
+          "district": {
+            "type": "string",
+            "enum": [
+              "澄东区",
+              "澄西区"
+            ],
+            "title": "District",
+            "description": "事发辖区"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date",
+            "description": "受理日期，同时用于筛选有效证据"
+          },
+          "department": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Department",
+            "description": "原承办部门，首次派单留空",
+            "default": ""
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 240,
+            "title": "Reason",
+            "description": "原部门提出的退单理由，填写后进入退单复核",
+            "default": ""
+          },
+          "returns": {
+            "type": "integer",
+            "maximum": 99.0,
+            "minimum": 0.0,
+            "title": "Returns",
+            "description": "退单次数，达到 2 次需主管复核",
+            "default": 0
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "界面样例名，提交研判前请移除"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "district",
+          "date",
+          "label"
+        ],
+        "title": "DemoTicket"
+      },
+      "Evidence": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "片段 ID，用于关联 queries[].added_ids"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "description": "来源文件标题（含示例版本）"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "P",
+              "D",
+              "H"
+            ],
+            "title": "Kind",
+            "description": "P 政策、D 权责清单、H 历史案例"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic",
+            "description": "事项编号，保留前导零"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "department": {
+            "type": "string",
+            "title": "Department",
+            "description": "证据所指部门"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start",
+            "description": "有效期起日，含当日"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End",
+            "description": "有效期止日，含当日"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote",
+            "description": "命中片段原文"
+          },
+          "parent": {
+            "type": "string",
+            "title": "Parent",
+            "description": "所属父文档全文"
+          },
+          "bm25": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bm25",
+            "description": "关键词名次，从 1 开始，未入榜为 null"
+          },
+          "dense": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dense",
+            "description": "向量名次，从 1 开始，未入榜为 null"
+          },
+          "rrf": {
+            "type": "number",
+            "title": "Rrf",
+            "description": "两路排名融合分数"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score",
+            "description": "精排与融合得分之和，仅在本次查询内比较"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "kind",
+          "topic",
+          "district",
+          "department",
+          "start",
+          "end",
+          "quote",
+          "parent",
+          "bm25",
+          "dense",
+          "rrf",
+          "score"
+        ],
+        "title": "Evidence",
+        "description": "一个带来源、有效期和原始检索分数的片段。"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Metrics": {
+        "properties": {
+          "Recall@1": {
+            "type": "number",
+            "title": "Recall@1"
+          },
+          "Recall@5": {
+            "type": "number",
+            "title": "Recall@5"
+          },
+          "Recall@10": {
+            "type": "number",
+            "title": "Recall@10"
+          },
+          "MRR": {
+            "type": "number",
+            "title": "Mrr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "Recall@1",
+          "Recall@5",
+          "Recall@10",
+          "MRR"
+        ],
+        "title": "Metrics"
+      },
+      "QueryRecord": {
+        "properties": {
+          "target": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "initial"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "mandate",
+                  "duty",
+                  "procedure",
+                  "history"
+                ]
+              }
+            ],
+            "title": "Target"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "本次查询目的的中文名称"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query",
+            "description": "实际传入检索器的查询文本"
+          },
+          "added_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Added Ids",
+            "description": "本次新纳入证据池的 ID，按 ID 去重后可为空"
+          }
+        },
+        "type": "object",
+        "required": [
+          "target",
+          "label",
+          "query",
+          "added_ids"
+        ],
+        "title": "QueryRecord"
+      },
+      "RetrievalRound": {
+        "properties": {
+          "round": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 1.0,
+            "title": "Round"
+          },
+          "requester": {
+            "type": "string",
+            "enum": [
+              "parse",
+              "match",
+              "judge"
+            ],
+            "title": "Requester",
+            "description": "发起本轮检索的节点"
+          },
+          "targets": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "mandate",
+                "duty",
+                "procedure",
+                "history"
+              ]
+            },
+            "type": "array",
+            "title": "Targets",
+            "description": "需要补查的目标，首轮为空数组"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason",
+            "description": "发起检索的原因"
+          },
+          "return_to": {
+            "type": "string",
+            "enum": [
+              "match",
+              "judge"
+            ],
+            "title": "Return To",
+            "description": "检索完成后执行的节点"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "queries": {
+            "items": {
+              "$ref": "#/components/schemas/QueryRecord"
+            },
+            "type": "array",
+            "title": "Queries",
+            "description": "一轮可包含多个查询"
+          }
+        },
+        "type": "object",
+        "required": [
+          "round",
+          "requester",
+          "targets",
+          "reason",
+          "return_to",
+          "district",
+          "date",
+          "queries"
+        ],
+        "title": "RetrievalRound"
+      },
+      "Ticket": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 800,
+            "minLength": 2,
+            "title": "Text",
+            "description": "市民的原始诉求"
+          },
+          "district": {
+            "type": "string",
+            "enum": [
+              "澄东区",
+              "澄西区"
+            ],
+            "title": "District",
+            "description": "事发辖区"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date",
+            "description": "受理日期，同时用于筛选有效证据"
+          },
+          "department": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Department",
+            "description": "原承办部门，首次派单留空",
+            "default": ""
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 240,
+            "title": "Reason",
+            "description": "原部门提出的退单理由，填写后进入退单复核",
+            "default": ""
+          },
+          "returns": {
+            "type": "integer",
+            "maximum": 99.0,
+            "minimum": 0.0,
+            "title": "Returns",
+            "description": "退单次数，达到 2 次需主管复核",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "district",
+          "date"
+        ],
+        "title": "Ticket",
+        "description": "直接提交这六个字段中的必填项与所需选填项。样例标签 label 仅供界面使用。"
+      },
+      "TraceEntry": {
+        "properties": {
+          "node": {
+            "type": "string",
+            "title": "Node"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "round": {
+            "type": "integer",
+            "title": "Round"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "request",
+              "finish"
+            ],
+            "title": "Action"
+          },
+          "targets": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "mandate",
+                "duty",
+                "procedure",
+                "history"
+              ]
+            },
+            "type": "array",
+            "title": "Targets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "node",
+          "detail"
+        ],
+        "title": "TraceEntry",
+        "description": "按执行顺序记录。仅部分节点写入 round、action、targets。"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

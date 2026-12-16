@@ -3,7 +3,7 @@
 import csv
 import re
 from dataclasses import dataclass
-from datetime import date
+from datetime import date as Date
 from pathlib import Path
 from typing import Literal
 
@@ -17,13 +17,23 @@ KINDS = {"P": "政策条款", "D": "权责清单", "H": "历史判责"}
 
 
 class Ticket(BaseModel):
+    """直接提交这六个字段中的必填项与所需选填项。样例标签 label 仅供界面使用。"""
+
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
-    text: str = Field(min_length=2, max_length=800)
-    district: Literal["澄东区", "澄西区"]
-    date: date
-    department: str = Field(default="", max_length=40)
-    reason: str = Field(default="", max_length=240)
-    returns: int = Field(default=0, ge=0, le=99)
+    text: str = Field(min_length=2, max_length=800, description="市民的原始诉求")
+    district: Literal["澄东区", "澄西区"] = Field(description="事发辖区")
+    date: Date = Field(description="受理日期，同时用于筛选有效证据")
+    department: str = Field(
+        default="", max_length=40, description="原承办部门，首次派单留空"
+    )
+    reason: str = Field(
+        default="",
+        max_length=240,
+        description="原部门提出的退单理由，填写后进入退单复核",
+    )
+    returns: int = Field(
+        default=0, ge=0, le=99, description="退单次数，达到 2 次需主管复核"
+    )
 
 
 @dataclass(frozen=True)

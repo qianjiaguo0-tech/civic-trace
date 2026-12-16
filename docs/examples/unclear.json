@@ -1,0 +1,31 @@
+{
+  "request": {
+    "text": "家门口太吵了，晚上睡不着，请帮忙。",
+    "district": "澄东区",
+    "date": "2026-10-16"
+  },
+  "response": {
+    "verdict": "人工复核",
+    "department": null,
+    "explanation": "无法确定具体事项，请补充地点、设施类型或干扰来源。",
+    "manual": true,
+    "repeated": false,
+    "trace": [
+      {
+        "node": "诉求解析",
+        "detail": "事项待确认"
+      },
+      {
+        "node": "综合判责",
+        "detail": "人工复核",
+        "action": "finish"
+      }
+    ],
+    "query": "家门口太吵了，晚上睡不着，请帮忙。",
+    "topics": [],
+    "attempts": 0,
+    "rounds": [],
+    "citations": [],
+    "ranking": []
+  }
+}

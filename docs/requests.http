@@ -1,0 +1,51 @@
+@base = http://127.0.0.1:8756
+
+### 读取演示配置和六张工单
+GET {{base}}/api/demo
+
+### 首次派单
+POST {{base}}/api/analyze
+Content-Type: application/json
+
+{
+  "text": "云杉路的路灯不亮了。",
+  "district": "澄东区",
+  "date": "2026-10-16"
+}
+
+### 重复退单，检查 rounds 和 manual
+POST {{base}}/api/analyze
+Content-Type: application/json
+
+{
+  "text": "新桥工地每天半夜打桩，声音很大，附近居民没法休息。",
+  "district": "澄西区",
+  "date": "2026-10-16",
+  "department": "建设管理中心",
+  "reason": "属于噪声，建议转其他部门。",
+  "returns": 3
+}
+
+### 信息不足，HTTP 200，attempts 为 0
+POST {{base}}/api/analyze
+Content-Type: application/json
+
+{
+  "text": "家门口太吵了，晚上睡不着，请帮忙。",
+  "district": "澄东区",
+  "date": "2026-10-16"
+}
+
+### 单独检索澄东区的路灯事项
+GET {{base}}/api/search?q=%E8%B7%AF%E7%81%AF&district=%E6%BE%84%E4%B8%9C%E5%8C%BA&day=2026-10-16&limit=1
+
+### 非法字段，预期 HTTP 422
+POST {{base}}/api/analyze
+Content-Type: application/json
+
+{
+  "text": "路灯故障",
+  "district": "澄东区",
+  "date": "2026-10-16",
+  "ticket_id": "X-1"
+}
