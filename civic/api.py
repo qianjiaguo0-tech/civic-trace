@@ -14,7 +14,7 @@ from .shanghai import router
 
 app = FastAPI(
     title="Civic Trace",
-    version="1.2.0",
+    version="1.3.0",
     description="上海公开资料试点使用 /api/shanghai，原 /api 为虚构对照组，禁止提交个人信息。",
 )
 

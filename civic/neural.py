@@ -39,12 +39,12 @@ class CrossScorer:
         return self.logits(pairs).cpu().tolist()
 
 
-def tune(path, output, epochs, lr, batch):
+def tune(path, output, epochs, lr, batch, pairs=None):
     random.seed(42)
     torch.manual_seed(42)
     data = [
         json.loads(s)
-        for s in (ROOT / "artifacts/pairs.jsonl")
+        for s in (pairs or ROOT / "artifacts/pairs.jsonl")
         .read_text(encoding="utf8")
         .splitlines()
     ]
@@ -74,10 +74,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("base", type=Path)
     p.add_argument("--output", type=Path, default=ROOT / "artifacts/cross")
+    p.add_argument("--pairs", type=Path, default=None)
     p.add_argument("--lr", type=float, default=2e-5)
     p.add_argument("--epochs", type=int, default=2)
     p.add_argument("--batch", type=int, default=4)
     args = p.parse_args()
     if args.output.exists() or min(args.epochs, args.batch, args.lr) <= 0:
         p.error("Choose a new output directory and positive parameters.")
-    tune(args.base, args.output, args.epochs, args.lr, args.batch)
+    tune(args.base, args.output, args.epochs, args.lr, args.batch, args.pairs)

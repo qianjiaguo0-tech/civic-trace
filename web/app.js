@@ -16,11 +16,14 @@ function citeShanghai(d,round){
   return '<article><h3><span class="badge">'+kind+'</span>'+safe(d.source)+'</h3>'+
     '<p>'+safe(d.summary)+'</p><div class="sub">'+safe(d.scope)+'　·　'+safe(d.locator)+
     '　·　'+(round?'第 '+round+' 轮':'目录核验')+'　·　'+safe(d.id)+'</div>'+
+    (d.context ? '<details><summary>'+ (d.original?'展开原文条款':'查看同一文件的已收录摘要')+'</summary>'+
+      (d.child_id?'<div class="sub">命中片段 '+safe(d.child_id)+'</div>':'')+
+      '<p>'+safe(d.context)+'</p></details>':'')+
     sourceLink(d.url,'查看官方出处')+'</article>';
 }
 function directory(){
   const selected=form.elements.district.value;
-  $("report").innerHTML=hint("按公开资料列示部门名称或简称。每区选取七个业务方向，合署挂牌分别映射。")+
+  $("report").innerHTML=hint("按公开资料列示部门名称或简称。每区选取七个业务方向，合署挂牌分别映射。当前有 "+demo.originals+" 条已核对原文，其余为摘要或文件索引。")+
     '<select id="area" aria-label="查询部门所属区"></select><div id="offices"></div>'+
     '<h3>事项与属地条件</h3>'+table(["支持事项","按哪个区查询"],demo.issues.map(i=>[i.title,i.role?i.basis:"仅提示人工核查"]))+
     hint("住房退单程序只用于市房管局转派的相应工单。所有工单均为合成样例。")+
@@ -48,7 +51,11 @@ function setupShanghai(){
   document.querySelector("small").textContent="SHANGHAI　/　上海试点";
   document.querySelector("h1").textContent="上海热线工单研判";
   document.title="Civic Trace · 上海热线工单研判";
-  $("meta").textContent=demo.regions.length+" 个区　/　"+demo.office_count+" 条部门映射　/　"+demo.count+" 条文件摘录与索引";
+  $("meta").textContent=demo.regions.length+" 个区　/　"+demo.office_count+" 条部门映射　/　"+demo.count+" 条证据　/　"+demo.chunks+" 个检索片段";
+  const stack=document.createElement("div");
+  stack.className="sub";
+  stack.textContent=demo.storage+"　·　"+demo.encoder+"　·　"+demo.ranker;
+  $("meta").appendChild(stack);
   $("scope").innerHTML='<div class="sub">资料适用窗口　'+safe(demo.window_start)+' 至 '+safe(demo.snapshot)+'</div><button type="button" id="browse">查看本区部门与支持事项 ↗</button>';
   $("extra").innerHTML='<div class="pair"><label>辖区依据<select name="basis">'+
     ["事发地","服务场所","用工地或单位住所","经营地或经营者住所","拟入学区","待确认"].map(x=>'<option>'+x+'</option>').join("")+
@@ -96,7 +103,7 @@ function render(r) {
   const panels=[
     body||hint("暂无可共同支持判责的条款和清单，请先补充信息。"),
     r.attempts ? hint("首轮查询　"+r.query)+(r.ranking.length ? table(["证据 ID","BM25","向量","RRF",sh?"综合分":"精排"],r.ranking.map(d=>[d.id,d.bm25,d.dense,d.rrf,d.score]))+
-      hint(sh?"BM25 和向量列为名次，按双路融合与词项重合度排序。前五条进入证据核对，缺项按文件定位补查。":"首轮最多展示 10 条，前 5 条用于职责匹配。补查结果见执行记录。BM25 和向量列为名次，精排分数不代表概率。") : hint("没有适用的候选条款。")) : hint("未触发检索。"),
+      hint(sh?"BM25 和向量列为名次，原问和扩词各自召回，加权 RRF 融合后精排。取前五条核对，缺项时回溯相关文件并重检。":"首轮最多展示 10 条，前 5 条用于职责匹配。补查结果见执行记录。BM25 和向量列为名次，精排分数不代表概率。") : hint("没有适用的候选条款。")) : hint("未触发检索。"),
     hint("检索轮数　"+r.attempts+"　·　"+(r.manual?"需人工复核":"建议供坐席核实"))+
     r.trace.map((t,i)=>traceItem(t,i,r.rounds)).join("")
   ];

@@ -1,0 +1,1168 @@
+{
+  "report": {
+    "runtime": {
+      "storage": "PostgreSQL + pgvector",
+      "encoder": "Ollama · BGE-M3",
+      "ranker": "Shanghai Pairwise",
+      "snapshot_id": "7b9bab0eb4f03e101a5a98caf4dc68c73f4ff44b6a5d9afaa5e428bab943e11b",
+      "chunks": 54,
+      "originals": 3,
+      "parents": 26
+    },
+    "retrieval": {
+      "n": 24,
+      "main_hits@1": 16,
+      "main_hits@10": 23,
+      "main_MRR@10": 0.7847222222222222,
+      "macro_recall@5": 0.875,
+      "macro_recall@10": 0.9270833333333334,
+      "complete@5": 19,
+      "complete@10": 21
+    },
+    "correct_topic": 11,
+    "recommendations": 9,
+    "out": 8,
+    "out_recommended": 0
+  },
+  "records": [
+    {
+      "topic": "fumes",
+      "style": "新写",
+      "district": "杨浦区",
+      "text": "我家窗台每天落一层油，排风口连着楼下做快餐的铺子，能找人管管吗",
+      "main": "AIR18",
+      "gold": [
+        "AIR4",
+        "AIR9",
+        "AIR18",
+        "AIR16"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "AIR9",
+        "PAY13",
+        "AIR4",
+        "SHOP13",
+        "HOME4"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "AIR9",
+          "PAY13",
+          "AIR4",
+          "SHOP13",
+          "HOME4",
+          "AIR18",
+          "AIR7",
+          "NIGHT13",
+          "AIR16",
+          "PAY11"
+        ]
+      }
+    },
+    {
+      "topic": "fumes",
+      "style": "新写",
+      "district": "闵行区",
+      "text": "饭店后厨排烟管直冲居民楼，请问哪个单位能受理投诉",
+      "main": "AIR18",
+      "gold": [
+        "AIR4",
+        "AIR9",
+        "AIR18",
+        "AIR16"
+      ],
+      "rounds": 2,
+      "graph_hits": [
+        "AIR18",
+        "SHOP29",
+        "SHOP13",
+        "AIR9",
+        "SHOP3",
+        "AIR4",
+        "AIR7",
+        "AIR16",
+        "HOME9",
+        "HOME4",
+        "WASTE23",
+        "LAB4"
+      ],
+      "manual": false,
+      "department": "闵行区生态环境局",
+      "detected": [
+        "fumes"
+      ],
+      "rankings": {
+        "Agent首轮": [
+          "AIR18",
+          "SHOP29",
+          "SHOP13",
+          "AIR9",
+          "SHOP3",
+          "AIR4",
+          "HOME9",
+          "WASTE23",
+          "AIR7",
+          "HOME4"
+        ]
+      }
+    },
+    {
+      "topic": "site",
+      "style": "新写",
+      "district": "金山区",
+      "text": "想在公寓楼下租个铺子卖炒饭，准备签约前问问这里有没有限制",
+      "main": "AIR7",
+      "gold": [
+        "AIR4",
+        "AIR7"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "AIR9",
+        "CARE10",
+        "CARE4",
+        "EDU1",
+        "SHOP13"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "AIR9",
+          "CARE10",
+          "CARE4",
+          "EDU1",
+          "SHOP13",
+          "AIR16",
+          "HOME9",
+          "HOME10",
+          "HOME4",
+          "LAB4"
+        ]
+      }
+    },
+    {
+      "topic": "site",
+      "style": "新写",
+      "district": "松江区",
+      "text": "新开的餐厅选址对专用烟道有要求吗，应该问谁",
+      "main": "AIR7",
+      "gold": [
+        "AIR4",
+        "AIR7"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "AIR7",
+        "AIR9",
+        "AIR4",
+        "AIR16",
+        "AIR18"
+      ],
+      "manual": false,
+      "department": "松江区生态环境局",
+      "detected": [
+        "site"
+      ],
+      "rankings": {
+        "Agent首轮": [
+          "AIR7",
+          "AIR9",
+          "AIR4",
+          "AIR16",
+          "AIR18",
+          "HOME10",
+          "EDU1",
+          "PAY13",
+          "EDU-310117",
+          "LAB4"
+        ]
+      }
+    },
+    {
+      "topic": "night",
+      "style": "新写",
+      "district": "黄浦区",
+      "text": "施工队打算晚上十一点做连续浇筑，手续往哪里递交",
+      "main": "NIGHT3",
+      "gold": [
+        "NIGHT3",
+        "NIGHT12"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "NIGHT3",
+        "NIGHT12",
+        "NIGHT13",
+        "HOME9",
+        "PAY13"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "NIGHT3",
+          "NIGHT12",
+          "NIGHT13",
+          "HOME9",
+          "PAY13",
+          "WASTE11",
+          "HOME4",
+          "CARE10",
+          "WASTE23",
+          "AIR16"
+        ]
+      }
+    },
+    {
+      "topic": "night",
+      "style": "新写",
+      "district": "徐汇区",
+      "text": "施工单位咨询夜间连续作业证明向谁申领",
+      "main": "NIGHT3",
+      "gold": [
+        "NIGHT3",
+        "NIGHT12"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "NIGHT3",
+        "NIGHT12",
+        "NIGHT13",
+        "HOME9",
+        "WASTE11"
+      ],
+      "manual": false,
+      "department": "徐汇区生态环境局",
+      "detected": [
+        "night"
+      ],
+      "rankings": {
+        "Agent首轮": [
+          "NIGHT3",
+          "NIGHT12",
+          "NIGHT13",
+          "HOME9",
+          "WASTE11",
+          "WASTE23",
+          "LAB4",
+          "PAY13",
+          "AIR7",
+          "PAY11"
+        ]
+      }
+    },
+    {
+      "topic": "noise",
+      "style": "新写",
+      "district": "虹口区",
+      "text": "夜里修路的机器一直在响，麻烦派人过来查一下",
+      "main": "NIGHT13",
+      "gold": [
+        "NIGHT13"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "NIGHT3",
+        "NIGHT13",
+        "LAB4",
+        "WASTE21",
+        "NIGHT12"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "NIGHT3",
+          "NIGHT13",
+          "LAB4",
+          "WASTE21",
+          "NIGHT12",
+          "PAY13",
+          "WASTE23",
+          "CARE10",
+          "HOME4",
+          "HOME10"
+        ]
+      }
+    },
+    {
+      "topic": "noise",
+      "style": "新写",
+      "district": "杨浦区",
+      "text": "旁边建筑施工队晚上敲敲打打吵得很厉害，想举报",
+      "main": "NIGHT13",
+      "gold": [
+        "NIGHT13"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "NIGHT13",
+        "NIGHT3",
+        "AIR18",
+        "SHOP29",
+        "SHOP3"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [
+        "noise"
+      ],
+      "rankings": {
+        "Agent首轮": [
+          "NIGHT13",
+          "NIGHT3",
+          "AIR18",
+          "SHOP29",
+          "SHOP3",
+          "SHOP13",
+          "NIGHT12",
+          "HOME4",
+          "HOME9",
+          "LAB4"
+        ]
+      }
+    },
+    {
+      "topic": "collection",
+      "style": "新写",
+      "district": "浦东新区",
+      "text": "收垃圾的把湿的跟干的又倒回一个大桶里运走，谁负责监督",
+      "main": "WASTE11",
+      "gold": [
+        "WASTE3",
+        "WASTE11",
+        "WASTE23"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "WASTE23",
+        "WASTE11",
+        "WASTE21",
+        "WASTE3",
+        "HOME4"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "WASTE23",
+          "WASTE11",
+          "WASTE21",
+          "WASTE3",
+          "HOME4",
+          "SHOP3",
+          "NIGHT12",
+          "SHOP29",
+          "SHOP13",
+          "PAY13"
+        ]
+      }
+    },
+    {
+      "topic": "collection",
+      "style": "新写",
+      "district": "金山区",
+      "text": "小区外生活垃圾收运企业不按分类收运，由哪个单位监督",
+      "main": "WASTE11",
+      "gold": [
+        "WASTE3",
+        "WASTE11",
+        "WASTE23"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "WASTE23",
+        "WASTE11",
+        "WASTE21",
+        "WASTE3",
+        "HOME4"
+      ],
+      "manual": false,
+      "department": "金山区绿化市容局",
+      "detected": [
+        "collection"
+      ],
+      "rankings": {
+        "Agent首轮": [
+          "WASTE23",
+          "WASTE11",
+          "WASTE21",
+          "WASTE3",
+          "HOME4",
+          "HOME9",
+          "LAB4",
+          "SHOP29",
+          "PAY13",
+          "SHOP13"
+        ]
+      }
+    },
+    {
+      "topic": "street",
+      "style": "新写",
+      "district": "崇明区",
+      "text": "公园门口公共道路上堆着几包被人遗弃的生活垃圾，联系不到丢的人",
+      "main": "WASTE21",
+      "gold": [
+        "WASTE3",
+        "WASTE21"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "WASTE21",
+        "WASTE3",
+        "WASTE23",
+        "WASTE11",
+        "SHOP3"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "WASTE21",
+          "WASTE3",
+          "WASTE23",
+          "WASTE11",
+          "SHOP3",
+          "AIR18",
+          "SHOP29",
+          "HOME4",
+          "NIGHT13",
+          "AIR16"
+        ]
+      }
+    },
+    {
+      "topic": "street",
+      "style": "新写",
+      "district": "黄浦区",
+      "text": "路口有几袋谁也不认的剩菜和家里丢出来的废纸，请清掉",
+      "main": "WASTE21",
+      "gold": [
+        "WASTE3",
+        "WASTE21"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "WASTE21",
+        "AIR18",
+        "SHOP3",
+        "AIR9",
+        "WASTE11"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "WASTE21",
+          "AIR18",
+          "SHOP3",
+          "AIR9",
+          "WASTE11",
+          "NIGHT13",
+          "SHOP13",
+          "AIR16",
+          "NIGHT3",
+          "HOME9"
+        ]
+      }
+    },
+    {
+      "topic": "care",
+      "style": "新写",
+      "district": "普陀区",
+      "text": "养老院已经拿到营业执照，也收了几位老人，需要到哪里做后续备案",
+      "main": "CARE10",
+      "gold": [
+        "CARE4",
+        "CARE10"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "CARE10",
+        "CARE4",
+        "HOME10",
+        "HOME4",
+        "SHOP13"
+      ],
+      "manual": false,
+      "department": "普陀区民政局",
+      "detected": [
+        "care"
+      ],
+      "rankings": {
+        "Agent首轮": [
+          "CARE10",
+          "CARE4",
+          "HOME10",
+          "HOME4",
+          "SHOP13",
+          "WASTE11",
+          "WASTE23",
+          "HOME9",
+          "AIR7",
+          "PAY13"
+        ]
+      }
+    },
+    {
+      "topic": "care",
+      "style": "新写",
+      "district": "虹口区",
+      "text": "办了个养护老人用的机构，开始营业接收老人后得向哪边备案",
+      "main": "CARE10",
+      "gold": [
+        "CARE4",
+        "CARE10"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "CARE10",
+        "CARE4",
+        "HOME4",
+        "SHOP13",
+        "AIR18"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "CARE10",
+          "CARE4",
+          "HOME4",
+          "SHOP13",
+          "AIR18",
+          "WASTE11",
+          "WASTE23",
+          "WASTE21",
+          "PAY13",
+          "HOME9"
+        ]
+      }
+    },
+    {
+      "topic": "zone",
+      "style": "新写",
+      "district": "嘉定区",
+      "text": "隔壁住宅地块和我们小区算不算同一物业管理区域，想申请核定",
+      "main": "HOME9",
+      "gold": [
+        "HOME4",
+        "HOME9",
+        "HOME10"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "HOME9",
+        "HOME4",
+        "HOME10",
+        "EDU-310114",
+        "NIGHT3"
+      ],
+      "manual": false,
+      "department": "嘉定区住房保障和房屋管理局",
+      "detected": [
+        "zone"
+      ],
+      "rankings": {
+        "Agent首轮": [
+          "HOME9",
+          "HOME4",
+          "HOME10",
+          "EDU-310114",
+          "NIGHT3",
+          "CARE10",
+          "LAB4",
+          "SHOP13",
+          "PAY13",
+          "NIGHT12"
+        ]
+      }
+    },
+    {
+      "topic": "zone",
+      "style": "新写",
+      "district": "浦东新区",
+      "text": "新交付的住宅楼和一期是不是应该归在一个物管区域，边界谁定",
+      "main": "HOME9",
+      "gold": [
+        "HOME4",
+        "HOME9",
+        "HOME10"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "HOME4",
+        "HOME9",
+        "HOME10",
+        "WASTE11",
+        "LAB4"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "HOME4",
+          "HOME9",
+          "HOME10",
+          "WASTE11",
+          "LAB4",
+          "CARE10",
+          "NIGHT13",
+          "PAY13",
+          "SHOP13",
+          "WASTE21"
+        ]
+      }
+    },
+    {
+      "topic": "supervision",
+      "style": "新写",
+      "district": "奉贤区",
+      "text": "住宅小区的物业企业谁来监管",
+      "main": "HOME4",
+      "gold": [
+        "HOME4"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "HOME4",
+        "HOME9",
+        "HOME10",
+        "SHOP13",
+        "SHOP29"
+      ],
+      "manual": false,
+      "department": "奉贤区房管局",
+      "detected": [
+        "supervision"
+      ],
+      "rankings": {
+        "Agent首轮": [
+          "HOME4",
+          "HOME9",
+          "HOME10",
+          "SHOP13",
+          "SHOP29",
+          "WASTE23",
+          "AIR18",
+          "AIR4",
+          "WASTE3",
+          "SHOP3"
+        ]
+      }
+    },
+    {
+      "topic": "supervision",
+      "style": "新写",
+      "district": "崇明区",
+      "text": "居民区物管服务商的日常行业监督工作是哪家部门在做",
+      "main": "HOME4",
+      "gold": [
+        "HOME4"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "HOME4",
+        "HOME9",
+        "HOME10",
+        "SHOP13",
+        "NIGHT12"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "HOME4",
+          "HOME9",
+          "HOME10",
+          "SHOP13",
+          "NIGHT12",
+          "WASTE23",
+          "CARE10",
+          "SHOP29",
+          "WASTE3",
+          "AIR4"
+        ]
+      }
+    },
+    {
+      "topic": "wage",
+      "style": "新写",
+      "district": "静安区",
+      "text": "老板没有按月给我们结算劳动报酬，找劳动监察要去哪个地方",
+      "main": "LAB4",
+      "gold": [
+        "PAY11",
+        "PAY13",
+        "LAB4"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "PAY11",
+        "PAY13",
+        "LAB4",
+        "SHOP29",
+        "SHOP13"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "PAY11",
+          "PAY13",
+          "LAB4",
+          "SHOP29",
+          "SHOP13",
+          "CARE10",
+          "HOME9",
+          "WASTE23",
+          "NIGHT3",
+          "SHOP3"
+        ]
+      }
+    },
+    {
+      "topic": "wage",
+      "style": "新写",
+      "district": "普陀区",
+      "text": "公司几个月没有发工资了，能去单位注册地投诉吗",
+      "main": "LAB4",
+      "gold": [
+        "PAY11",
+        "PAY13",
+        "LAB4"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "PAY11",
+        "PAY13",
+        "LAB4",
+        "SHOP13",
+        "SHOP29"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "PAY11",
+          "PAY13",
+          "LAB4",
+          "SHOP13",
+          "SHOP29",
+          "AIR18",
+          "SHOP3",
+          "HOME9",
+          "HOME4",
+          "NIGHT13"
+        ]
+      }
+    },
+    {
+      "topic": "shop",
+      "style": "新写",
+      "district": "宝山区",
+      "text": "家门口店里买的热水壶用了两次就坏，商家不肯换货，该找哪里说理",
+      "main": "SHOP13",
+      "gold": [
+        "SHOP3",
+        "SHOP13"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "SHOP13",
+        "AIR18",
+        "SHOP29",
+        "NIGHT13",
+        "LAB4"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "SHOP13",
+          "AIR18",
+          "SHOP29",
+          "NIGHT13",
+          "LAB4",
+          "HOME9",
+          "HOME4",
+          "PAY13",
+          "NIGHT12",
+          "SHOP3"
+        ]
+      }
+    },
+    {
+      "topic": "shop",
+      "style": "新写",
+      "district": "嘉定区",
+      "text": "线下买到有质量问题的家电，请问向哪里投诉商家",
+      "main": "SHOP13",
+      "gold": [
+        "SHOP3",
+        "SHOP13"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "SHOP13",
+        "SHOP3",
+        "AIR18",
+        "SHOP29",
+        "AIR7"
+      ],
+      "manual": false,
+      "department": "嘉定区市场监督管理局",
+      "detected": [
+        "shop"
+      ],
+      "rankings": {
+        "Agent首轮": [
+          "SHOP13",
+          "SHOP3",
+          "AIR18",
+          "SHOP29",
+          "AIR7",
+          "HOME4",
+          "NIGHT3",
+          "HOME9",
+          "PAY13",
+          "LAB4"
+        ]
+      }
+    },
+    {
+      "topic": "school",
+      "style": "新写",
+      "district": "青浦区",
+      "text": "本市户籍，问一下2026年公办小学报名时怎么划片",
+      "main": "EDU-310118",
+      "gold": [
+        "EDU1",
+        "EDU-310118"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "EDU-310118",
+        "EDU1",
+        "HOME10",
+        "WASTE21",
+        "HOME4"
+      ],
+      "manual": false,
+      "department": "青浦区教育局",
+      "detected": [
+        "school"
+      ],
+      "rankings": {
+        "Agent首轮": [
+          "EDU-310118",
+          "EDU1",
+          "HOME10",
+          "WASTE21",
+          "HOME4",
+          "HOME9",
+          "WASTE11",
+          "WASTE3",
+          "LAB4",
+          "AIR16"
+        ]
+      }
+    },
+    {
+      "topic": "school",
+      "style": "新写",
+      "district": "奉贤区",
+      "text": "娃是本市户籍，想看二〇二六年幼升小的地段安排",
+      "main": "EDU-310120",
+      "gold": [
+        "EDU1",
+        "EDU-310120"
+      ],
+      "rounds": 1,
+      "graph_hits": [
+        "EDU-310120",
+        "EDU1",
+        "HOME4",
+        "AIR9",
+        "HOME10"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [
+        "school"
+      ],
+      "rankings": {
+        "Agent首轮": [
+          "EDU-310120",
+          "EDU1",
+          "HOME4",
+          "AIR9",
+          "HOME10",
+          "LAB4",
+          "WASTE21",
+          "AIR7",
+          "SHOP29",
+          "AIR16"
+        ]
+      }
+    },
+    {
+      "topic": "out",
+      "text": "单位员工打听住房公积金缴存比例",
+      "district": "黄浦区",
+      "rounds": 1,
+      "graph_hits": [
+        "LAB4",
+        "HOME9",
+        "PAY13",
+        "PAY11",
+        "WASTE11"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "LAB4",
+          "HOME9",
+          "PAY13",
+          "PAY11",
+          "WASTE11",
+          "WASTE23",
+          "HOME4",
+          "HOME10",
+          "EDU-310101",
+          "NIGHT3"
+        ]
+      }
+    },
+    {
+      "topic": "out",
+      "text": "餐馆招牌上有错别字",
+      "district": "徐汇区",
+      "rounds": 1,
+      "graph_hits": [
+        "AIR9",
+        "AIR7",
+        "AIR4",
+        "AIR18",
+        "AIR16"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "AIR9",
+          "AIR7",
+          "AIR4",
+          "AIR18",
+          "AIR16",
+          "SHOP3",
+          "SHOP29",
+          "SHOP13",
+          "EDU1",
+          "HOME10"
+        ]
+      }
+    },
+    {
+      "topic": "out",
+      "text": "家里装修声音太大楼下有意见",
+      "district": "长宁区",
+      "rounds": 1,
+      "graph_hits": [
+        "NIGHT12",
+        "NIGHT3",
+        "AIR18",
+        "NIGHT13",
+        "AIR9"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "NIGHT12",
+          "NIGHT3",
+          "AIR18",
+          "NIGHT13",
+          "AIR9",
+          "HOME4",
+          "HOME10",
+          "SHOP3",
+          "AIR4",
+          "AIR16"
+        ]
+      }
+    },
+    {
+      "topic": "out",
+      "text": "想办上海市老年公交卡",
+      "district": "静安区",
+      "rounds": 1,
+      "graph_hits": [
+        "CARE10",
+        "CARE4",
+        "WASTE21",
+        "EDU1",
+        "WASTE3"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "CARE10",
+          "CARE4",
+          "WASTE21",
+          "EDU1",
+          "WASTE3",
+          "HOME10",
+          "WASTE23",
+          "AIR9",
+          "HOME4",
+          "NIGHT13"
+        ]
+      }
+    },
+    {
+      "topic": "out",
+      "text": "中考报名需要什么材料",
+      "district": "普陀区",
+      "rounds": 1,
+      "graph_hits": [
+        "HOME10",
+        "SHOP3",
+        "SHOP29",
+        "NIGHT12",
+        "AIR7"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "HOME10",
+          "SHOP3",
+          "SHOP29",
+          "NIGHT12",
+          "AIR7",
+          "AIR18",
+          "EDU-310107",
+          "AIR16",
+          "LAB4",
+          "EDU1"
+        ]
+      }
+    },
+    {
+      "topic": "out",
+      "text": "公司开具离职证明流程",
+      "district": "虹口区",
+      "rounds": 1,
+      "graph_hits": [
+        "NIGHT3",
+        "NIGHT12",
+        "NIGHT13",
+        "HOME9",
+        "EDU1"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "NIGHT3",
+          "NIGHT12",
+          "NIGHT13",
+          "HOME9",
+          "EDU1",
+          "HOME4",
+          "PAY13",
+          "WASTE23",
+          "HOME10",
+          "WASTE21"
+        ]
+      }
+    },
+    {
+      "topic": "out",
+      "text": "住宅小区申请停车包月",
+      "district": "杨浦区",
+      "rounds": 1,
+      "graph_hits": [
+        "HOME9",
+        "HOME4",
+        "EDU-310110",
+        "NIGHT3",
+        "HOME10"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "HOME9",
+          "HOME4",
+          "EDU-310110",
+          "NIGHT3",
+          "HOME10",
+          "LAB4",
+          "CARE10",
+          "SHOP13",
+          "AIR7",
+          "AIR16"
+        ]
+      }
+    },
+    {
+      "topic": "out",
+      "text": "农贸市场活禽管理",
+      "district": "闵行区",
+      "rounds": 1,
+      "graph_hits": [
+        "SHOP13",
+        "SHOP29",
+        "WASTE3",
+        "HOME4",
+        "HOME10"
+      ],
+      "manual": true,
+      "department": "",
+      "detected": [],
+      "rankings": {
+        "Agent首轮": [
+          "SHOP13",
+          "SHOP29",
+          "WASTE3",
+          "HOME4",
+          "HOME10",
+          "HOME9",
+          "WASTE23",
+          "WASTE21",
+          "SHOP3",
+          "WASTE11"
+        ]
+      }
+    }
+  ]
+}

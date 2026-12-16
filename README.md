@@ -14,11 +14,25 @@
 
 | 尝试操作 | 核对结果 |
 | --- | --- |
-| 选「餐饮油烟」，展开「查看标准工单 JSON」 | 首次工单的原部门与理由为空，查看首次政策检索与职责补查 |
+| 选「餐饮油烟」，展开「查看标准工单 JSON」 | 首次工单的原部门与理由为空，查看原问和扩词召回及证据来源 |
 | 选「小学入学」，将虹口区改为嘉定区，重新研判 | 区级招生文件、部门名录和行政区代码一同切换 |
 | 对比徐汇「施工证明」与「噪声查处」 | 证明核发与查处权限分开判断，缺指定执法依据时保留人工核实 |
 | 选「退单复核」，再将工单来源改成「普通」 | 只有市房管局转派的对应工单会补查该系统的办理规范 |
 | 选「部门与事项」 | 切换 16 区并查看每个角色的来源链接和支持范围 |
+
+## PostgreSQL 与 BGE-M3 模式
+
+[检索设计、启动与实测](docs/retrieval.md) · [原回归集结果](docs/results/pg-bge.json) · [新增题结果](docs/results/challenge.json)
+
+在 Windows 上启动 Docker Desktop 和 Ollama，使用项目虚拟环境执行。服务仅在本机使用，数据库密码保存在不纳入 Git 的 .env 中。
+
+```powershell
+python -m pip install -r requirements-shanghai.txt
+ollama pull bge-m3
+.\scripts\shanghai.ps1 -FetchPdf
+```
+
+脚本拉起 PostgreSQL 16，准备 pgvector 数据与向量，启动 8756 工作台。首次 PDF 下载失败时可去掉 -FetchPdf 运行摘要版。界面会显示实际后端。前五条用于初次职责核验。展开证据卡片可检查对应原文条款或同文件摘要。
 
 ## 开发文档
 
@@ -28,7 +42,7 @@
 | 接入工单、检索和演示接口 | [HTTP 接口、内部 Python 方法与模型适配器](docs/api.md) · [六个联调请求](docs/requests.http) |
 | 导入接口定义或核对返回值 | [OpenAPI 3.1](docs/openapi.json) · [首次派单](docs/examples/dispatch.json) · [重复退单](docs/examples/repeat.json) · [人工复核](docs/examples/unclear.json) |
 
-## 快速开始
+## 快速开始 · 不依赖数据库的离线模式
 
 使用 Python 3.10 或 3.11。默认模式在安装依赖后可离线运行，无需 GPU、密钥或外部数据库。在仓库根目录的 PowerShell 中执行
 

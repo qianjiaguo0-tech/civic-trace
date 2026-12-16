@@ -19,6 +19,7 @@ from .sh_kb import (
     clean,
     read,
 )
+from .sh_rank import followup, rewrite
 
 router = APIRouter(prefix="/api/shanghai", tags=["上海 · 公开资料试点"])
 
@@ -145,7 +146,7 @@ def build(index):
         t = s["ticket"]
         issues = index.detect(t.text)
         gaps = guard(index, t, issues)
-        query = " ".join([t.text] + [i.title for i in issues])
+        query = t.text
         return {
             "issues": issues,
             "query": query,
@@ -178,28 +179,34 @@ def build(index):
                 hits[h.id] = h
             logs.append(
                 QueryLog(
-                    label="政策宽检", query=s["query"], added_ids=[h.id for h in picked]
+                    label="原问与扩词并行",
+                    query=rewrite(s["query"]),
+                    added_ids=[h.id for h in picked],
                 )
             )
         else:
-            for key in s["missing"]:
-                doc = index.by_id.get(key)
-                q = f"{doc.source} {doc.locator}" if doc else key
-                found = index.lookup(
-                    q, t.district, t.date, only={key}, procedure=actor == "judge"
+            procedure = actor == "judge"
+            q = followup(t.text, s["issues"], procedure)
+            related = (
+                []
+                if procedure
+                else list(dict.fromkeys(h.parent_id for h in ranking[:3]))[:2]
+            )
+            found = index.lookup(
+                q, t.district, t.date, limit=12, procedure=procedure, related=related
+            )
+            added = []
+            for h in found:
+                if h.id not in hits:
+                    hits[h.id] = h
+                    added.append(h.id)
+            logs.append(
+                QueryLog(
+                    label="程序核对" if procedure else "回溯高排名文件，补查职责与例外",
+                    query=q,
+                    added_ids=added,
                 )
-                added = []
-                for h in found:
-                    if h.id not in hits:
-                        hits[h.id] = h
-                        added.append(h.id)
-                logs.append(
-                    QueryLog(
-                        label="程序核对" if actor == "judge" else "定位缺失条款",
-                        query=q,
-                        added_ids=added,
-                    )
-                )
+            )
         n = len(s["rounds"]) + 1
         entry = Round(
             round=n,
@@ -358,7 +365,7 @@ def demo():
         "examples": read("examples"),
         "count": len(idx.docs),
         "office_count": len(idx.offices),
-        "encoder": "Transformer" if idx.encoder else "LSA",
+        **idx.status(),
         "issues": [
             {"title": i.title, "basis": i.basis, "role": i.role} for i in idx.issues
         ],

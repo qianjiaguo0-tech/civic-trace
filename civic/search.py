@@ -58,7 +58,7 @@ def features(q, d, region, day):
 class HybridIndex:
     """Shared candidate generation only. Each corpus owns its ranking policy."""
 
-    def __init__(self, docs, texts):
+    def __init__(self, docs, texts, *, sparse_only=False):
         self.docs = docs
         self.lex = {}
         for t in texts:
@@ -72,6 +72,8 @@ class HybridIndex:
             self.idf * tf * 2.5 / (tf + 1.5 * (0.25 + 0.75 * length / length.mean()))
         )
         self.encoder = None
+        if sparse_only:
+            return
         if path := os.getenv("CIVIC_ENCODER"):
             from sentence_transformers import SentenceTransformer
 

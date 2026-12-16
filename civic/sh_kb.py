@@ -1,16 +1,20 @@
 """Shanghai register compiler. Sources and summaries are reviewed offline."""
 
 import json
+import os
 import re
 from datetime import date
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlparse
 
+import numpy as np
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from . import sh_rank
 from .corpus import ROOT, Ticket
-from .search import HybridIndex, rrf, tokens
+from .search import HybridIndex
+from .sh_store import PgBGE, chunks, parent, read_articles
 
 DATA = ROOT / "data/shanghai"
 
@@ -65,6 +69,11 @@ class Evidence(Source, Clause):
 
 
 class Hit(Evidence):
+    parent_id: str | None = None
+    child_id: str | None = None
+    passage: str | None = None
+    context: str | None = None
+    original: bool = False
     bm25: int | None = None
     dense: int | None = None
     rrf: float | None = None
@@ -250,19 +259,60 @@ def clean(text):
     return re.sub(r"\s+", "", text)
 
 
-class ShanghaiIndex(HybridIndex):
-    def __init__(self):
+class ShanghaiIndex:
+    def __init__(self, profile=None):
         self.register, self.issues, docs, self.offices = compile_register()
+        self.profile = profile or os.getenv("CIVIC_SH_PROFILE", "offline")
+        if self.profile not in ("offline", "pg-bge"):
+            raise ValueError("Use offline or pg-bge")
+        self.store = None
+        self.articles = {}
+        if self.profile == "pg-bge":
+            self.store = PgBGE(self.register, self.issues, docs, read_articles(docs))
+            self.register = Register.model_validate(self.store.catalog["register"])
+            self.issues = [
+                Issue.model_validate(i) for i in self.store.catalog["issues"]
+            ]
+            docs = self.store.docs
+            self.articles = self.store.articles
+            self.offices = {(d.scope, d.role): d for d in docs if d.kind == "directory"}
         self.by_id = {d.id: d for d in docs}
-        indexed = [d for d in docs if d.kind != "directory"]
-        texts = [f"{d.source} {d.locator} {d.summary}" for d in indexed]
-        super().__init__(indexed, texts)
+        self.docs = [d for d in docs if d.kind != "directory"]
+        self.parts = self.store.parts if self.store else chunks(docs, {})
+        self.cids = {c.id: c for c in self.parts}
+        self.local = HybridIndex(
+            self.parts, [c.text for c in self.parts], sparse_only=bool(self.store)
+        )
+        self.encoder = (
+            "Ollama · BGE-M3"
+            if self.store
+            else ("Transformer" if self.local.encoder else "LSA")
+        )
+        self.weights = np.asarray(read("ranker")["weights"])
+        self.cross = None
+        if model := os.getenv("CIVIC_SH_CROSS"):
+            from .neural import CrossScorer
+
+            self.cross = CrossScorer(model)
+
+    def status(self):
+        return {
+            "storage": "PostgreSQL + pgvector" if self.store else "JSON + RAM",
+            "encoder": self.encoder,
+            "ranker": "Cross-Encoder" if self.cross else "Shanghai Pairwise",
+            "snapshot_id": self.store.version if self.store else "offline",
+            "chunks": len(self.parts),
+            "originals": len(self.articles),
+            "parents": len({parent(d) for d in self.docs}),
+        }
 
     def covered(self, day):
         return self.register.window_start <= day <= self.register.snapshot
 
     def detect(self, q):
-        return [i for i in self.issues if i.matches(clean(q))]
+        text = clean(q)
+        expanded = text + " " + sh_rank.normalize(text)
+        return [i for i in self.issues if i.matches(expanded)]
 
     def eligible(self, d, region, day):
         return (
@@ -272,44 +322,138 @@ class ShanghaiIndex(HybridIndex):
             and (not d.valid_until or d.valid_until >= day)
         )
 
-    def lookup(self, q, region, day, *, limit=10, only=None, procedure=False):
-        if not self.covered(day) or not clean(q):
-            return []
-        pool = [
-            i
-            for i, d in enumerate(self.docs)
-            if self.eligible(d, region, day)
-            and (only is None or d.id in only)
-            and (procedure or d.kind != "procedure")
+    def context(self, d, region, day):
+        if d.id in self.articles:
+            return self.articles[d.id]
+        siblings = [
+            x
+            for x in self.docs
+            if x.url == d.url
+            and x.kind == d.kind
+            and x.scope == d.scope
+            and self.eligible(x, region, day)
         ]
+        return "\n".join(x.locator + "　" + x.summary for x in siblings)
+
+    def lookup(self, q, region, day, *, limit=10, procedure=False, related=()):
+        if not self.covered(day) or not clean(q) or region not in DISTRICTS:
+            return []
+        docs = {
+            d.id: d
+            for d in self.docs
+            if self.eligible(d, region, day) and (d.kind == "procedure") == procedure
+        }
+        pool = [i for i, c in enumerate(self.parts) if c.eid in docs]
         if not pool:
             return []
-        a, b = self.routes(q, pool, max(24, limit))
-        fusion = rrf([a, b])
-        terms = {w for w in tokens(q) if len(w) == 2}
-        result = []
-        for i, value in fusion.items():
-            d = self.docs[i]
-            overlap = terms.intersection(
-                tokens(d.source + " " + d.locator + " " + d.summary)
+        # Retain the user's wording as a separate retrieval route.
+        rewritten = sh_rank.rewrite(q)
+        texts = list(dict.fromkeys((q, rewritten)))
+        dense = (
+            self.store.nearest(texts, region, day, procedure) if self.store else None
+        )
+        sparse_routes = []
+        dense_routes = []
+        for n, query in enumerate(texts):
+            if self.store:
+                values = self.local.bm @ (self.local.vector(query) > 0)
+                a = [
+                    i
+                    for i in sorted(pool, key=lambda i: (-values[i], self.parts[i].id))
+                    if values[i] > 0
+                ]
+                b_ids = dense[n]
+            else:
+                a, b = self.local.routes(query, pool, len(pool))
+                b_ids = [self.parts[i].id for i in b]
+            factor = 1.0 if n == 0 else 1.35
+            sparse_routes.append(([self.parts[i].id for i in a], factor))
+            dense_routes.append((b_ids, factor))
+
+        def collapse(routes):
+            # Count a long article once per route even if many spans match.
+            return [
+                (
+                    list(
+                        dict.fromkeys(
+                            self.cids[c].eid for c in ids if self.cids[c].eid in docs
+                        )
+                    )[: max(24, limit)],
+                    w,
+                )
+                for ids, w in routes
+            ]
+
+        sparse = collapse(sparse_routes)
+        semantic = collapse(dense_routes)
+        sm = sh_rank.weighted(sparse)
+        dm = sh_rank.weighted(semantic)
+        hybrid = sh_rank.weighted(sparse + [(r, w * 1.2) for r, w in semantic])
+        child_scores = sh_rank.weighted(sparse_routes + dense_routes)
+        best = {}
+        for cid in sorted(child_scores, key=lambda key: (-child_scores[key], key)):
+            best.setdefault(self.cids[cid].eid, cid)
+        if not hybrid:
+            return []
+
+        def positions(scores):
+            return {
+                k: r
+                for r, k in enumerate(
+                    sorted(scores, key=lambda key: (-scores[key], key)), 1
+                )
+            }
+
+        bm25, vec = positions(sm), positions(dm)
+        keys = sorted(hybrid, key=lambda k: (-hybrid[k], k))[: max(24, limit)]
+        rerank = [
+            float(sh_rank.features(rewritten, docs[k], region, day) @ self.weights)
+            for k in keys
+        ]
+        if self.cross:
+            rerank = self.cross(
+                [
+                    (f"{region} {day} {rewritten}", sh_rank.pair_text(docs[k]))
+                    for k in keys
+                ]
             )
-            if not overlap:
-                continue
-            score = value + len(overlap) / max(len(terms), 1)
+        result = []
+        for key, rel in zip(keys, rerank, strict=True):
+            d = docs[key]
+            child = self.cids[best[key]]
             result.append(
                 Hit(
-                    **d.model_dump(exclude_defaults=True),
-                    bm25=a.index(i) + 1 if i in a else None,
-                    dense=b.index(i) + 1 if i in b else None,
-                    rrf=round(value, 6),
-                    score=round(score, 6),
+                    **d.model_dump(),
+                    parent_id=parent(d),
+                    child_id=child.id,
+                    passage=child.text,
+                    context=self.context(d, region, day),
+                    original=key in self.articles,
+                    bm25=bm25.get(key),
+                    dense=vec.get(key),
+                    rrf=round(hybrid[key], 6),
+                    score=round(float(rel) + 6.0 * hybrid[key], 6),
                 )
             )
-        return sorted(result, key=lambda h: (-h.score, h.id))[:limit]
+        ordered = sorted(result, key=lambda h: (-h.score, h.id))
+        if related:
+            # Follow-up can also recover siblings of previously ranked sources.
+            # Use the filtered pool, not the list of IDs expected by the matcher.
+            ranked = {h.id: h for h in ordered}
+            for d in docs.values():
+                if parent(d) in related and d.id not in ranked:
+                    ordered.append(
+                        Hit(
+                            **d.model_dump(),
+                            parent_id=parent(d),
+                            context=self.context(d, region, day),
+                            original=d.id in self.articles,
+                        )
+                    )
+            ordered.sort(key=lambda h: h.parent_id not in related)
+        return ordered[:limit]
 
 
 if __name__ == "__main__":
-    reg, issues, docs, names = compile_register()
-    print(
-        f"{reg.snapshot} · {len(reg.districts)} 区 · {len(names)} 条部门映射 · {len(docs) - len(names)} 条政策与文件索引 · {len(issues)} 类事项"
-    )
+    idx = ShanghaiIndex()
+    print(idx.status(), len(idx.docs), len(idx.offices))

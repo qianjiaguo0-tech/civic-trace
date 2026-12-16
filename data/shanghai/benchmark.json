@@ -1,0 +1,1027 @@
+[
+  {
+    "topic": "fumes",
+    "style": "直述",
+    "district": "黄浦区",
+    "text": "餐馆油烟往小区排，投诉找谁核实",
+    "main": "AIR18",
+    "gold": [
+      "AIR4",
+      "AIR9",
+      "AIR18",
+      "AIR16"
+    ]
+  },
+  {
+    "topic": "fumes",
+    "style": "直述",
+    "district": "静安区",
+    "text": "饭店排烟影响楼上住户，能举报吗",
+    "main": "AIR18",
+    "gold": [
+      "AIR4",
+      "AIR9",
+      "AIR18",
+      "AIR16"
+    ]
+  },
+  {
+    "topic": "fumes",
+    "style": "直述",
+    "district": "杨浦区",
+    "text": "楼下餐饮店的油烟味太冲，向谁反映",
+    "main": "AIR18",
+    "gold": [
+      "AIR4",
+      "AIR9",
+      "AIR18",
+      "AIR16"
+    ]
+  },
+  {
+    "topic": "fumes",
+    "style": "口语",
+    "district": "嘉定区",
+    "text": "一楼炒菜的小饭馆排出的烟全飘进卧室了，谁来管",
+    "main": "AIR18",
+    "gold": [
+      "AIR4",
+      "AIR9",
+      "AIR18",
+      "AIR16"
+    ]
+  },
+  {
+    "topic": "fumes",
+    "style": "口语",
+    "district": "松江区",
+    "text": "楼下烧烤摊一开火家里就全是油味，想反映给相关部门",
+    "main": "AIR18",
+    "gold": [
+      "AIR4",
+      "AIR9",
+      "AIR18",
+      "AIR16"
+    ]
+  },
+  {
+    "topic": "site",
+    "style": "直述",
+    "district": "虹口区",
+    "text": "开餐馆前想咨询选址能不能通过",
+    "main": "AIR7",
+    "gold": [
+      "AIR4",
+      "AIR7"
+    ]
+  },
+  {
+    "topic": "site",
+    "style": "直述",
+    "district": "宝山区",
+    "text": "餐饮项目选址可以问哪个部门",
+    "main": "AIR7",
+    "gold": [
+      "AIR4",
+      "AIR7"
+    ]
+  },
+  {
+    "topic": "site",
+    "style": "直述",
+    "district": "金山区",
+    "text": "这里能开一家饭店吗，准备炒菜",
+    "main": "AIR7",
+    "gold": [
+      "AIR4",
+      "AIR7"
+    ]
+  },
+  {
+    "topic": "site",
+    "style": "口语",
+    "district": "奉贤区",
+    "text": "商住楼底层能不能开个面馆，向哪里打听",
+    "main": "AIR7",
+    "gold": [
+      "AIR4",
+      "AIR7"
+    ]
+  },
+  {
+    "topic": "site",
+    "style": "口语",
+    "district": "徐汇区",
+    "text": "打算租沿街商铺做炒菜生意，想提前问这个地址行不行",
+    "main": "AIR7",
+    "gold": [
+      "AIR4",
+      "AIR7"
+    ]
+  },
+  {
+    "topic": "night",
+    "style": "直述",
+    "district": "浦东新区",
+    "text": "夜间施工证明要向哪里申请",
+    "main": "NIGHT3",
+    "gold": [
+      "NIGHT3",
+      "NIGHT12"
+    ]
+  },
+  {
+    "topic": "night",
+    "style": "直述",
+    "district": "青浦区",
+    "text": "建设工程夜间作业许可找谁办",
+    "main": "NIGHT3",
+    "gold": [
+      "NIGHT3",
+      "NIGHT12"
+    ]
+  },
+  {
+    "topic": "night",
+    "style": "直述",
+    "district": "黄浦区",
+    "text": "工地晚上浇筑混凝土要办什么证明",
+    "main": "NIGHT3",
+    "gold": [
+      "NIGHT3",
+      "NIGHT12"
+    ]
+  },
+  {
+    "topic": "night",
+    "style": "口语",
+    "district": "静安区",
+    "text": "建筑项目通宵作业的批文找哪个单位申请",
+    "main": "NIGHT3",
+    "gold": [
+      "NIGHT3",
+      "NIGHT12"
+    ]
+  },
+  {
+    "topic": "night",
+    "style": "口语",
+    "district": "杨浦区",
+    "text": "工地计划半夜连续干活，报批应该找谁",
+    "main": "NIGHT3",
+    "gold": [
+      "NIGHT3",
+      "NIGHT12"
+    ]
+  },
+  {
+    "topic": "noise",
+    "style": "直述",
+    "district": "崇明区",
+    "text": "夜间施工噪声扰民可以找谁查处",
+    "main": "NIGHT13",
+    "gold": [
+      "NIGHT13"
+    ]
+  },
+  {
+    "topic": "noise",
+    "style": "直述",
+    "district": "长宁区",
+    "text": "要求查处夜里工地施工噪音",
+    "main": "NIGHT13",
+    "gold": [
+      "NIGHT13"
+    ]
+  },
+  {
+    "topic": "noise",
+    "style": "直述",
+    "district": "虹口区",
+    "text": "隔壁工地半夜吵得睡不着，谁去管",
+    "main": "NIGHT13",
+    "gold": [
+      "NIGHT13"
+    ]
+  },
+  {
+    "topic": "noise",
+    "style": "口语",
+    "district": "宝山区",
+    "text": "有人在深夜搞建筑作业，能让执法人员去制止吗",
+    "main": "NIGHT13",
+    "gold": [
+      "NIGHT13"
+    ]
+  },
+  {
+    "topic": "noise",
+    "style": "口语",
+    "district": "金山区",
+    "text": "凌晨两点挖掘机在工地轰隆隆响，投诉给谁",
+    "main": "NIGHT13",
+    "gold": [
+      "NIGHT13"
+    ]
+  },
+  {
+    "topic": "collection",
+    "style": "直述",
+    "district": "普陀区",
+    "text": "干垃圾湿垃圾又被混装了，谁监管收运单位",
+    "main": "WASTE11",
+    "gold": [
+      "WASTE3",
+      "WASTE11",
+      "WASTE23"
+    ]
+  },
+  {
+    "topic": "collection",
+    "style": "直述",
+    "district": "闵行区",
+    "text": "生活垃圾车不分类收运要找谁",
+    "main": "WASTE11",
+    "gold": [
+      "WASTE3",
+      "WASTE11",
+      "WASTE23"
+    ]
+  },
+  {
+    "topic": "collection",
+    "style": "直述",
+    "district": "浦东新区",
+    "text": "生活垃圾混收混运的情况哪里能投诉",
+    "main": "WASTE11",
+    "gold": [
+      "WASTE3",
+      "WASTE11",
+      "WASTE23"
+    ]
+  },
+  {
+    "topic": "collection",
+    "style": "口语",
+    "district": "青浦区",
+    "text": "分类投放的厨余和其他废物被环卫车倒在一起拉走了",
+    "main": "WASTE11",
+    "gold": [
+      "WASTE3",
+      "WASTE11",
+      "WASTE23"
+    ]
+  },
+  {
+    "topic": "collection",
+    "style": "口语",
+    "district": "黄浦区",
+    "text": "垃圾车把分好类的几桶全混到一个车厢送走，谁查",
+    "main": "WASTE11",
+    "gold": [
+      "WASTE3",
+      "WASTE11",
+      "WASTE23"
+    ]
+  },
+  {
+    "topic": "street",
+    "style": "直述",
+    "district": "嘉定区",
+    "text": "路边堆积的无主生活垃圾谁负责清除",
+    "main": "WASTE21",
+    "gold": [
+      "WASTE3",
+      "WASTE21"
+    ]
+  },
+  {
+    "topic": "street",
+    "style": "直述",
+    "district": "松江区",
+    "text": "公共场所无人认领的生活垃圾该由谁清运",
+    "main": "WASTE21",
+    "gold": [
+      "WASTE3",
+      "WASTE21"
+    ]
+  },
+  {
+    "topic": "street",
+    "style": "直述",
+    "district": "崇明区",
+    "text": "道路上出现无主生活垃圾，请安排收走",
+    "main": "WASTE21",
+    "gold": [
+      "WASTE3",
+      "WASTE21"
+    ]
+  },
+  {
+    "topic": "street",
+    "style": "口语",
+    "district": "长宁区",
+    "text": "人行道上丢了好几袋剩饭菜和日用废物，找不到是谁扔的",
+    "main": "WASTE21",
+    "gold": [
+      "WASTE3",
+      "WASTE21"
+    ]
+  },
+  {
+    "topic": "street",
+    "style": "口语",
+    "district": "虹口区",
+    "text": "马路旁一堆没人认领的居民日常垃圾，谁来拉走",
+    "main": "WASTE21",
+    "gold": [
+      "WASTE3",
+      "WASTE21"
+    ]
+  },
+  {
+    "topic": "care",
+    "style": "直述",
+    "district": "奉贤区",
+    "text": "养老机构首次备案找哪个部门",
+    "main": "CARE10",
+    "gold": [
+      "CARE4",
+      "CARE10"
+    ]
+  },
+  {
+    "topic": "care",
+    "style": "直述",
+    "district": "徐汇区",
+    "text": "养老院收了老人后应向哪里备案",
+    "main": "CARE10",
+    "gold": [
+      "CARE4",
+      "CARE10"
+    ]
+  },
+  {
+    "topic": "care",
+    "style": "直述",
+    "district": "普陀区",
+    "text": "敬老院登记好了，去哪里做备案",
+    "main": "CARE10",
+    "gold": [
+      "CARE4",
+      "CARE10"
+    ]
+  },
+  {
+    "topic": "care",
+    "style": "口语",
+    "district": "闵行区",
+    "text": "刚开办的养老服务机构已经住进第一批老人，向哪里报备",
+    "main": "CARE10",
+    "gold": [
+      "CARE4",
+      "CARE10"
+    ]
+  },
+  {
+    "topic": "care",
+    "style": "口语",
+    "district": "浦东新区",
+    "text": "老人院已经办完登记，也开始接收老人了，下一步要报给哪里",
+    "main": "CARE10",
+    "gold": [
+      "CARE4",
+      "CARE10"
+    ]
+  },
+  {
+    "topic": "zone",
+    "style": "直述",
+    "district": "静安区",
+    "text": "小区物业管理区域如何核定",
+    "main": "HOME9",
+    "gold": [
+      "HOME4",
+      "HOME9",
+      "HOME10"
+    ]
+  },
+  {
+    "topic": "zone",
+    "style": "直述",
+    "district": "杨浦区",
+    "text": "住宅物业管理区域划分由哪个部门确认",
+    "main": "HOME9",
+    "gold": [
+      "HOME4",
+      "HOME9",
+      "HOME10"
+    ]
+  },
+  {
+    "topic": "zone",
+    "style": "直述",
+    "district": "嘉定区",
+    "text": "两个小区要调整物业管理区域找谁",
+    "main": "HOME10",
+    "gold": [
+      "HOME4",
+      "HOME9",
+      "HOME10"
+    ]
+  },
+  {
+    "topic": "zone",
+    "style": "口语",
+    "district": "松江区",
+    "text": "新建小区的物业服务范围边界由哪个单位来划",
+    "main": "HOME9",
+    "gold": [
+      "HOME4",
+      "HOME9",
+      "HOME10"
+    ]
+  },
+  {
+    "topic": "zone",
+    "style": "口语",
+    "district": "崇明区",
+    "text": "两期住宅属于同一个物业管理片区吗，谁能划清界线",
+    "main": "HOME9",
+    "gold": [
+      "HOME4",
+      "HOME9",
+      "HOME10"
+    ]
+  },
+  {
+    "topic": "supervision",
+    "style": "直述",
+    "district": "宝山区",
+    "text": "谁监管住宅小区里的物业公司",
+    "main": "HOME4",
+    "gold": [
+      "HOME4"
+    ]
+  },
+  {
+    "topic": "supervision",
+    "style": "直述",
+    "district": "金山区",
+    "text": "小区物业服务企业的行业监管归谁",
+    "main": "HOME4",
+    "gold": [
+      "HOME4"
+    ]
+  },
+  {
+    "topic": "supervision",
+    "style": "直述",
+    "district": "奉贤区",
+    "text": "住宅物业企业由哪个监管部门负责",
+    "main": "HOME4",
+    "gold": [
+      "HOME4"
+    ]
+  },
+  {
+    "topic": "supervision",
+    "style": "口语",
+    "district": "徐汇区",
+    "text": "我们小区的物管公司归哪个政府单位管",
+    "main": "HOME4",
+    "gold": [
+      "HOME4"
+    ]
+  },
+  {
+    "topic": "supervision",
+    "style": "口语",
+    "district": "普陀区",
+    "text": "想了解居民楼物业服务商的行业主管单位",
+    "main": "HOME4",
+    "gold": [
+      "HOME4"
+    ]
+  },
+  {
+    "topic": "wage",
+    "style": "直述",
+    "district": "青浦区",
+    "text": "公司拖欠工资，应该去哪个区投诉",
+    "main": "LAB4",
+    "gold": [
+      "PAY11",
+      "PAY13",
+      "LAB4"
+    ]
+  },
+  {
+    "topic": "wage",
+    "style": "直述",
+    "district": "黄浦区",
+    "text": "用人单位欠薪该去哪里找劳动监察",
+    "main": "LAB4",
+    "gold": [
+      "PAY11",
+      "PAY13",
+      "LAB4"
+    ]
+  },
+  {
+    "topic": "wage",
+    "style": "直述",
+    "district": "静安区",
+    "text": "工厂不发工资，向谁反映好",
+    "main": "LAB4",
+    "gold": [
+      "PAY11",
+      "PAY13",
+      "LAB4"
+    ]
+  },
+  {
+    "topic": "wage",
+    "style": "口语",
+    "district": "杨浦区",
+    "text": "在私企上班两个月了，薪水一直没到账，去哪里求助",
+    "main": "LAB4",
+    "gold": [
+      "PAY11",
+      "PAY13",
+      "LAB4"
+    ]
+  },
+  {
+    "topic": "wage",
+    "style": "口语",
+    "district": "嘉定区",
+    "text": "老板一直压着我几个月的工钱，劳动监察投诉按什么地点办理",
+    "main": "LAB4",
+    "gold": [
+      "PAY11",
+      "PAY13",
+      "LAB4"
+    ]
+  },
+  {
+    "topic": "shop",
+    "style": "直述",
+    "district": "长宁区",
+    "text": "实体店购买衣服有质量问题，退货投诉归哪里管",
+    "main": "SHOP13",
+    "gold": [
+      "SHOP3",
+      "SHOP13"
+    ]
+  },
+  {
+    "topic": "shop",
+    "style": "直述",
+    "district": "虹口区",
+    "text": "线下门店拒绝退款，我该找谁调解",
+    "main": "SHOP13",
+    "gold": [
+      "SHOP3",
+      "SHOP13"
+    ]
+  },
+  {
+    "topic": "shop",
+    "style": "直述",
+    "district": "宝山区",
+    "text": "商场买的鞋坏了想退换货，去哪个区投诉",
+    "main": "SHOP13",
+    "gold": [
+      "SHOP3",
+      "SHOP13"
+    ]
+  },
+  {
+    "topic": "shop",
+    "style": "口语",
+    "district": "金山区",
+    "text": "在家附近店铺买的电饭锅坏了，商家不肯退钱，向哪里投诉",
+    "main": "SHOP13",
+    "gold": [
+      "SHOP3",
+      "SHOP13"
+    ]
+  },
+  {
+    "topic": "shop",
+    "style": "口语",
+    "district": "奉贤区",
+    "text": "去百货店给自己买了个劣质包，柜台不给换，谁能帮忙调解",
+    "main": "SHOP13",
+    "gold": [
+      "SHOP3",
+      "SHOP13"
+    ]
+  },
+  {
+    "topic": "school",
+    "style": "直述",
+    "district": "闵行区",
+    "text": "2026年公办小学入学本区有什么规定",
+    "main": "EDU-{code}",
+    "gold": [
+      "EDU1",
+      "EDU-{code}"
+    ]
+  },
+  {
+    "topic": "school",
+    "style": "直述",
+    "district": "浦东新区",
+    "text": "想了解2026年本市户籍小学对口招生办法",
+    "main": "EDU-{code}",
+    "gold": [
+      "EDU1",
+      "EDU-{code}"
+    ]
+  },
+  {
+    "topic": "school",
+    "style": "直述",
+    "district": "青浦区",
+    "text": "咨询2026年幼升小划片入学安排",
+    "main": "EDU-{code}",
+    "gold": [
+      "EDU1",
+      "EDU-{code}"
+    ]
+  },
+  {
+    "topic": "school",
+    "style": "口语",
+    "district": "黄浦区",
+    "text": "孩子2026年要上一年级，怎样查看本区招生政策",
+    "main": "EDU-{code}",
+    "gold": [
+      "EDU1",
+      "EDU-{code}"
+    ]
+  },
+  {
+    "topic": "school",
+    "style": "口语",
+    "district": "静安区",
+    "text": "今年是2026年，娃读一年级按住址分学校的规则去哪看",
+    "main": "EDU-{code}",
+    "gold": [
+      "EDU1",
+      "EDU-{code}"
+    ]
+  },
+  {
+    "topic": "out",
+    "district": "黄浦区",
+    "text": "商场电梯突然停了需要检修"
+  },
+  {
+    "topic": "out",
+    "district": "徐汇区",
+    "text": "想咨询个人养老金怎么领取"
+  },
+  {
+    "topic": "out",
+    "district": "长宁区",
+    "text": "小区垃圾房设计图纸谁能提供"
+  },
+  {
+    "topic": "out",
+    "district": "静安区",
+    "text": "住宅申请装充电桩需要什么手续"
+  },
+  {
+    "topic": "out",
+    "district": "普陀区",
+    "text": "公司社保缴费记录查询"
+  },
+  {
+    "topic": "out",
+    "district": "虹口区",
+    "text": "学校门前车辆乱停放"
+  },
+  {
+    "topic": "out",
+    "district": "杨浦区",
+    "text": "生态环境部门的上班时间是几点"
+  },
+  {
+    "topic": "out",
+    "district": "闵行区",
+    "text": "物业费涨价合理吗"
+  },
+  {
+    "topic": "out",
+    "district": "宝山区",
+    "text": "申请企业名称变更登记"
+  },
+  {
+    "topic": "out",
+    "district": "嘉定区",
+    "text": "我想查一下餐馆的食品经营许可证"
+  },
+  {
+    "topic": "out",
+    "district": "浦东新区",
+    "text": "生活垃圾分类知识讲座在哪里参加"
+  },
+  {
+    "topic": "out",
+    "district": "金山区",
+    "text": "咨询道路施工封路的交通安排"
+  },
+  {
+    "topic": "out",
+    "district": "松江区",
+    "text": "社区日间照护中心服务收费"
+  },
+  {
+    "topic": "out",
+    "district": "青浦区",
+    "text": "询问养老院每月床位费"
+  },
+  {
+    "topic": "out",
+    "district": "奉贤区",
+    "text": "消费者如何查询快递物流信息"
+  },
+  {
+    "topic": "out",
+    "district": "崇明区",
+    "text": "如何报考建设工程造价师"
+  },
+  {
+    "topic": "fumes",
+    "style": "追加",
+    "district": "黄浦区",
+    "text": "楼下川菜馆一到饭点烟气就往屋里钻，请问谁能处理",
+    "main": "AIR18",
+    "gold": [
+      "AIR4",
+      "AIR9",
+      "AIR18",
+      "AIR16"
+    ]
+  },
+  {
+    "topic": "fumes",
+    "style": "追加",
+    "district": "闵行区",
+    "text": "餐饮商家的烟道一直往外冒油烟，如何投诉",
+    "main": "AIR18",
+    "gold": [
+      "AIR4",
+      "AIR9",
+      "AIR18",
+      "AIR16"
+    ]
+  },
+  {
+    "topic": "site",
+    "style": "追加",
+    "district": "静安区",
+    "text": "准备在楼下做个小吃铺，地点合规找什么单位问",
+    "main": "AIR7",
+    "gold": [
+      "AIR4",
+      "AIR7"
+    ]
+  },
+  {
+    "topic": "site",
+    "style": "追加",
+    "district": "浦东新区",
+    "text": "想先了解餐饮店开在居民楼底商行不行",
+    "main": "AIR7",
+    "gold": [
+      "AIR4",
+      "AIR7"
+    ]
+  },
+  {
+    "topic": "night",
+    "style": "追加",
+    "district": "杨浦区",
+    "text": "施工方夜里要打桩，找哪个机关出具准许作业的文件",
+    "main": "NIGHT3",
+    "gold": [
+      "NIGHT3",
+      "NIGHT12"
+    ]
+  },
+  {
+    "topic": "night",
+    "style": "追加",
+    "district": "青浦区",
+    "text": "工地晚上十点后施工需要去哪里办手续",
+    "main": "NIGHT3",
+    "gold": [
+      "NIGHT3",
+      "NIGHT12"
+    ]
+  },
+  {
+    "topic": "noise",
+    "style": "追加",
+    "district": "嘉定区",
+    "text": "旁边建楼的后半夜还在敲打，吵得没法睡，找谁执法",
+    "main": "NIGHT13",
+    "gold": [
+      "NIGHT13"
+    ]
+  },
+  {
+    "topic": "noise",
+    "style": "追加",
+    "district": "黄浦区",
+    "text": "建筑施工通宵打钻扰民，哪个部门查处",
+    "main": "NIGHT13",
+    "gold": [
+      "NIGHT13"
+    ]
+  },
+  {
+    "topic": "collection",
+    "style": "追加",
+    "district": "松江区",
+    "text": "环卫师傅收走小区生活垃圾时把四类倒成一车，能查一下吗",
+    "main": "WASTE11",
+    "gold": [
+      "WASTE3",
+      "WASTE11",
+      "WASTE23"
+    ]
+  },
+  {
+    "topic": "collection",
+    "style": "追加",
+    "district": "静安区",
+    "text": "清运车把已经分好的干湿两桶混到一起，有谁监管",
+    "main": "WASTE11",
+    "gold": [
+      "WASTE3",
+      "WASTE11",
+      "WASTE23"
+    ]
+  },
+  {
+    "topic": "street",
+    "style": "追加",
+    "district": "崇明区",
+    "text": "公共步道被人扔了好几包家庭废弃物，找不到当事人，谁来清理",
+    "main": "WASTE21",
+    "gold": [
+      "WASTE3",
+      "WASTE21"
+    ]
+  },
+  {
+    "topic": "street",
+    "style": "追加",
+    "district": "杨浦区",
+    "text": "大街上堆了一片不知道谁丢的生活垃圾，请联系清走",
+    "main": "WASTE21",
+    "gold": [
+      "WASTE3",
+      "WASTE21"
+    ]
+  },
+  {
+    "topic": "care",
+    "style": "追加",
+    "district": "长宁区",
+    "text": "养老公寓接收入住长者后，应该向哪个机关报送备案材料",
+    "main": "CARE10",
+    "gold": [
+      "CARE4",
+      "CARE10"
+    ]
+  },
+  {
+    "topic": "care",
+    "style": "追加",
+    "district": "嘉定区",
+    "text": "敬老机构正式运营接收老人后该找谁报备",
+    "main": "CARE10",
+    "gold": [
+      "CARE4",
+      "CARE10"
+    ]
+  },
+  {
+    "topic": "zone",
+    "style": "追加",
+    "district": "虹口区",
+    "text": "新住宅交付前怎么认定物业管辖的地块范围",
+    "main": "HOME9",
+    "gold": [
+      "HOME4",
+      "HOME9",
+      "HOME10"
+    ]
+  },
+  {
+    "topic": "zone",
+    "style": "追加",
+    "district": "松江区",
+    "text": "住宅区打算重新划定物业管理区域，向谁提出",
+    "main": "HOME10",
+    "gold": [
+      "HOME4",
+      "HOME9",
+      "HOME10"
+    ]
+  },
+  {
+    "topic": "supervision",
+    "style": "追加",
+    "district": "宝山区",
+    "text": "负责小区楼道清洁的那家物业服务企业，主管单位是哪家",
+    "main": "HOME4",
+    "gold": [
+      "HOME4"
+    ]
+  },
+  {
+    "topic": "supervision",
+    "style": "追加",
+    "district": "崇明区",
+    "text": "居民住宅的物管单位日常受谁监督",
+    "main": "HOME4",
+    "gold": [
+      "HOME4"
+    ]
+  },
+  {
+    "topic": "wage",
+    "style": "追加",
+    "district": "金山区",
+    "text": "上班的地方和公司注册地不一样，拖欠劳动报酬向哪边监察部门投诉",
+    "main": "LAB4",
+    "gold": [
+      "PAY11",
+      "PAY13",
+      "LAB4"
+    ]
+  },
+  {
+    "topic": "wage",
+    "style": "追加",
+    "district": "长宁区",
+    "text": "企业连着三个月没给员工发工资，劳动保障部门按哪个地点受理",
+    "main": "LAB4",
+    "gold": [
+      "PAY11",
+      "PAY13",
+      "LAB4"
+    ]
+  },
+  {
+    "topic": "shop",
+    "style": "追加",
+    "district": "奉贤区",
+    "text": "在商店买的家用台灯有毛病，店家拒绝退货，向哪儿投诉",
+    "main": "SHOP13",
+    "gold": [
+      "SHOP3",
+      "SHOP13"
+    ]
+  },
+  {
+    "topic": "shop",
+    "style": "追加",
+    "district": "虹口区",
+    "text": "我在卖场买的皮鞋开胶了，商家推脱售后，想找人调解",
+    "main": "SHOP13",
+    "gold": [
+      "SHOP3",
+      "SHOP13"
+    ]
+  },
+  {
+    "topic": "school",
+    "style": "追加",
+    "district": "徐汇区",
+    "text": "请问2026学年本区小学新生按片区怎么安排",
+    "main": "EDU-{code}",
+    "gold": [
+      "EDU1",
+      "EDU-{code}"
+    ]
+  },
+  {
+    "topic": "school",
+    "style": "追加",
+    "district": "宝山区",
+    "text": "想查2026年上海本区适龄儿童读公办一年级的政策",
+    "main": "EDU-{code}",
+    "gold": [
+      "EDU1",
+      "EDU-{code}"
+    ]
+  }
+]

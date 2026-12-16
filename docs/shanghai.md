@@ -27,8 +27,8 @@ for item in result["citations"]:
 
 | 方法与路径 | 输入 | 返回 |
 | --- | --- | --- |
-| GET /api/shanghai/demo | 无 | window_start、snapshot、code_source、districts、regions、count、office_count、issues、encoder、examples。部门可单独指定来源，否则继承区级出处。提交 examples 前删除 label |
-| GET /api/shanghai/search | q 为 2 至 800 字，district 为区全名，day 为 YYYY-MM-DD，limit 默认 10，范围 1 至 24 | 条款候选列表。按全国、上海和本区筛选。排除办理程序和部门名录。跨版本窗口或没有重合词时返回空列表 |
+| GET /api/shanghai/demo | 无 | window_start、snapshot、code_source、districts、regions、count、office_count、issues、encoder、ranker、storage、snapshot_id、chunks、originals、parents、examples。部门可单独指定来源，否则继承区级出处。提交 examples 前删除 label |
+| GET /api/shanghai/search | q 为 2 至 800 字，district 为区全名，day 为 YYYY-MM-DD，limit 默认 10，范围 1 至 24 | 条款候选列表。按全国、上海和本区筛选。排除办理程序和部门名录。窗口外返回空列表。语义通道允许没有字面重合的候选，返回条款不代表可派单 |
 | POST /api/shanghai/analyze | 下表中的标准工单，JSON 请求体 | Result。缺少业务证据返回 200 和人工核实提示。字段格式、区名、枚举、条数不符合契约返回 422 |
 
 | 字段 | 规则 |
@@ -62,7 +62,7 @@ flowchart LR
 | ticket | 调用方传入 ShanghaiTicket，四节点共享 |
 | issues | parse 识别受控事项，match 再据此核对证据与职责 |
 | gaps | parse 记录辖区、年度、特殊区域等问题，match 追加证据缺口，judge 汇总到 result.gaps |
-| query | parse 将识别出的事项标题加到正文，retrieve 用作首轮查询 |
+| query | parse 保留原文，retrieve 并行使用原文和规则扩展词，改写内容记录在 rounds 中 |
 | hits | retrieve 按证据 ID 合并首轮前五名和补查结果，match 和 judge 按必需 ID 取证 |
 | ranking | retrieve 保存首轮最多十条候选供调试 |
 | request | 当前检索请求方为 parse、match 或 judge。用于限定回调方向和次数 |
@@ -72,7 +72,7 @@ flowchart LR
 | trace | 各节点按执行顺序追加说明，不包含隐式推理内容 |
 | result | judge 输出 Result，工作流结束 |
 
-首次检索不传候选部门。BM25 和本地 LSA 分别排序，再做 RRF 融合与双字词覆盖度排序。配置 CIVIC_ENCODER 可换用本地向量模型。首轮遗漏的必需条款按来源和定位字段检索指定 ID，仍受相同区划和日期约束。两个下游节点最多各补查一次，整图最多三轮。当前事项识别使用关键词组合、排除词和显式条件，职责及证据关联由人工维护。没有将虚构语料的排序权重、历史判例或评测数字用于上海版。
+首轮不传候选部门。原问和扩词分别做 BM25 与稠密召回，按条款去重，加权 RRF 融合并用上海成对排序模型精排。职责补查会扩展职责、管辖与例外条件，回看首轮高排名来源的兄弟条款。程序补查单独检索房管办理规范。两个节点最多各补查一次，整图最多三轮。缺口 ID 只用于检查证据是否齐全。事项识别和职责关联仍依赖受控规则。详见[数据库、训练和检索实测](retrieval.md)。
 
 ## 知识库与适用边界
 
@@ -94,7 +94,7 @@ flowchart LR
 
 1. 核查政府官网原文、修正决定、失效记录、适用年度和授权范围。录入来源、链接、定位、摘要及有效期，为新版本分配新 ID。核验区级机构名称和挂牌关系。
 2. 在[事项配置](../data/shanghai/issues.json)填写部门角色、属地依据、每组至少命中一词的 groups、排除词 exclude、必需条款 required 及核实提示。只有确定适用范围后再更新快照窗口。跨年度应分版维护，不能直接把 2026 年招生规则沿用到下一年。
-3. 执行 `python -m civic.sh_kb` 校验目录结构、引文 ID、政府域名、区划和日期字段。该命令不联网，不判断官网是否变更。重启服务重建内存索引。
+3. 执行 `python -m civic.sh_kb` 校验目录结构、引文 ID、政府域名、区划和日期字段。离线模式不联网。pg-bge 模式会连接本地数据库和 Ollama，按版本建立或复用快照。两种模式均不自动判断官网是否变更。
 4. 运行 `python -m pytest -q`、`python -m docs.export` 和 `python -m civic.preview`。检查新旧区划、跨区、时间边界、例外、缺证和退单回调路径。
 
 [测试](../tests/test_shanghai.py)包含同一组七个方向在十六区的重放。它验证映射和隔离逻辑。上线前仍需按授权接入最新受理清单、街镇权限和分派规则，用独立脱敏工单做盲评，分别记录主责命中、证据召回、误派和人工复核比例，并补齐身份认证、访问审计和隐私保护。不要将本地服务暴露到公网。
