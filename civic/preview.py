@@ -1,4 +1,4 @@
-"""Build a portable HTML replay from the five actual graph responses."""
+"""Build a portable HTML replay from the sample tickets' graph responses."""
 
 import json
 

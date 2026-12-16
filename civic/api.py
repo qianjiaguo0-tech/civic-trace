@@ -11,7 +11,7 @@ from .search import Index
 
 app = FastAPI(
     title="Civic Trace",
-    version="1.0.0",
+    version="1.1.0",
     description="虚构工单实验环境，禁止提交个人信息。",
 )
 

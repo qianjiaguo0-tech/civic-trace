@@ -8,20 +8,42 @@ const snapshot = window.civicPreview;
 let demo, seq=0;
 const block = s=>'<section>'+s+'</section>';
 const hint = s=>'<p class="desc">'+safe(s)+'</p>';
+function ticketData(){
+  const fields=Object.fromEntries(new FormData(form));
+  fields.returns=Number(fields.returns);
+  return fields;
+}
+function showTicket(t){
+  $("payload").textContent=JSON.stringify(t,null,2);
+}
+function traceItem(t,i,rounds){
+  const round=rounds.find(x=>x.round===t.round);
+  const queries=round ? round.queries.map(q=>
+    '<div class="lookup"><b>'+safe(q.label)+'</b>　'+safe(q.query)+
+    '<div class="sub">'+(q.added_ids.length?"新增 "+q.added_ids.map(safe).join(" · "):"没有新增证据")+
+    '</div></div>').join("") : "";
+  const tag=t.action==="request"?'<span class="badge">请求补查</span>':"";
+  return '<article><h3>'+String(i+1).padStart(2,"0")+'　'+safe(t.node)+'　'+tag+
+    '</h3><p>'+safe(t.detail)+'</p>'+queries+'</article>';
+}
 function render(r) {
   const answer = '<section class="hero"><div class="row"><span class="sub">建议承办部门</span><strong class="badge '+(r.manual?"warn":"")+'">'+
     safe(r.verdict)+'</strong></div><h2>'+safe(r.department||"暂不推荐")+'</h2><p>'+safe(r.explanation)+'</p></section>';
-  const flow = '<div class="steps">'+r.trace.map((t,i)=>'<div class="step"><span>'+(i+1)+'</span>'+safe(t.node)+'</div>').join('<b class="arrow">›</b>')+'</div>';
-  const tabs=["依据溯源 · "+r.citations.length,"候选排序","执行记录"];
+  const flow = '<div class="steps">'+r.trace.map((t,i)=>'<div class="step'+(t.round>1?" extra":"")+'"><span>'+(i+1)+'</span>'+safe(t.node)+'</div>').join('<b class="arrow">›</b>')+'</div>';
+  const tabs=["依据溯源 · "+r.citations.length,"候选排序","执行记录 · "+r.attempts+" 轮"];
+  const sourceRound=new Map();
+  for (const round of r.rounds) for (const q of round.queries) {
+    for (const id of q.added_ids) sourceRound.set(id,round.round);
+  }
   const body = r.citations.map(d=>'<article><h3><span class="badge">'+({P:"政策",D:"权责",H:"参考"})[d.kind]+'</span>'+safe(d.source)+
-    '</h3><p>'+safe(d.quote)+'</p><div class="sub">'+safe(d.id)+'　·　'+safe(d.start)+' 至 '+safe(d.end)+
+    '</h3><p>'+safe(d.quote)+'</p><div class="sub">第 '+safe(sourceRound.get(d.id))+' 轮　·　'+safe(d.id)+'　·　'+safe(d.start)+' 至 '+safe(d.end)+
     '</div><details><summary>查看原文与归属</summary><p>'+safe(d.parent)+'<br>'+safe(d.district)+' / '+safe(d.department)+'</p></details></article>').join("");
   const panels=[
     body||hint("暂无可共同支持判责的条款和清单，请先补充信息。"),
-    hint("改写查询　"+r.query)+(r.ranking.length ? table(["证据 ID","BM25","向量","RRF","精排"],r.ranking.map(d=>[d.id,d.bm25,d.dense,d.rrf,d.score]))+
-      hint("前两列为各路名次，— 表示未入选。精排分数仅用于排序，不代表概率。") : hint("未触发检索。")),
+    r.attempts ? hint("首轮查询　"+r.query)+(r.ranking.length ? table(["证据 ID","BM25","向量","RRF","精排"],r.ranking.map(d=>[d.id,d.bm25,d.dense,d.rrf,d.score]))+
+      hint("首轮最多展示 10 条，前 5 条用于职责匹配。补查结果见执行记录。BM25 和向量列为名次，精排分数不代表概率。") : hint("没有适用的候选条款。")) : hint("未触发检索。"),
     hint("检索轮数　"+r.attempts+"　·　"+(r.manual?"需人工复核":"建议供坐席核实"))+
-    r.trace.map((t,i)=>'<article><h3>0'+(i+1)+'　'+safe(t.node)+'</h3><p>'+safe(t.detail)+'</p></article>').join("")
+    r.trace.map((t,i)=>traceItem(t,i,r.rounds)).join("")
   ];
   $("result").innerHTML=answer+flow+block('<div class="tabs">'+tabs.map(s=>'<button>'+s+'</button>').join("")+'</div><div id="pane"></div>');
   const buttons=Array.from(document.querySelectorAll(".tabs button"));
@@ -33,8 +55,7 @@ function render(r) {
 }
 async function analyze() {
   const run=++seq;
-  const t=Object.fromEntries(new FormData(form));
-  t.returns=Number(t.returns);
+  const t=ticketData();
   $("submit").disabled=true;
   $("result").innerHTML=block("正在检索适用条款…");
   try{
@@ -48,6 +69,7 @@ async function analyze() {
 }
 function load(i){
   const {label,...ticket}=demo.examples[i];
+  showTicket(ticket);
   for(const [k,v] of Object.entries(ticket))form.elements.namedItem(k).value=v;
   Array.from($("samples").children).forEach((b,j)=>b.classList.toggle("active",i===j));
   if(snapshot) render(snapshot.results[i]);
@@ -55,6 +77,7 @@ function load(i){
 }
 form.onsubmit=e=>{e.preventDefault();analyze();};
 form.oninput=()=>{
+  showTicket(ticketData());
   seq++;
   $("submit").disabled=false;
   $("result").innerHTML=block("工单已修改，点击「开始研判」更新结果。");
@@ -68,7 +91,7 @@ async function init(){
     for (const el of form.elements) el.disabled=true;
     $("submit").hidden=true;
     document.querySelector("nav a").hidden=true;
-    document.querySelector(".notice").textContent="离线回放 · 可切换五个样例。启动服务后可编辑并提交新工单。";
+    document.querySelector(".notice").textContent="离线回放 · 可切换样例。启动服务后可编辑并提交新工单。";
   }
   $("meta").textContent=demo.count+" 个片段　 /　 BM25 + "+demo.encoder+"　 /　 "+demo.ranker;
   for(const district of demo.regions) form.elements.district.add(new Option(district,district));

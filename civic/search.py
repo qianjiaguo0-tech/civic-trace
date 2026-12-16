@@ -128,6 +128,7 @@ class Index:
         limit=24,
         kind=None,
         topic=None,
+        expand_query=True,
     ):
         ids = [
             i
@@ -136,7 +137,11 @@ class Index:
             and (kind is None or d.kind == kind)
             and (topic is None or d.topic == topic)
         ]
-        q = text if mode in ("bm25", "dense", "rrf") else rewrite(text)
+        q = (
+            rewrite(text)
+            if expand_query and mode not in ("bm25", "dense", "rrf")
+            else text
+        )
         a, b = self.routes(q, ids, limit)
         routes = {"bm25": [a], "dense": [b]}.get(mode, [a, b])
         fusion = rrf(routes)

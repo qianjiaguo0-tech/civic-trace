@@ -49,6 +49,12 @@ textarea[name=reason]{height:80px}
 .step{display:flex;align-items:center;gap:5px;font-size:13px}
 .step span{display:inline-grid;place-items:center;border-radius:50%;width:20px;height:20px;font:12px monospace;background:#d7eee9;color:var(--accent)}
 .arrow{color:#93aeb5}
+.step.extra{color:#006c5a;font-weight:600}
+.step.extra span{background:#006c5a;color:white}
+#payload,.lookup{padding:12px;background:#f5f8f9;border-radius:8px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.lookup{margin-top:8px;border-left:3px solid #5fcab7}
+.lookup .sub{margin-top:6px}
+.lookup b{color:var(--accent)}
 .tabs{gap:23px;border-bottom:1px solid var(--line);margin:-6px 0 0}
 .tabs button{padding:0 0 13px;font-size:15px;border-bottom:3px solid transparent;font-weight:600;color:var(--muted)}
 .tabs button.active{color:var(--accent);border-color:var(--accent)}

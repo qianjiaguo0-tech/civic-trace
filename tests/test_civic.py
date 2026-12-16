@@ -81,10 +81,16 @@ def test_missing_or_conflicting_duty(conflict):
 
 def test_cases_and_trace():
     ex = client.get("/api/demo").json()["examples"]
-    results = [run(**{k: v for k, v in t.items() if k != "label"}) for t in ex]
-    assert results[0]["verdict"] == "退单方向合理"
-    assert "补充检索" in [t["node"] for t in results[0]["trace"]]
-    assert results[1]["verdict"] == "退单依据不足" and results[1]["manual"]
+    results = {
+        t["label"]: run(**{k: v for k, v in t.items() if k != "label"}) for t in ex
+    }
+    assert results["首次派单"]["verdict"] == "建议派单"
+    assert results["路灯报修"]["verdict"] == "退单方向合理"
+    assert "补充检索" in [t["node"] for t in results["路灯报修"]["trace"]]
+    assert (
+        results["重复退单"]["verdict"] == "退单依据不足"
+        and results["重复退单"]["manual"]
+    )
     assert run(returns=2, department="物业服务中心")["manual"]
     assert run(text="小区里的路灯坏了")["department"] == "物业服务中心"
 
