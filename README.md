@@ -6,6 +6,10 @@
 
 ## 上海试点
 
+[职责边界困难负样本实验](docs/boundary.md) · [下载离线复核页](docs/results/boundary-v1/index.html) · [运行报告](docs/results/boundary-v1/report.json)
+
+生态环境、城管及街镇、市场监管、住建四个方向共 102 条合成查询，检出 323 对待复核候选，15 对出现负例排名领先。实验独立于工作台。
+
 [工作台](http://127.0.0.1:8756/) · [上海 Agent 的 State、接口与数据维护](docs/shanghai.md) · [标准工单](docs/examples/shanghai-ticket.json) · [政策与条款](data/shanghai/policies.json) · [16 区部门出处](data/shanghai/directory.json)
 
 - 16 区 × 7 个职责方向。112 条机构映射包含合署挂牌与公开简称，数量按区和角色统计。

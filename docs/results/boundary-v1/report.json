@@ -1,0 +1,69 @@
+{
+  "snapshot": "2026-12-16",
+  "status": "synthetic_unreviewed",
+  "encoder": "bge-m3:latest",
+  "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+  "inputs_sha256": "f90d81e466d0120368300531ac5df6c4a8ea89f43cba63cf34236079f22d5e5e",
+  "pairs_sha256": "40b0d3c0c1c63b604d12fe9d24cf434daab8bf610ab3b894573ee6f3927ee02b",
+  "policy_pool": 49,
+  "scenarios": 16,
+  "tasks": 22,
+  "splits": {
+    "train": {
+      "queries": 71,
+      "queries_with_candidates": 71,
+      "top1": 58,
+      "top10": 71,
+      "pairs": 228,
+      "cross_role": 138,
+      "inversions": 12,
+      "queries_with_inversions": 8
+    },
+    "dev": {
+      "queries": 14,
+      "queries_with_candidates": 14,
+      "top1": 13,
+      "top10": 14,
+      "pairs": 45,
+      "cross_role": 28,
+      "inversions": 2,
+      "queries_with_inversions": 1
+    },
+    "test": {
+      "queries": 17,
+      "queries_with_candidates": 17,
+      "top1": 15,
+      "top10": 17,
+      "pairs": 50,
+      "cross_role": 28,
+      "inversions": 1,
+      "queries_with_inversions": 1
+    }
+  },
+  "matrix": {
+    "住建→住建": 61,
+    "住建→城管": 21,
+    "住建→市监": 14,
+    "住建→环境": 18,
+    "城管→住建": 21,
+    "城管→城管": 17,
+    "城管→市监": 22,
+    "城管→环境": 12,
+    "市监→住建": 7,
+    "市监→城管": 12,
+    "市监→市监": 40,
+    "市监→环境": 18,
+    "环境→住建": 26,
+    "环境→城管": 13,
+    "环境→市监": 10,
+    "环境→环境": 11
+  },
+  "withheld": 16,
+  "tiers": {
+    "前十候选": 227,
+    "前三竞争": 81,
+    "负例领先": 15
+  },
+  "area_probe_pairs": 52,
+  "cross_split_similarity_alerts": []
+}

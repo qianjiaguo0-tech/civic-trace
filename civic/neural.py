@@ -48,6 +48,9 @@ def tune(path, output, epochs, lr, batch, pairs=None):
         .read_text(encoding="utf8")
         .splitlines()
     ]
+    from .sh_boundary import verify_training
+
+    verify_training(data)
     scorer = CrossScorer(path)
     scorer.model.train()
     opt = torch.optim.AdamW(scorer.model.parameters(), lr=lr)
