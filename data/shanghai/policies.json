@@ -1,0 +1,222 @@
+[
+  {
+    "source": "上海市餐饮业大气污染防治办法",
+    "url": "https://www.shanghai.gov.cn/xxzfgzwj/20250320/ce013c40e74045dbad44d9a9ec3f0a52.html",
+    "scope": "上海市",
+    "valid_from": "2026-08-15",
+    "valid_until": null,
+    "clauses": [
+      {
+        "id": "AIR4",
+        "locator": "第四条",
+        "summary": "区生态环境部门承担本辖区餐饮大气污染监管工作。"
+      },
+      {
+        "id": "AIR7",
+        "locator": "第七条",
+        "summary": "经营者可向区生态环境部门咨询餐饮项目选址是否符合要求。"
+      },
+      {
+        "id": "AIR9",
+        "locator": "第九条",
+        "summary": "餐饮油烟排放受国家及本市标准和排放方式限制。"
+      },
+      {
+        "id": "AIR16",
+        "locator": "第十六条",
+        "summary": "街镇按赋权事项执法，超出权限时应报告区生态环境等部门。"
+      },
+      {
+        "id": "AIR18",
+        "locator": "第十八条",
+        "summary": "有关投诉举报可向生态环境等监管部门提出，由接到线索的部门核实处理。"
+      }
+    ]
+  },
+  {
+    "source": "上海市建设工程夜间施工作业证明管理办法",
+    "url": "https://www.shanghai.gov.cn/gwk/search/content/88c480e139424317a6c7f0ac63502d16",
+    "scope": "上海市",
+    "valid_from": "2026-08-15",
+    "valid_until": "2031-08-14",
+    "clauses": [
+      {
+        "id": "NIGHT3",
+        "locator": "第三条",
+        "summary": "除抢险抢修等情形，夜间产生噪声的建设工程按规定向所在区生态环境部门申请证明。"
+      },
+      {
+        "id": "NIGHT12",
+        "locator": "第十二条",
+        "summary": "区生态环境部门负责证明核发，相关行业部门就连续施工工序必要性提出意见。"
+      },
+      {
+        "id": "NIGHT13",
+        "locator": "第十三条",
+        "summary": "夜间施工噪声违法查处由市政府指定的部门承担，不能从证明核发权限推断查处权限。"
+      }
+    ]
+  },
+  {
+    "source": "上海市城市生活垃圾收运处置管理办法（市政府令第26号修正）",
+    "url": "https://www.shanghai.gov.cn/nw12344/20260810/32d22bd306a74d59824a6f0d0b930d2d.html",
+    "scope": "上海市",
+    "valid_from": "2026-08-15",
+    "valid_until": null,
+    "clauses": [
+      {
+        "id": "WASTE3",
+        "locator": "第三条",
+        "summary": "区绿化市容部门管理本区生活垃圾处理工作。"
+      },
+      {
+        "id": "WASTE11",
+        "locator": "第十一条",
+        "summary": "收运单位应分类收运生活垃圾，作业后将设施归位并清洁周边。"
+      },
+      {
+        "id": "WASTE21",
+        "locator": "第二十一条",
+        "summary": "道路、公共场所的无主生活垃圾由所在区绿化市容部门组织清运。"
+      },
+      {
+        "id": "WASTE23",
+        "locator": "第二十三条",
+        "summary": "市或区绿化市容部门对生活垃圾收运、处置作业单位开展现场监督检查。"
+      }
+    ]
+  },
+  {
+    "source": "上海市养老服务机构登记与备案管理办法",
+    "url": "https://service.shanghai.gov.cn/XingZhengWenDangKuJyh/XZGFDetails.aspx?docid=231020164654FLjuBYAZBGiQ8ZsdAK3",
+    "scope": "上海市",
+    "valid_from": "2023-10-10",
+    "valid_until": "2028-10-31",
+    "clauses": [
+      {
+        "id": "CARE4",
+        "locator": "第四条",
+        "summary": "养老服务机构备案由区民政局在辖区内组织实施。"
+      },
+      {
+        "id": "CARE10",
+        "locator": "第十条",
+        "summary": "已登记养老机构收住老年人后向服务场所所在区民政部门备案，分支网点按场所核对。"
+      }
+    ]
+  },
+  {
+    "source": "上海市住宅物业管理规定（2023 年修正文本）",
+    "url": "https://static.shcn.gov.cn/cncms/2024/01/08/6bb70b03-bbcd-4cf5-b413-42d13561d2f0.pdf#page=4",
+    "scope": "上海市",
+    "valid_from": "2023-12-28",
+    "valid_until": null,
+    "clauses": [
+      {
+        "id": "HOME4",
+        "locator": "第四条",
+        "summary": "区房屋行政管理部门负责本区住宅物业管理监管，包括物业企业、从业人员和物业管理区域核定等事项。"
+      },
+      {
+        "id": "HOME9",
+        "locator": "第九条",
+        "summary": "住宅物业管理区域由区房屋行政管理部门核定，建设单位按规定提出申请。"
+      },
+      {
+        "id": "HOME10",
+        "locator": "第十条",
+        "summary": "尚未划分或需要调整物业管理区域时，区房屋部门会同乡镇或街道开展划分。"
+      }
+    ]
+  },
+  {
+    "source": "市房屋管理局“12345”市民服务热线工单办理工作规范",
+    "url": "https://www.shanghai.gov.cn/gwk/search/content/0304f5cee5e04dce96e33b607b3617ee",
+    "scope": "上海市",
+    "valid_from": null,
+    "valid_until": null,
+    "clauses": [
+      {
+        "id": "HOT2",
+        "locator": "第一章（二）（三）",
+        "summary": "适用范围限热线转送市房管局承办的工单。区房管部门处理市房管局转派的本区域工单。"
+      },
+      {
+        "id": "HOT7",
+        "locator": "第二章（七）退单申请",
+        "summary": "复核前核查联系情况、事实、理由、后续单位方向和政策依据，同时审查申请时限、工单类型及指定办理限制。"
+      }
+    ]
+  },
+  {
+    "source": "劳动保障监察条例",
+    "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_88c06f0e9d2e4653b74ebd1409854ecd.html",
+    "scope": "全国",
+    "valid_from": "2004-12-01",
+    "valid_until": null,
+    "clauses": [
+      {
+        "id": "PAY11",
+        "locator": "第十一条第六项",
+        "summary": "劳动保障监察事项包括用人单位支付劳动工资和落实最低工资标准的情况。"
+      },
+      {
+        "id": "PAY13",
+        "locator": "第十三条",
+        "summary": "对用人单位的监察以用工所在地为管辖连接点，需进一步核对本地规定。"
+      }
+    ]
+  },
+  {
+    "source": "上海市实施《劳动保障监察条例》若干规定",
+    "url": "https://www.shanghai.gov.cn/rcjysj/20250606/55084971855643bb87c37ce42751f27b.html",
+    "scope": "上海市",
+    "valid_from": "2007-01-01",
+    "valid_until": null,
+    "clauses": [
+      {
+        "id": "LAB4",
+        "locator": "第四条",
+        "summary": "用工所在地可为主要用工行为发生地或用人单位住所地。区间管辖存在争议时由市级指定，市级亦可直接调查处理。"
+      }
+    ]
+  },
+  {
+    "source": "市场监督管理投诉举报处理办法",
+    "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_e4d03a20c0fd49769e408c7bf3791ff5.html",
+    "scope": "全国",
+    "valid_from": "2026-04-15",
+    "valid_until": null,
+    "clauses": [
+      {
+        "id": "SHOP3",
+        "locator": "第三条",
+        "summary": "生活消费争议中消费者请求解决纠纷属于投诉，与提供违法线索的举报有别。"
+      },
+      {
+        "id": "SHOP13",
+        "locator": "第十三条",
+        "summary": "一般投诉由经营者实际经营地或住所地的县级市场监管部门处理，电子商务另有区分。"
+      },
+      {
+        "id": "SHOP29",
+        "locator": "第二十九条",
+        "summary": "举报通常按被举报行为发生地确定县级以上市场监管部门，另有规定的除外。"
+      }
+    ]
+  },
+  {
+    "source": "市教委关于2026年上海市义务教育阶段学校招生入学工作的实施意见",
+    "url": "https://www.shanghai.gov.cn/nw12344/20260326/6869dfccd29f4d88966a526eb4252b47.html",
+    "scope": "上海市",
+    "valid_from": null,
+    "valid_until": null,
+    "clauses": [
+      {
+        "id": "EDU1",
+        "locator": "一、基本要求（一）（三）",
+        "summary": "各区教育行政部门结合本区实际制定招生方案并公开招生信息、政策和细则。"
+      }
+    ]
+  }
+]

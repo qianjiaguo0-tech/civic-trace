@@ -2,14 +2,17 @@
 
 import json
 
-from .api import demo, route
-from .corpus import ROOT, Ticket
+from .corpus import ROOT
+from .sh_kb import ShanghaiTicket
+from .shanghai import analyze, demo
 
 
 def export():
     data = demo()
     results = [
-        route(Ticket(**{k: v for k, v in t.items() if k != "label"}))
+        analyze(
+            ShanghaiTicket(**{k: v for k, v in t.items() if k != "label"})
+        ).model_dump(mode="json")
         for t in data["examples"]
     ]
     payload = json.dumps(

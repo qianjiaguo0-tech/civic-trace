@@ -10,11 +10,12 @@ from .api_docs import ANALYSIS_EXAMPLES, AnalysisResult, DemoResult, Evidence
 from .corpus import REGIONS, ROOT, Ticket
 from .graph import analyze, build
 from .search import Index
+from .shanghai import router
 
 app = FastAPI(
     title="Civic Trace",
-    version="1.1.0",
-    description="虚构工单实验环境，禁止提交个人信息。",
+    version="1.2.0",
+    description="上海公开资料试点使用 /api/shanghai，原 /api 为虚构对照组，禁止提交个人信息。",
 )
 
 
@@ -77,4 +78,5 @@ def search(
     )
 
 
+app.include_router(router)
 app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="web")

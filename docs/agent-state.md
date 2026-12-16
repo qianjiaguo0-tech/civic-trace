@@ -1,6 +1,8 @@
 # 四个 Agent 如何传递工单与政策证据
 
-Civic Trace 1.1.0　·　[HTTP 接口](api.md)　·　[八步状态变化](examples/state-steps.json)　·　[完整研判返回值](examples/repeat.json)
+> 本页说明虚构数据实验。默认工作台请查阅[上海版的 State、工单、接口和数据维护](shanghai.md)。
+
+Civic Trace 1.2.0　·　[HTTP 接口](api.md)　·　[八步状态变化](examples/state-steps.json)　·　[完整研判返回值](examples/repeat.json)
 
 **开发政策检索 Agent 时，先看 `request`、`hits` 和 `rounds`。** 上游把检索任务写进 `request`。检索节点读取任务，把新证据合入 `hits`，将实际查询和返回节点写入 `rounds`，最后清空 `request`。职责匹配和综合判责复用同一套检索逻辑。
 

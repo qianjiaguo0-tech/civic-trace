@@ -55,11 +55,12 @@ def features(q, d, region, day):
     )
 
 
-class Index:
-    def __init__(self, docs=None, model=None):
-        self.docs = list(documents() if docs is None else docs)
+class HybridIndex:
+    """Shared candidate generation only. Each corpus owns its ranking policy."""
+
+    def __init__(self, docs, texts):
+        self.docs = docs
         self.lex = {}
-        texts = [TOPICS[d.topic]["title"] + " " + d.quote for d in self.docs]
         for t in texts:
             for word in tokens(t):
                 self.lex.setdefault(word, len(self.lex))
@@ -83,14 +84,6 @@ class Index:
             mask = np.flatnonzero(val > 1e-8)[-32:]
             self.projection = (x.T @ u[:, mask]) / np.sqrt(val[mask])
             self.emb = unit(x @ self.projection)
-        self.cross = None
-        if path := os.getenv("CIVIC_CROSS"):
-            from .neural import CrossScorer
-
-            self.cross = CrossScorer(path)
-        if model is None:
-            model = json.loads((ROOT / "data/ranker.json").read_text(encoding="utf8"))
-        self.weights = np.asarray(model)
 
     def vector(self, s):
         x = np.zeros(len(self.lex))
@@ -116,6 +109,20 @@ class Index:
             )[:limit]
 
         return best(sparse), best(dense)
+
+
+class Index(HybridIndex):
+    def __init__(self, docs=None, model=None):
+        docs = list(documents() if docs is None else docs)
+        super().__init__(docs, [TOPICS[d.topic]["title"] + " " + d.quote for d in docs])
+        self.cross = None
+        if path := os.getenv("CIVIC_CROSS"):
+            from .neural import CrossScorer
+
+            self.cross = CrossScorer(path)
+        if model is None:
+            model = json.loads((ROOT / "data/ranker.json").read_text(encoding="utf8"))
+        self.weights = np.asarray(model)
 
     def search(
         self,

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "EDU-310101",
+    "district": "黄浦区",
+    "source": "2026年黄浦区小学阶段学校招生入学工作实施意见",
+    "url": "https://www.shanghai.gov.cn/hpqywjy/20260413/3b2f06e16def47af8272c00d66ce52d2.html",
+    "locator": "公办小学招生",
+    "summary": "符合户主及产权或承租关系要求的人户一致儿童，超额时按入户时间排序，余量由区内统筹。"
+  },
+  {
+    "id": "EDU-310104",
+    "district": "徐汇区",
+    "source": "关于印发《徐汇区关于2026年义务教育阶段学校招生入学工作的实施方案》的通知",
+    "url": "https://www.shanghai.gov.cn/xhqywjy/20260421/d6fb25ccecf64fb4820337043ca436db.html",
+    "locator": "公办小学招生第 2 项",
+    "summary": "核对户主、产权人与儿童关系。符合条件的报名超额时按入户时间排序，未能安排的由区内统筹。"
+  },
+  {
+    "id": "EDU-310105",
+    "district": "长宁区",
+    "source": "长宁区教育局关于印发《2026年长宁区义务教育阶段（小学）招生入学工作实施方案》的通知",
+    "url": "https://zwgk.shcn.gov.cn/xxgk/xxrxks-zsks/2026/97/81218.html",
+    "locator": "第四部分 统筹居住地入学",
+    "summary": "本市户籍人户分离且在户籍地入学有困难的，关注居住登记凭证、申请时间和统筹安排。"
+  },
+  {
+    "id": "EDU-310106",
+    "district": "静安区",
+    "source": "上海市静安区教育局关于2026年本区义务教育阶段学校招生入学工作的实施意见",
+    "url": "https://www.shanghai.gov.cn/jaqywjy/20260701/445ef516062040bbb92fe80c90c9cd15.html",
+    "locator": "统筹居住地入学",
+    "summary": "区教育局先安排人户一致儿童，再统筹人户分离儿童，具体需核对区内细则。"
+  },
+  {
+    "id": "EDU-310107",
+    "district": "普陀区",
+    "source": "普陀区教育局关于印发《2026年普陀区义务教育阶段学校招生入学工作实施意见》的通知",
+    "url": "https://www.shpt.gov.cn/zhengwu/ywjy-jyjjcjy/2026/97/203078.html",
+    "locator": "公办小学网上报名与验证",
+    "summary": "公办小学按招生范围和计划安排，兼顾人户一致优先与区域统筹。"
+  },
+  {
+    "id": "EDU-310109",
+    "district": "虹口区",
+    "source": "虹口区教育局关于2026年本区义务教育阶段学校招生入学工作的实施意见",
+    "url": "https://www.shhk.gov.cn/hkjy/zfxx/001023/20260407/83609e9b-c4b9-4d87-80ca-73d4bf0fe927.html",
+    "locator": "人户一致儿童报名超额情形",
+    "summary": "超额时学校综合户主关系、房产、户籍迁入时间等排序，需查学校细则。"
+  },
+  {
+    "id": "EDU-310110",
+    "district": "杨浦区",
+    "source": "2026年杨浦区义务教育阶段学校招生入学工作实施方案",
+    "url": "https://www.shyp.gov.cn/shypq/yqyw-wb-jyjzl-ypzs-xxzs/20260407/503018.html",
+    "locator": "统筹居住地入学第 3 项",
+    "summary": "本市户籍儿童跨区或区内跨街道人户分离，需核验登记凭证和申请条件。"
+  },
+  {
+    "id": "EDU-310112",
+    "district": "闵行区",
+    "source": "关于2026年闵行区义务教育阶段学校招生入学工作的实施意见",
+    "url": "https://www.shanghai.gov.cn/mhqywjy/20260408/6de8adde9307452c983dfc22a46e4abe.html",
+    "locator": "公办小学招生安排",
+    "summary": "需核验户主和房产共有情况。符合条件且报名超额时，按儿童户籍迁入先后排序。"
+  },
+  {
+    "id": "EDU-310113",
+    "district": "宝山区",
+    "source": "2026年宝山区义务教育阶段学校招生入学工作的实施方案",
+    "url": "https://www.shanghai.gov.cn/bsqywjy/20260627/6869906dd8b046e4a5af9081b6e7ce5c.html",
+    "locator": "统筹居住地入学第 3 项",
+    "summary": "优先安排人户一致儿童，人户分离申请需关注居住登记凭证和申请期限。"
+  },
+  {
+    "id": "EDU-310114",
+    "district": "嘉定区",
+    "source": "上海市嘉定区教育局关于2026年本区义务教育阶段学校招生入学工作的实施意见",
+    "url": "https://www.shanghai.gov.cn/jdqywjy/20260410/82c6a74092d64cfd8361e5ecf868b084.html",
+    "locator": "人户一致的适龄儿童",
+    "summary": "部分需求突出的公办小学有同址五年一次同校对口限制，需查具体学校公告和例外。"
+  },
+  {
+    "id": "EDU-310115",
+    "district": "浦东新区",
+    "source": "浦东新区教育局关于2026年本区义务教育阶段学校招生入学工作的实施意见",
+    "url": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ae6ecdc6dd7f4fa4996890af28475ee6.html",
+    "locator": "浦教义〔2026〕1 号印发通知",
+    "summary": "区教育局已印发招生实施意见。本条仅索引通知，具体排序和对口范围须另查附件及学校公告。"
+  },
+  {
+    "id": "EDU-310116",
+    "district": "金山区",
+    "source": "2026年金山区义务教育阶段学校招生入学工作实施意见",
+    "url": "https://www.shanghai.gov.cn/rkywjy3/20260413/1b110e5c64754cbca3f2b7b1276f7d22.html",
+    "locator": "免试就近入学原则",
+    "summary": "先为人户一致儿童划片安排对口学校，其他符合条件的儿童在区域内统筹。"
+  },
+  {
+    "id": "EDU-310117",
+    "district": "松江区",
+    "source": "上海市松江区教育局关于印发《2026年松江区义务教育阶段学校招生入学工作的实施方案》的通知",
+    "url": "https://www.shanghai.gov.cn/sjqywjy/20260413/e0125dc156b141449acf77516df86f17.html",
+    "locator": "入学矛盾突出学校的地址限制",
+    "summary": "部分学校逐步实行同址五年一次同校对口限制，核对多胞胎、多孩例外和学校范围。"
+  },
+  {
+    "id": "EDU-310118",
+    "district": "青浦区",
+    "source": "青浦区2026年义务教育阶段学校招生入学工作方案和具体事项",
+    "url": "https://www.shanghai.gov.cn/nw17239/20260409/099c065abc3048d3b7919337d135c151.html",
+    "locator": "统筹居住地入学第 4 项",
+    "summary": "本市户籍人户分离且确有困难的，需核验居住登记凭证并查本区实施细则。"
+  },
+  {
+    "id": "EDU-310120",
+    "district": "奉贤区",
+    "source": "奉贤区教育局关于2026年奉贤区义务教育阶段学校招生入学工作的实施意见",
+    "url": "https://www.shanghai.gov.cn/fxqywjy/20260626/17b0589dfc9840f3b00cbbdca7bf8ffe.html",
+    "locator": "统筹居住地入学第 3 项",
+    "summary": "人户分离按区内工作方案办理，关注居住凭证和人户一致优先顺序。"
+  },
+  {
+    "id": "EDU-310151",
+    "district": "崇明区",
+    "source": "2026年崇明区本市户籍适龄儿童义务教育阶段入学实施细则",
+    "url": "https://www.shanghai.gov.cn/cmqywjy/20260414/106c19d163d840e6b2fe79201df46c3b.html",
+    "locator": "公办小学报名超计划情形",
+    "summary": "本市户籍人户一致儿童对口报名超额时按取得产权时间排序，超出计划的由区教育局统筹。"
+  }
+]

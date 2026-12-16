@@ -1,0 +1,587 @@
+{
+  "snapshot": "2026-12-16",
+  "window_start": "2026-08-15",
+  "code_source": "https://www.shanghai.gov.cn/cmsres/a2/a29e8e1ead694bc3b5fcfa2c8f25acb1/e23ff47a54e4002e1357b799a1c502fb.pdf#page=1",
+  "districts": [
+    {
+      "district": "黄浦区",
+      "code": "310101",
+      "source": "黄浦区政府公报 2024 年第 3 期",
+      "url": "https://www.shhuangpu.gov.cn/BigFileUpLoadStorage/temp/2025-02-18/621739e9-715b-4aab-84cc-bae54c99cc84/%E5%85%AC%E6%8A%A5-2024%E7%AC%AC3%E6%9C%9F.pdf#page=40",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "黄浦区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "黄浦区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "黄浦区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "黄浦区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "黄浦区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "黄浦区绿化和市容管理局"
+        },
+        {
+          "role": "housing",
+          "name": "黄浦区住房保障和房屋管理局"
+        }
+      ]
+    },
+    {
+      "district": "徐汇区",
+      "code": "310104",
+      "source": "徐汇区政务公开网站部门导航（行政规范性文件管理规定页面）",
+      "url": "https://www.xuhui.gov.cn/xxgk/portal/article/detail?id=8a4c0c06829b645701829b6b157e7e91",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "徐汇区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "徐汇区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "徐汇区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "徐汇区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "徐汇区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "徐汇区绿化和市容管理局"
+        },
+        {
+          "role": "housing",
+          "name": "徐汇区住房保障和房屋管理局"
+        }
+      ]
+    },
+    {
+      "district": "长宁区",
+      "code": "310105",
+      "source": "长宁区行政规范性文件制定主体清单",
+      "url": "https://zwgk.shcn.gov.cn/xxgk/003-2024n/2024/201/73789.html",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "长宁区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "长宁区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "长宁区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "长宁区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "长宁区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "长宁区绿化和市容管理局"
+        },
+        {
+          "role": "housing",
+          "name": "长宁区住房保障和房屋管理局"
+        }
+      ]
+    },
+    {
+      "district": "静安区",
+      "code": "310106",
+      "source": "静安区政府部门及领导分工",
+      "url": "https://www.jingan.gov.cn/xxgk/002019/002019005/002019005001/info-goverment.html",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "静安区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "静安区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "静安区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "静安区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "静安区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "静安区绿化和市容管理局"
+        },
+        {
+          "role": "housing",
+          "name": "静安区住房保障和房屋管理局"
+        }
+      ]
+    },
+    {
+      "district": "普陀区",
+      "code": "310107",
+      "source": "普陀区行政规范性文件制定主体清单",
+      "url": "https://www.shpt.gov.cn/zhengwu/ywgl-qfbzdgz/2024/325/193298.html",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "普陀区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "普陀区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "普陀区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "普陀区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "普陀区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "普陀区绿化和市容管理局"
+        },
+        {
+          "role": "housing",
+          "name": "普陀区住房保障和房屋管理局"
+        }
+      ]
+    },
+    {
+      "district": "虹口区",
+      "code": "310109",
+      "source": "虹口区政府部门与街道信息公开",
+      "url": "https://www.shhk.gov.cn/hkxxgk/zfxxgkml/xxgkbminfo.html",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "虹口区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "虹口区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "虹口区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "虹口区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "虹口区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "虹口区绿化和市容管理局"
+        },
+        {
+          "role": "housing",
+          "name": "虹口区住房保障和房屋管理局"
+        }
+      ]
+    },
+    {
+      "district": "杨浦区",
+      "code": "310110",
+      "source": "杨浦区政务公开部门目录",
+      "url": "https://www.shyp.gov.cn/zhengwu/",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "杨浦区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "杨浦区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "杨浦区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "杨浦区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "杨浦区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "杨浦区绿化和市容管理局"
+        },
+        {
+          "role": "housing",
+          "name": "杨浦区住房保障和房屋管理局"
+        }
+      ]
+    },
+    {
+      "district": "闵行区",
+      "code": "310112",
+      "source": "闵行区行政规范性文件制定主体清单",
+      "url": "https://www.shanghai.gov.cn/gwk/search/content/1a9dafa33da24ae583fa66ca60222aa9",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "闵行区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "闵行区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "闵行区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "闵行区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "闵行区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "闵行区绿化和市容管理局"
+        },
+        {
+          "role": "housing",
+          "name": "闵行区住房保障和房屋管理局"
+        }
+      ]
+    },
+    {
+      "district": "宝山区",
+      "code": "310113",
+      "source": "宝山区区级行政规范性文件制定主体清单",
+      "url": "https://www.shanghai.gov.cn/gwk/search/content/cf3da09285d043f3b98d0850f5d924f2",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "宝山区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "宝山区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "宝山区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "宝山区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "宝山区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "宝山区绿化和市容管理局"
+        },
+        {
+          "role": "housing",
+          "name": "宝山区住房保障和房屋管理局"
+        }
+      ]
+    },
+    {
+      "district": "嘉定区",
+      "code": "310114",
+      "source": "嘉定区市场监管领域联合抽查计划",
+      "url": "https://www.jiading.gov.cn/Upload/main/InfoPublicity/PublicInformation/File/202203301048065752.pdf#page=7",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "嘉定区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "嘉定区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "嘉定区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "嘉定区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "嘉定区人力资源和社会保障局",
+          "source": "嘉定区人社局 2024 年部门预算",
+          "url": "https://www.jiading.gov.cn/upload/main/infopublicity/publicinformation/file/4015b3961d31429e9203f8879688a920.pdf#page=16"
+        },
+        {
+          "role": "sanitation",
+          "name": "嘉定区绿化市容局"
+        },
+        {
+          "role": "housing",
+          "name": "嘉定区住房保障和房屋管理局",
+          "source": "嘉定区房管局 2024 年度决算",
+          "url": "https://www.jiading.gov.cn/upload/main/infopublicity/publicinformation/file/e477c6c9467f4143b8cc3e65ec060283.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "district": "浦东新区",
+      "code": "310115",
+      "source": "浦东新区行政规范性文件制定主体清单",
+      "url": "https://www.shanghai.gov.cn/gwk/search/content/405e05dc51b64e889861dbe6c3c4d9cf",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "浦东新区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "浦东新区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "浦东新区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "浦东新区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "浦东新区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "浦东新区生态环境局（浦东新区绿化和市容管理局）"
+        },
+        {
+          "role": "housing",
+          "name": "浦东新区建设和交通委员会（浦东新区住房保障和房屋管理局）"
+        }
+      ]
+    },
+    {
+      "district": "金山区",
+      "code": "310116",
+      "source": "金山区 2026 年政府开放月活动安排",
+      "url": "https://www.shanghai.gov.cn/jsq/20260803/915fe38ee9074e06b87661c68d6e36a3.html",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "金山区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "金山区市场监管局"
+        },
+        {
+          "role": "education",
+          "name": "金山区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "金山区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "金山区人社局"
+        },
+        {
+          "role": "sanitation",
+          "name": "金山区绿化市容局"
+        },
+        {
+          "role": "housing",
+          "name": "金山区房管局"
+        }
+      ]
+    },
+    {
+      "district": "松江区",
+      "code": "310117",
+      "source": "松江区政府领导工作分工",
+      "url": "https://www.songjiang.gov.cn/govxxgk/SHSJ43/2025-02-07/3d36349a-8742-4726-9bdc-4db96e33f2bf.html",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "松江区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "松江区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "松江区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "松江区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "松江区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "松江区绿化和市容管理局"
+        },
+        {
+          "role": "housing",
+          "name": "松江区住房保障和房屋管理局"
+        }
+      ]
+    },
+    {
+      "district": "青浦区",
+      "code": "310118",
+      "source": "青浦区行政规范性文件制定主体清单",
+      "url": "https://www.shqp.gov.cn/shqp/shqp/upload/202008/0805_085035_767.pdf#page=3",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "青浦区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "青浦区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "青浦区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "青浦区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "青浦区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "青浦区绿化和市容管理局"
+        },
+        {
+          "role": "housing",
+          "name": "青浦区住房保障和房屋管理局"
+        }
+      ]
+    },
+    {
+      "district": "奉贤区",
+      "code": "310120",
+      "source": "奉贤区 2026 年国家机关普法责任清单",
+      "url": "https://www.fengxian.gov.cn/sfj/tzgg/20260403/105177.html",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "奉贤区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "奉贤区市场监管局"
+        },
+        {
+          "role": "education",
+          "name": "奉贤区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "奉贤区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "奉贤区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "奉贤区绿化市容局"
+        },
+        {
+          "role": "housing",
+          "name": "奉贤区房管局"
+        }
+      ]
+    },
+    {
+      "district": "崇明区",
+      "code": "310151",
+      "source": "崇明区区级行政规范性文件制定主体清单",
+      "url": "https://www.shanghai.gov.cn/cmsres/fd/fd03f604378642b0be586368ca9dd4da/27ba14f65cf37f4c81eda333ea3de74d.pdf#page=3",
+      "offices": [
+        {
+          "role": "environment",
+          "name": "崇明区生态环境局"
+        },
+        {
+          "role": "market",
+          "name": "崇明区市场监督管理局"
+        },
+        {
+          "role": "education",
+          "name": "崇明区教育局"
+        },
+        {
+          "role": "civil",
+          "name": "崇明区民政局"
+        },
+        {
+          "role": "labor",
+          "name": "崇明区人力资源和社会保障局"
+        },
+        {
+          "role": "sanitation",
+          "name": "崇明区绿化和市容管理局"
+        },
+        {
+          "role": "housing",
+          "name": "崇明区住房保障和房屋管理局"
+        }
+      ]
+    }
+  ]
+}

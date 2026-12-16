@@ -5,7 +5,62 @@ const safe = s => String(s ?? "—").replace(/[&<>"']/g, x=>({"&":"&amp;","<":"&
 const table = (headers, rows) => '<div class="scroll"><table><thead><tr>'+headers.map(h=>'<th>'+safe(h)+'</th>').join("")+
   "</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(v=>"<td>"+safe(v)+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>";
 const snapshot = window.civicPreview;
+const sh=snapshot ? !!snapshot.demo.districts : new URLSearchParams(location.search).get("mode")!=="demo";
+const api=sh ? "/api/shanghai" : "/api";
 let demo, seq=0;
+function sourceLink(link,label){
+  return '<a class="source" href="'+safe(link)+'" target="_blank" rel="noopener noreferrer">'+safe(label)+' ↗</a>';
+}
+function citeShanghai(d,round){
+  const kind={policy:"政策摘要",district:"区级文件",directory:"部门名录",procedure:"办理规范"}[d.kind];
+  return '<article><h3><span class="badge">'+kind+'</span>'+safe(d.source)+'</h3>'+
+    '<p>'+safe(d.summary)+'</p><div class="sub">'+safe(d.scope)+'　·　'+safe(d.locator)+
+    '　·　'+(round?'第 '+round+' 轮':'目录核验')+'　·　'+safe(d.id)+'</div>'+
+    sourceLink(d.url,'查看官方出处')+'</article>';
+}
+function directory(){
+  const selected=form.elements.district.value;
+  $("report").innerHTML=hint("按公开资料列示部门名称或简称。每区选取七个业务方向，合署挂牌分别映射。")+
+    '<select id="area" aria-label="查询部门所属区"></select><div id="offices"></div>'+
+    '<h3>事项与属地条件</h3>'+table(["支持事项","按哪个区查询"],demo.issues.map(i=>[i.title,i.role?i.basis:"仅提示人工核查"]))+
+    hint("住房退单程序只用于市房管局转派的相应工单。所有工单均为合成样例。")+
+    sourceLink(demo.code_source,"行政区划代码")+(snapshot?"":'<p><a href="/?mode=demo">切换到虚构数据实验 →</a></p>');
+  const select=$("area");
+  for(const region of demo.regions)select.add(new Option(region,region));
+  select.value=selected;
+  select.onchange=()=>{
+    const d=demo.districts.find(x=>x.district===select.value);
+    $("offices").innerHTML='<h3>'+safe(d.district)+' · '+safe(d.code)+'</h3><ul>'+d.offices.map(o=>
+    '<li>'+sourceLink(o.url||d.url,o.name)+'</li>').join("")+'</ul>'+hint(d.source+" 等 · 点击机构名查看资料");
+  };
+  select.onchange();
+  $("metrics").showModal();
+}
+function updateOffices(){
+  const choice=form.elements.department;
+  choice.replaceChildren(new Option("未分派",""));
+  const d=demo.districts.find(x=>x.district===form.elements.district.value);
+  for(const office of d.offices) choice.add(new Option(office.name,office.name));
+  choice.add(new Option("其他部门（需核实）","其他部门"));
+}
+function setupShanghai(){
+  document.body.classList.add("sh");
+  document.querySelector("small").textContent="SHANGHAI　/　上海试点";
+  document.querySelector("h1").textContent="上海热线工单研判";
+  document.title="Civic Trace · 上海热线工单研判";
+  $("meta").textContent=demo.regions.length+" 个区　/　"+demo.office_count+" 条部门映射　/　"+demo.count+" 条文件摘录与索引";
+  $("scope").innerHTML='<div class="sub">资料适用窗口　'+safe(demo.window_start)+' 至 '+safe(demo.snapshot)+'</div><button type="button" id="browse">查看本区部门与支持事项 ↗</button>';
+  $("extra").innerHTML='<div class="pair"><label>辖区依据<select name="basis">'+
+    ["事发地","服务场所","用工地或单位住所","经营地或经营者住所","拟入学区","待确认"].map(x=>'<option>'+x+'</option>').join("")+
+    '</select></label><label>工单来源<select name="channel"><option>普通</option><option>市房管局转派</option></select></label></div>';
+  form.elements.district.closest('label').firstChild.textContent='业务辖区';
+  $("bench").textContent="部门与事项";
+  document.querySelector("dialog h2").textContent="上海 · 部门与事项";
+  document.querySelector("footer").textContent="上海公开资料摘编 · 合成工单 · 仅供人工核实，未接入实际派单系统";
+  $("bench").onclick=directory;
+  $("browse").onclick=directory;
+  if(snapshot)for (const field of $("extra").querySelectorAll("select"))field.disabled=true;
+}
 const block = s=>'<section>'+s+'</section>';
 const hint = s=>'<p class="desc">'+safe(s)+'</p>';
 function ticketData(){
@@ -27,7 +82,7 @@ function traceItem(t,i,rounds){
     '</h3><p>'+safe(t.detail)+'</p>'+queries+'</article>';
 }
 function render(r) {
-  const answer = '<section class="hero"><div class="row"><span class="sub">建议承办部门</span><strong class="badge '+(r.manual?"warn":"")+'">'+
+  const answer = '<section class="hero"><div class="row"><span class="sub">'+(sh?"建议核实方向":"建议承办部门")+'</span><strong class="badge '+(r.manual?"warn":"")+'">'+
     safe(r.verdict)+'</strong></div><h2>'+safe(r.department||"暂不推荐")+'</h2><p>'+safe(r.explanation)+'</p></section>';
   const flow = '<div class="steps">'+r.trace.map((t,i)=>'<div class="step'+(t.round>1?" extra":"")+'"><span>'+(i+1)+'</span>'+safe(t.node)+'</div>').join('<b class="arrow">›</b>')+'</div>';
   const tabs=["依据溯源 · "+r.citations.length,"候选排序","执行记录 · "+r.attempts+" 轮"];
@@ -35,13 +90,13 @@ function render(r) {
   for (const round of r.rounds) for (const q of round.queries) {
     for (const id of q.added_ids) sourceRound.set(id,round.round);
   }
-  const body = r.citations.map(d=>'<article><h3><span class="badge">'+({P:"政策",D:"权责",H:"参考"})[d.kind]+'</span>'+safe(d.source)+
+  const body = sh ? r.citations.map(d=>citeShanghai(d,sourceRound.get(d.id))).join("") : r.citations.map(d=>'<article><h3><span class="badge">'+({P:"政策",D:"权责",H:"参考"})[d.kind]+'</span>'+safe(d.source)+
     '</h3><p>'+safe(d.quote)+'</p><div class="sub">第 '+safe(sourceRound.get(d.id))+' 轮　·　'+safe(d.id)+'　·　'+safe(d.start)+' 至 '+safe(d.end)+
     '</div><details><summary>查看原文与归属</summary><p>'+safe(d.parent)+'<br>'+safe(d.district)+' / '+safe(d.department)+'</p></details></article>').join("");
   const panels=[
     body||hint("暂无可共同支持判责的条款和清单，请先补充信息。"),
-    r.attempts ? hint("首轮查询　"+r.query)+(r.ranking.length ? table(["证据 ID","BM25","向量","RRF","精排"],r.ranking.map(d=>[d.id,d.bm25,d.dense,d.rrf,d.score]))+
-      hint("首轮最多展示 10 条，前 5 条用于职责匹配。补查结果见执行记录。BM25 和向量列为名次，精排分数不代表概率。") : hint("没有适用的候选条款。")) : hint("未触发检索。"),
+    r.attempts ? hint("首轮查询　"+r.query)+(r.ranking.length ? table(["证据 ID","BM25","向量","RRF",sh?"综合分":"精排"],r.ranking.map(d=>[d.id,d.bm25,d.dense,d.rrf,d.score]))+
+      hint(sh?"BM25 和向量列为名次，按双路融合与词项重合度排序。前五条进入证据核对，缺项按文件定位补查。":"首轮最多展示 10 条，前 5 条用于职责匹配。补查结果见执行记录。BM25 和向量列为名次，精排分数不代表概率。") : hint("没有适用的候选条款。")) : hint("未触发检索。"),
     hint("检索轮数　"+r.attempts+"　·　"+(r.manual?"需人工复核":"建议供坐席核实"))+
     r.trace.map((t,i)=>traceItem(t,i,r.rounds)).join("")
   ];
@@ -59,7 +114,7 @@ async function analyze() {
   $("submit").disabled=true;
   $("result").innerHTML=block("正在检索适用条款…");
   try{
-    const response=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(t)});
+    const response=await fetch(api+"/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(t)});
     if(!response.ok)throw Error();
     const r=await response.json();
     if(run===seq)render(r);
@@ -70,13 +125,15 @@ async function analyze() {
 function load(i){
   const {label,...ticket}=demo.examples[i];
   showTicket(ticket);
+  if(sh){form.elements.district.value=ticket.district;updateOffices();}
   for(const [k,v] of Object.entries(ticket))form.elements.namedItem(k).value=v;
   Array.from($("samples").children).forEach((b,j)=>b.classList.toggle("active",i===j));
   if(snapshot) render(snapshot.results[i]);
   else analyze();
 }
 form.onsubmit=e=>{e.preventDefault();analyze();};
-form.oninput=()=>{
+form.oninput=e=>{
+  if(sh && e.target===form.elements.district)updateOffices();
   showTicket(ticketData());
   seq++;
   $("submit").disabled=false;
@@ -86,7 +143,7 @@ form.oninput=()=>{
 $("reset").onclick=()=>load(0);
 $("close").onclick=()=>$("metrics").close();
 async function init(){
-  demo=snapshot ? snapshot.demo : await (await fetch("/api/demo")).json();
+  demo=snapshot ? snapshot.demo : await (await fetch(api+"/demo")).json();
   if(snapshot){
     for (const el of form.elements) el.disabled=true;
     $("submit").hidden=true;
@@ -96,13 +153,15 @@ async function init(){
   $("meta").textContent=demo.count+" 个片段　 /　 BM25 + "+demo.encoder+"　 /　 "+demo.ranker;
   for(const district of demo.regions) form.elements.district.add(new Option(district,district));
   form.elements.department.add(new Option("未分派",""));
-  for(const d of demo.departments) form.elements.department.add(new Option(d,d));
+  for(const d of demo.departments||[]) form.elements.department.add(new Option(d,d));
   demo.examples.forEach(({label},i)=>{
     const b=document.createElement("button");
     b.textContent=label;
     b.onclick=()=>load(i);
     $("samples").appendChild(b);
   });
+  if(sh){setupShanghai();load(0);return;}
+  if(!snapshot)$("scope").innerHTML='<a class="source" href="/">← 上海试点</a>';
   const m=demo.benchmark;
   $("report").innerHTML=hint("离线基准 · LSA + Pairwise · "+m.queries+" 条合成查询，16 种表述各覆盖两个区。每条仅标注一条主责政策。")+
     table(["方案","R@1","R@5","R@10","MRR"],Object.entries(m.scores).map(([k,v])=>[k,...Object.values(v)]))+

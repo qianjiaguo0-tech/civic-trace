@@ -4,6 +4,23 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Civic Trace · 政务热线协同研判</title>
 <link href="/style.css" rel="stylesheet"><script defer src="/app.js"></script>
+<style>
+#scope:not(:empty){margin-bottom:14px}
+#scope .sub{font-size:12px}
+#scope button,.source,#report a{color:var(--accent);font-weight:600}
+#scope button{margin-top:4px}
+.source{display:inline-block;margin:6px 0 0}
+#report h3{margin-top:16px}
+#report select{margin-bottom:8px}
+#report li{padding:5px}
+#report ul{padding-left:16px}
+#result article h3{font-size:15px}
+.sh .hero h2{font-size:23px}
+.sh #samples{gap:6px}
+.sh #samples button{font-size:12px}
+.sh .tabs{gap:15px}
+@media(max-width:600px){.sh .tabs button{font-size:13px}.sh .hero h2{font-size:20px}nav{gap:10px}.sh #meta{font-size:12px}}
+</style>
 </head>
 <body>
 <header><nav>
@@ -20,13 +37,15 @@
 <div class="row"><h2>工单信息</h2><button id="reset">重置</button></div>
 <div id="samples"></div>
 <form id="form">
+<div id="scope"></div>
 <label>诉求描述<textarea name="text" required maxlength="800" minlength="2"></textarea></label>
 <div class="pair"><label>事发辖区<select name="district"></select></label><label>受理日期<input type="date" name="date" required></label></div>
+<div id="extra"></div>
 <div class="pair"><label>原承办部门<select name="department"></select></label><label>退单次数<input type="number" min="0" max="99" name="returns" required></label></div>
 <label>退单理由<textarea name="reason" maxlength="240" placeholder="首次派单可留空"></textarea></label>
 <button id="submit" type="submit">开始研判 <span>→</span></button>
 </form>
-<details><summary>查看输入工单 JSON</summary><pre id="payload"></pre></details>
+<details><summary>查看标准工单 JSON</summary><pre id="payload"></pre></details>
 <p class="notice">仅供合成数据演示。请勿输入真实姓名、电话或工单内容。</p>
 </section>
 <div aria-live="polite" id="result"></div>

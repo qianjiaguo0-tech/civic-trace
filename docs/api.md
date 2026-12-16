@@ -1,6 +1,8 @@
 # Civic Trace 开发接口手册
 
-版本 1.1.0　·　[Agent 共享 State](agent-state.md)　·　[OpenAPI 3.1 文件](openapi.json)　·　[可执行请求集](requests.http)　·　[启动方法](../README.md)
+> 本页说明虚构数据实验。默认工作台请查阅[上海版的 State、工单、接口和数据维护](shanghai.md)。
+
+版本 1.2.0　·　[Agent 共享 State](agent-state.md)　·　[OpenAPI 3.1 文件](openapi.json)　·　[可执行请求集](requests.http)　·　[启动方法](../README.md)
 
 本地地址为 `http://127.0.0.1:8756`。本项目演示虚构的政务工单，不连接真实热线平台。业务接口同步返回 JSON，无登录、鉴权、持久化工单或自动派单功能。请只在本机使用合成数据。
 

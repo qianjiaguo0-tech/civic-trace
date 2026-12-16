@@ -1,0 +1,382 @@
+"""Shanghai workflow. A role is resolved only after the policy evidence gate."""
+
+import re
+from datetime import date
+from functools import lru_cache
+from typing import Literal, TypedDict
+
+from fastapi import APIRouter, HTTPException, Query
+from langgraph.graph import END, START, StateGraph
+from pydantic import BaseModel
+
+from .sh_kb import (
+    DISTRICTS,
+    PROCEDURE,
+    Hit,
+    Issue,
+    ShanghaiIndex,
+    ShanghaiTicket,
+    clean,
+    read,
+)
+
+router = APIRouter(prefix="/api/shanghai", tags=["上海 · 公开资料试点"])
+
+
+class QueryLog(BaseModel):
+    label: str
+    query: str
+    added_ids: list[str]
+
+
+class Round(BaseModel):
+    round: int
+    requester: str
+    return_to: str
+    queries: list[QueryLog]
+
+
+class Event(BaseModel):
+    node: str
+    detail: str
+    action: str = "complete"
+    round: int | None = None
+
+
+class Result(BaseModel):
+    district_code: str
+    topics: list[str]
+    department: str
+    verdict: str
+    manual: bool
+    repeated: bool
+    explanation: str
+    gaps: list[str]
+    citations: list[Hit]
+    ranking: list[Hit]
+    query: str
+    attempts: int
+    rounds: list[Round]
+    trace: list[Event]
+
+
+class State(TypedDict, total=False):
+    ticket: ShanghaiTicket
+    issues: list[Issue]
+    gaps: list[str]
+    query: str
+    hits: dict[str, Hit]
+    ranking: list[Hit]
+    request: Literal["parse", "match", "judge"]
+    missing: list[str]
+    office: Hit | None
+    rounds: list[Round]
+    trace: list[Event]
+    result: Result
+
+
+def guard(index, t, issues):
+    problems = []
+    s = clean(t.text)
+    if not index.covered(t.date):
+        problems.append(
+            f"受理日期超出已核对窗口 {index.register.window_start} 至 {index.register.snapshot}，请核实对应版本。"
+        )
+    if not issues:
+        problems.append(
+            "未识别受支持的明确事项，请补充对象、发生地点和希望处理的问题。"
+        )
+    if len(issues) > 1:
+        problems.append("涉及多个事项，请拆单后分别核实。")
+    if any(
+        re.search(
+            re.escape(area.removesuffix("新区") if area == "浦东新区" else area[:-1])
+            + r"(?:区|新区|的|有|一家|境内|这边|那边|街道)",
+            s,
+        )
+        for area in DISTRICTS
+        if area != t.district
+    ) or re.search(
+        r"跨区|外省|外市|外地|非上海|江苏|浙江|北京|苏州|杭州|昆山|嘉兴|临港|自贸区|保税区|机场|示范区|管委会|开发区",
+        s,
+    ):
+        problems.append("涉及其他辖区或特殊管理区域，请先核实管辖范围和授权。")
+    if re.search(
+        r"并没有|不曾|未发生|并无|已无|不再|不是|并非|没有.{0,6}(油烟|欠薪|拖欠|垃圾|噪声)|不涉及|已解决|无需|不要投诉|非本区|辟谣|撤诉|同时|另外|以及|还要投诉|还反映|还有|另有|火灾|爆炸|受伤|被困|急救|人身危险",
+        s,
+    ):
+        problems.append("存在否定、复杂诉求或紧急线索，请人工核实原意及处置优先级。")
+    if any(
+        year != "2026" for year in re.findall(r"(?:19|20)\d{2}(?=年|届|[-/])", s)
+    ) or re.search("去年|往年|前年", s):
+        problems.append("描述涉及其他年度，须核对当时适用版本。")
+    for i in issues:
+        if t.basis != i.basis:
+            problems.append(f"请确认所选区是{i.basis}，不能只按来电人所在地推荐。")
+        if i.id == "school" and "2026" not in s:
+            problems.append("请明确咨询的是 2026 年小学招生。")
+        if i.id == "school" and t.district == "崇明区" and "本市户籍" not in s:
+            problems.append("当前崇明区资料仅覆盖本市户籍，请确认户籍条件。")
+        if not i.role:
+            problems.append(i.tip)
+    if t.department and any(
+        area in t.department for area in DISTRICTS if area != t.district
+    ):
+        problems.append("原承办部门不在所选区，请核对跨区流转记录。")
+    if bool(t.reason) or t.returns:
+        if not t.department:
+            problems.append("请补充原承办部门。")
+        if not t.reason:
+            problems.append("请补充退单申请说明。")
+    if t.channel == "市房管局转派" and not (
+        len(issues) == 1 and issues[0].role == "housing"
+    ):
+        problems.append("转派来源与当前事项不匹配，请核实工单来源。")
+    return problems
+
+
+def references(s):
+    code = DISTRICTS[s["ticket"].district].code
+    return list(dict.fromkeys(key for i in s["issues"] for key in i.references(code)))
+
+
+def build(index):
+    def parse(s):
+        t = s["ticket"]
+        issues = index.detect(t.text)
+        gaps = guard(index, t, issues)
+        query = " ".join([t.text] + [i.title for i in issues])
+        return {
+            "issues": issues,
+            "query": query,
+            "gaps": gaps,
+            "request": "parse",
+            "missing": [],
+            "rounds": [],
+            "hits": {},
+            "trace": [
+                Event(
+                    node="诉求解析",
+                    detail=f"{t.district} · {t.basis} · "
+                    + ("、".join(i.title for i in issues) or "待确认"),
+                )
+            ],
+        }
+
+    def retrieve(s):
+        t = s["ticket"]
+        actor = s["request"]
+        initial = actor == "parse"
+        hits = s["hits"].copy()
+        logs = []
+        ranking = s.get("ranking", [])
+        if initial:
+            # The first search is global within jurisdiction. No department filter.
+            ranking = index.lookup(s["query"], t.district, t.date)
+            picked = ranking[:5]
+            for h in picked:
+                hits[h.id] = h
+            logs.append(
+                QueryLog(
+                    label="政策宽检", query=s["query"], added_ids=[h.id for h in picked]
+                )
+            )
+        else:
+            for key in s["missing"]:
+                doc = index.by_id.get(key)
+                q = f"{doc.source} {doc.locator}" if doc else key
+                found = index.lookup(
+                    q, t.district, t.date, only={key}, procedure=actor == "judge"
+                )
+                added = []
+                for h in found:
+                    if h.id not in hits:
+                        hits[h.id] = h
+                        added.append(h.id)
+                logs.append(
+                    QueryLog(
+                        label="程序核对" if actor == "judge" else "定位缺失条款",
+                        query=q,
+                        added_ids=added,
+                    )
+                )
+        n = len(s["rounds"]) + 1
+        entry = Round(
+            round=n,
+            requester=actor,
+            return_to="judge" if actor == "judge" else "match",
+            queries=logs,
+        )
+        event = Event(
+            node="政策检索",
+            round=n,
+            detail=f"第 {n} 轮 · 仅限全国、上海市和{t.district}适用文件。新增 {len(hits) - len(s['hits'])} 条。",
+        )
+        return {
+            "hits": hits,
+            "ranking": ranking,
+            "rounds": s["rounds"] + [entry],
+            "trace": s["trace"] + [event],
+        }
+
+    def match(s):
+        t = s["ticket"]
+        missing = [k for k in references(s) if k not in s["hits"]]
+        gaps = list(s["gaps"])
+        if (
+            missing
+            and s["request"] == "parse"
+            and index.covered(t.date)
+            and len(s["issues"]) == 1
+        ):
+            return {
+                "request": "match",
+                "missing": missing,
+                "trace": s["trace"]
+                + [
+                    Event(
+                        node="职责匹配",
+                        detail="缺少 " + "、".join(missing),
+                        action="request",
+                    )
+                ],
+            }
+        if missing and s["issues"]:
+            gaps.append("缺少适用条款或区级文件，禁止仅按部门名称推断。")
+        office = None
+        if not gaps and len(s["issues"]) == 1:
+            record = index.offices.get((t.district, s["issues"][0].role))
+            if record and index.eligible(record, t.district, t.date):
+                office = Hit(**record.model_dump(exclude_defaults=True))
+            else:
+                gaps.append("找不到本区对应机构。")
+        event = Event(
+            node="职责匹配",
+            detail=office.department if office else "未满足唯一事项、地域与证据要求。",
+        )
+        return {
+            "missing": [],
+            "office": office,
+            "gaps": gaps,
+            "trace": s["trace"] + [event],
+        }
+
+    def judge(s):
+        t = s["ticket"]
+        review = bool(t.reason or t.returns)
+        housing = (
+            review
+            and t.channel == "市房管局转派"
+            and len(s["issues"]) == 1
+            and s["issues"][0].role == "housing"
+        )
+        if housing and index.covered(t.date) and s["request"] != "judge":
+            return {
+                "request": "judge",
+                "missing": list(PROCEDURE),
+                "trace": s["trace"]
+                + [
+                    Event(
+                        node="综合判责",
+                        detail="核对市房管局转派范围和退单条件。",
+                        action="request",
+                    )
+                ],
+            }
+        keys = references(s) + (list(PROCEDURE) if housing else [])
+        citations = [s["hits"][key] for key in keys if key in s["hits"]]
+        gaps = list(s["gaps"])
+        office = s["office"]
+        if office:
+            citations.append(office)
+        if review:
+            if housing and all(k in s["hits"] for k in PROCEDURE):
+                gaps.append(
+                    "请复核联系核实记录、时限、指定办理限制和建议去向。退单理由仅作陈述，不代表审核通过。"
+                )
+            else:
+                gaps.append("缺少适用的退单程序或办理记录，不判断能否退单。")
+            if office and t.department == office.department:
+                gaps.append("原承办部门与现有职责证据一致，请核实其退单依据。")
+            elif office and t.department:
+                gaps.append("原部门与建议核实方向不同，请查明原派单依据。")
+        if t.returns >= 2:
+            gaps.append("重复退单，建议主管复核。")
+        manual = bool(gaps) or not office
+        verdict = "退单待复核" if review else "人工核实" if manual else "建议核实"
+        message = (s["issues"][0].tip if office else "") + "".join(gaps)
+        trace = s["trace"] + [Event(node="综合判责", detail=message)]
+        result = Result(
+            district_code=DISTRICTS[t.district].code,
+            topics=[i.title for i in s["issues"]],
+            department=office.department if office else "",
+            verdict=verdict,
+            manual=manual,
+            repeated=t.returns >= 2,
+            explanation=message,
+            gaps=gaps,
+            citations=citations,
+            ranking=s["ranking"],
+            query=s["query"],
+            attempts=len(s["rounds"]),
+            rounds=s["rounds"],
+            trace=trace,
+        )
+        return {"result": result, "trace": trace, "missing": []}
+
+    graph = StateGraph(State)
+    for node in (parse, retrieve, match, judge):
+        graph.add_node(node.__name__, node)
+    graph.add_edge(START, "parse")
+    graph.add_edge("parse", "retrieve")
+    graph.add_conditional_edges(
+        "retrieve", lambda s: s["rounds"][-1].return_to, ["match", "judge"]
+    )
+    graph.add_conditional_edges(
+        "match",
+        lambda s: "retrieve" if s["missing"] else "judge",
+        ["retrieve", "judge"],
+    )
+    graph.add_conditional_edges(
+        "judge", lambda s: END if "result" in s else "retrieve", [END, "retrieve"]
+    )
+    return graph.compile()
+
+
+@lru_cache
+def engine():
+    idx = ShanghaiIndex()
+    return idx, build(idx)
+
+
+@router.get("/demo", summary="上海试点范围、各区部门来源和合成样例")
+def demo():
+    idx, _ = engine()
+    return {
+        **idx.register.model_dump(mode="json"),
+        "regions": list(DISTRICTS),
+        "examples": read("examples"),
+        "count": len(idx.docs),
+        "office_count": len(idx.offices),
+        "encoder": "Transformer" if idx.encoder else "LSA",
+        "issues": [
+            {"title": i.title, "basis": i.basis, "role": i.role} for i in idx.issues
+        ],
+    }
+
+
+@router.get("/search", summary="检索上海适用的条款摘要和区级文件")
+def search(
+    day: date,
+    district: str = Query(json_schema_extra={"enum": list(DISTRICTS)}),
+    q: str = Query(min_length=2, max_length=800),
+    limit: int = Query(10, ge=1, le=24),
+) -> list[Hit]:
+    if district not in DISTRICTS:
+        raise HTTPException(422, "辖区不在上海目录中")
+    return engine()[0].lookup(q, district, day, limit=limit)
+
+
+@router.post("/analyze", summary="上海标准工单研判，仅返回核实建议")
+def analyze(ticket: ShanghaiTicket) -> Result:
+    return engine()[1].invoke({"ticket": ticket})["result"]

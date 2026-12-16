@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Civic Trace",
-    "description": "虚构工单实验环境，禁止提交个人信息。",
-    "version": "1.1.0"
+    "description": "上海公开资料试点使用 /api/shanghai，原 /api 为虚构对照组，禁止提交个人信息。",
+    "version": "1.2.0"
   },
   "paths": {
     "/api/demo": {
@@ -171,6 +171,163 @@
                     "$ref": "#/components/schemas/Evidence"
                   },
                   "title": "Response 200 Search Api Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/shanghai/demo": {
+      "get": {
+        "tags": [
+          "上海 · 公开资料试点"
+        ],
+        "summary": "上海试点范围、各区部门来源和合成样例",
+        "operationId": "demo_api_shanghai_demo_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/shanghai/search": {
+      "get": {
+        "tags": [
+          "上海 · 公开资料试点"
+        ],
+        "summary": "检索上海适用的条款摘要和区级文件",
+        "operationId": "search_api_shanghai_search_get",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Day"
+            }
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "黄浦区",
+                "徐汇区",
+                "长宁区",
+                "静安区",
+                "普陀区",
+                "虹口区",
+                "杨浦区",
+                "闵行区",
+                "宝山区",
+                "嘉定区",
+                "浦东新区",
+                "金山区",
+                "松江区",
+                "青浦区",
+                "奉贤区",
+                "崇明区"
+              ],
+              "title": "District"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 800,
+              "title": "Q"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 24,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Hit"
+                  },
+                  "title": "Response Search Api Shanghai Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/shanghai/analyze": {
+      "post": {
+        "tags": [
+          "上海 · 公开资料试点"
+        ],
+        "summary": "上海标准工单研判，仅返回核实建议",
+        "operationId": "analyze_api_shanghai_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShanghaiTicket"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
                 }
               }
             }
@@ -461,6 +618,40 @@
         ],
         "title": "DemoTicket"
       },
+      "Event": {
+        "properties": {
+          "node": {
+            "type": "string",
+            "title": "Node"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action",
+            "default": "complete"
+          },
+          "round": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Round"
+          }
+        },
+        "type": "object",
+        "required": [
+          "node",
+          "detail"
+        ],
+        "title": "Event"
+      },
       "Evidence": {
         "properties": {
           "id": {
@@ -587,6 +778,154 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "Hit": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Locator"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Summary"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source"
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Url"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Scope"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "policy",
+              "district",
+              "directory",
+              "procedure"
+            ],
+            "title": "Kind"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid From"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          },
+          "department": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "bm25": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bm25"
+          },
+          "dense": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dense"
+          },
+          "rrf": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rrf"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "locator",
+          "summary",
+          "source",
+          "url",
+          "scope",
+          "kind"
+        ],
+        "title": "Hit"
+      },
       "Metrics": {
         "properties": {
           "Recall@1": {
@@ -614,6 +953,32 @@
           "MRR"
         ],
         "title": "Metrics"
+      },
+      "QueryLog": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "added_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Added Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "query",
+          "added_ids"
+        ],
+        "title": "QueryLog"
       },
       "QueryRecord": {
         "properties": {
@@ -662,6 +1027,102 @@
           "added_ids"
         ],
         "title": "QueryRecord"
+      },
+      "Result": {
+        "properties": {
+          "district_code": {
+            "type": "string",
+            "title": "District Code"
+          },
+          "topics": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Topics"
+          },
+          "department": {
+            "type": "string",
+            "title": "Department"
+          },
+          "verdict": {
+            "type": "string",
+            "title": "Verdict"
+          },
+          "manual": {
+            "type": "boolean",
+            "title": "Manual"
+          },
+          "repeated": {
+            "type": "boolean",
+            "title": "Repeated"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "gaps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Gaps"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Hit"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "ranking": {
+            "items": {
+              "$ref": "#/components/schemas/Hit"
+            },
+            "type": "array",
+            "title": "Ranking"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "attempts": {
+            "type": "integer",
+            "title": "Attempts"
+          },
+          "rounds": {
+            "items": {
+              "$ref": "#/components/schemas/Round"
+            },
+            "type": "array",
+            "title": "Rounds"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "type": "array",
+            "title": "Trace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "district_code",
+          "topics",
+          "department",
+          "verdict",
+          "manual",
+          "repeated",
+          "explanation",
+          "gaps",
+          "citations",
+          "ranking",
+          "query",
+          "attempts",
+          "rounds",
+          "trace"
+        ],
+        "title": "Result"
       },
       "RetrievalRound": {
         "properties": {
@@ -739,6 +1200,113 @@
           "queries"
         ],
         "title": "RetrievalRound"
+      },
+      "Round": {
+        "properties": {
+          "round": {
+            "type": "integer",
+            "title": "Round"
+          },
+          "requester": {
+            "type": "string",
+            "title": "Requester"
+          },
+          "return_to": {
+            "type": "string",
+            "title": "Return To"
+          },
+          "queries": {
+            "items": {
+              "$ref": "#/components/schemas/QueryLog"
+            },
+            "type": "array",
+            "title": "Queries"
+          }
+        },
+        "type": "object",
+        "required": [
+          "round",
+          "requester",
+          "return_to",
+          "queries"
+        ],
+        "title": "Round"
+      },
+      "ShanghaiTicket": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 800,
+            "minLength": 2,
+            "title": "Text",
+            "description": "市民的原始诉求"
+          },
+          "district": {
+            "type": "string",
+            "maxLength": 8,
+            "title": "District",
+            "description": "上海市区名全称，须与 basis 对应"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date",
+            "description": "受理日期，同时用于筛选有效证据"
+          },
+          "department": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Department",
+            "description": "原承办部门，首次派单留空",
+            "default": ""
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 240,
+            "title": "Reason",
+            "description": "原部门提出的退单理由，填写后进入退单复核",
+            "default": ""
+          },
+          "returns": {
+            "type": "integer",
+            "maximum": 99.0,
+            "minimum": 0.0,
+            "title": "Returns",
+            "description": "退单次数，达到 2 次需主管复核",
+            "default": 0
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "事发地",
+              "服务场所",
+              "用工地或单位住所",
+              "经营地或经营者住所",
+              "拟入学区",
+              "待确认"
+            ],
+            "title": "Basis",
+            "default": "事发地"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "普通",
+              "市房管局转派"
+            ],
+            "title": "Channel",
+            "default": "普通"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "district",
+          "date"
+        ],
+        "title": "ShanghaiTicket",
+        "description": "district 对应 basis 指定的业务地点。退单理由只用于人工复核。"
       },
       "Ticket": {
         "properties": {

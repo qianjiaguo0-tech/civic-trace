@@ -1,0 +1,157 @@
+@host = http://127.0.0.1:8756/api/shanghai
+
+### 业务范围、部门目录、来源和示例工单
+GET {{host}}/demo
+
+### 上海条款检索
+GET {{host}}/search?q=餐饮油烟&district=浦东新区&day=2026-12-10&limit=5
+
+### 餐饮油烟
+POST {{host}}/analyze
+Content-Type: application/json
+
+{
+  "text": "楼下餐馆每天晚上向小区排放油烟，气味很重，想投诉。",
+  "district": "浦东新区",
+  "date": "2026-12-10",
+  "basis": "事发地",
+  "returns": 0,
+  "reason": "",
+  "department": "",
+  "channel": "普通"
+}
+
+### 小学入学
+POST {{host}}/analyze
+Content-Type: application/json
+
+{
+  "text": "咨询2026年公办小学人户一致报名超额时的入学排序。",
+  "district": "虹口区",
+  "date": "2026-12-10",
+  "basis": "拟入学区",
+  "returns": 0,
+  "reason": "",
+  "department": "",
+  "channel": "普通"
+}
+
+### 工资拖欠
+POST {{host}}/analyze
+Content-Type: application/json
+
+{
+  "text": "公司拖欠工资，想了解劳动监察投诉向哪里提出。",
+  "district": "嘉定区",
+  "date": "2026-12-10",
+  "basis": "用工地或单位住所",
+  "returns": 0,
+  "reason": "",
+  "department": "",
+  "channel": "普通"
+}
+
+### 生活垃圾
+POST {{host}}/analyze
+Content-Type: application/json
+
+{
+  "text": "小区门外垃圾车把分类好的生活垃圾混装混运。",
+  "district": "浦东新区",
+  "date": "2026-12-10",
+  "basis": "事发地",
+  "returns": 0,
+  "reason": "",
+  "department": "",
+  "channel": "普通"
+}
+
+### 养老备案
+POST {{host}}/analyze
+Content-Type: application/json
+
+{
+  "text": "已经登记的养老院收住老人后，向哪个部门办理备案？",
+  "district": "黄浦区",
+  "date": "2026-12-10",
+  "basis": "服务场所",
+  "returns": 0,
+  "reason": "",
+  "department": "",
+  "channel": "普通"
+}
+
+### 消费投诉
+POST {{host}}/analyze
+Content-Type: application/json
+
+{
+  "text": "我在实体店买的鞋有质量问题，商家不同意退货，想申请调解。",
+  "district": "静安区",
+  "date": "2026-12-10",
+  "basis": "经营地或经营者住所",
+  "returns": 0,
+  "reason": "",
+  "department": "",
+  "channel": "普通"
+}
+
+### 施工证明
+POST {{host}}/analyze
+Content-Type: application/json
+
+{
+  "text": "建设工程需要办理夜间施工作业证明，向谁申请？",
+  "district": "徐汇区",
+  "date": "2026-12-10",
+  "basis": "事发地",
+  "returns": 0,
+  "reason": "",
+  "department": "",
+  "channel": "普通"
+}
+
+### 噪声查处
+POST {{host}}/analyze
+Content-Type: application/json
+
+{
+  "text": "旁边工地夜间施工噪声扰民，要求查处。",
+  "district": "徐汇区",
+  "date": "2026-12-10",
+  "basis": "事发地",
+  "returns": 0,
+  "reason": "",
+  "department": "",
+  "channel": "普通"
+}
+
+### 退单复核
+POST {{host}}/analyze
+Content-Type: application/json
+
+{
+  "text": "请核实住宅小区物业管理区域调整应由哪个部门办理。",
+  "district": "浦东新区",
+  "date": "2026-12-10",
+  "basis": "事发地",
+  "returns": 2,
+  "reason": "非我单位职责。",
+  "department": "浦东新区建设和交通委员会（浦东新区住房保障和房屋管理局）",
+  "channel": "市房管局转派"
+}
+
+### 跨区争议
+POST {{host}}/analyze
+Content-Type: application/json
+
+{
+  "text": "我在杨浦区，投诉虹口区餐馆向窗外排油烟。",
+  "district": "杨浦区",
+  "date": "2026-12-10",
+  "basis": "事发地",
+  "returns": 0,
+  "reason": "",
+  "department": "",
+  "channel": "普通"
+}
