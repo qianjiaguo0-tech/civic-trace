@@ -1038,6 +1038,16 @@
             ],
             "title": "Valid Until"
           },
+          "office_location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OfficeLocation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "department": {
             "anyOf": [
               {
@@ -1345,6 +1355,45 @@
         ],
         "title": "Metrics"
       },
+      "OfficeLocation": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source"
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Url"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "办公地址",
+              "联系地址",
+              "信息公开地址"
+            ],
+            "title": "Kind"
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Address"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "url",
+          "kind",
+          "address"
+        ],
+        "title": "OfficeLocation",
+        "description": "部门公开地址。联系地址不代表实际受理窗口。"
+      },
       "QueryLog": {
         "properties": {
           "label": {
@@ -1437,6 +1486,19 @@
       },
       "Result": {
         "properties": {
+          "site": {
+            "$ref": "#/components/schemas/Site"
+          },
+          "office_location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OfficeLocation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "intent": {
             "$ref": "#/components/schemas/IntentAudit"
           },
@@ -1517,6 +1579,8 @@
         },
         "type": "object",
         "required": [
+          "site",
+          "office_location",
           "intent",
           "district_code",
           "topics",
@@ -1699,6 +1763,20 @@
             "title": "Basis",
             "default": "事发地"
           },
+          "subdistrict": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Subdistrict",
+            "description": "事发或业务地点所属街道、镇或乡",
+            "default": ""
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Address",
+            "description": "与辖区依据对应的路名门牌、交叉口或地标，不填来电人联系方式",
+            "default": ""
+          },
           "channel": {
             "type": "string",
             "enum": [
@@ -1718,6 +1796,57 @@
         ],
         "title": "ShanghaiTicket",
         "description": "district 对应 basis 指定的业务地点。退单理由只用于人工复核。"
+      },
+      "Site": {
+        "properties": {
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "事发地",
+              "服务场所",
+              "用工地或单位住所",
+              "经营地或经营者住所",
+              "拟入学区",
+              "待确认"
+            ],
+            "title": "Basis"
+          },
+          "subdistrict": {
+            "type": "string",
+            "title": "Subdistrict"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "display": {
+            "type": "string",
+            "title": "Display"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "待核实",
+              "待补充",
+              "已填报"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "district",
+          "basis",
+          "subdistrict",
+          "address",
+          "display",
+          "status"
+        ],
+        "title": "Site"
       },
       "Ticket": {
         "properties": {

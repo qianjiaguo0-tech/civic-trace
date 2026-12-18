@@ -13,6 +13,8 @@ Content-Type: application/json
 {
   "text": "楼下餐馆每天晚上向小区排放油烟，气味很重，想投诉。",
   "district": "浦东新区",
+  "subdistrict": "花木街道",
+  "address": "示例路88弄3号楼东侧餐饮排风口",
   "date": "2026-12-10",
   "basis": "事发地",
   "returns": 0,
@@ -28,6 +30,8 @@ Content-Type: application/json
 {
   "text": "咨询2026年公办小学人户一致报名超额时的入学排序。",
   "district": "虹口区",
+  "subdistrict": "曲阳路街道",
+  "address": "示例新村12号楼（拟入学住址）",
   "date": "2026-12-10",
   "basis": "拟入学区",
   "returns": 0,
@@ -43,6 +47,8 @@ Content-Type: application/json
 {
   "text": "公司拖欠工资，想了解劳动监察投诉向哪里提出。",
   "district": "嘉定区",
+  "subdistrict": "马陆镇",
+  "address": "示例园区5号楼二层生产车间",
   "date": "2026-12-10",
   "basis": "用工地或单位住所",
   "returns": 0,
@@ -58,6 +64,8 @@ Content-Type: application/json
 {
   "text": "小区门外垃圾车把分类好的生活垃圾混装混运。",
   "district": "浦东新区",
+  "subdistrict": "金杨新村街道",
+  "address": "示例街26弄小区北门垃圾收集点",
   "date": "2026-12-10",
   "basis": "事发地",
   "returns": 0,
@@ -73,6 +81,8 @@ Content-Type: application/json
 {
   "text": "已经登记的养老院收住老人后，向哪个部门办理备案？",
   "district": "黄浦区",
+  "subdistrict": "打浦桥街道",
+  "address": "示例路35号养老服务楼",
   "date": "2026-12-10",
   "basis": "服务场所",
   "returns": 0,
@@ -88,6 +98,8 @@ Content-Type: application/json
 {
   "text": "我在实体店买的鞋有质量问题，商家不同意退货，想申请调解。",
   "district": "静安区",
+  "subdistrict": "南京西路街道",
+  "address": "示例广场一层106号商铺",
   "date": "2026-12-10",
   "basis": "经营地或经营者住所",
   "returns": 0,
@@ -103,6 +115,8 @@ Content-Type: application/json
 {
   "text": "建设工程需要办理夜间施工作业证明，向谁申请？",
   "district": "徐汇区",
+  "subdistrict": "漕河泾街道",
+  "address": "示例路60号建设工地南门",
   "date": "2026-12-10",
   "basis": "事发地",
   "returns": 0,
@@ -118,6 +132,8 @@ Content-Type: application/json
 {
   "text": "旁边工地夜间施工噪声扰民，要求查处。",
   "district": "徐汇区",
+  "subdistrict": "漕河泾街道",
+  "address": "示例路60号建设工地西侧围挡",
   "date": "2026-12-10",
   "basis": "事发地",
   "returns": 0,
@@ -133,6 +149,8 @@ Content-Type: application/json
 {
   "text": "请核实住宅小区物业管理区域调整应由哪个部门办理。",
   "district": "浦东新区",
+  "subdistrict": "洋泾街道",
+  "address": "示例苑二期7号楼与一期交界处",
   "date": "2026-12-10",
   "basis": "事发地",
   "returns": 2,
@@ -148,6 +166,8 @@ Content-Type: application/json
 {
   "text": "我在杨浦区，投诉虹口区餐馆向窗外排油烟。",
   "district": "杨浦区",
+  "subdistrict": "",
+  "address": "虹口区示例路18号沿街店铺后门",
   "date": "2026-12-10",
   "basis": "事发地",
   "returns": 0,

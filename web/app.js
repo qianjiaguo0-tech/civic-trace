@@ -53,10 +53,23 @@ function citeShanghai(d,round){
       '<p>'+safe(d.context)+'</p></details>':'')+
     sourceLink(d.url,'查看官方出处')+(d.pdf_url?'　'+sourceLink(d.pdf_url,'核验原文 PDF'):'')+'</article>';
 }
+function officeAddress(location){
+  if(!location)return '部门地址待核实';
+  return safe(location.address)+' '+sourceLink(location.url,"查看来源");
+}
+function locations(r){
+  const s=r.site;
+  if(!s)return "";
+  const note=s.status==="待核实"?"所选"+s.district+" · 请核实辖区":s.status==="待补充"?"请补充门牌、路口或地标":"按工单填报";
+  return '<dl class="places"><dt>'+safe(s.basis==="事发地"?"事发地点":s.basis)+'</dt><dd>'+safe(s.display)+
+    '<small>'+safe(note)+'</small></dd>'+
+    (r.department?'<dt>'+safe(r.office_location?.kind||"部门地址")+'</dt><dd>'+officeAddress(r.office_location)+
+    '<small>主管辖区 · 上海市'+safe(s.district)+'　办理窗口请另行确认</small></dd>':'')+'</dl>';
+}
 function directory(){
   document.querySelector("dialog h2").textContent="上海 · 部门与事项";
   const selected=form.elements.district.value;
-  $("report").innerHTML=hint("按公开资料列示部门名称或简称。每区选取七个业务方向，合署挂牌分别映射。当前有 "+demo.originals+" 条已核对原文，其余为摘要或文件索引。")+
+  $("report").innerHTML=hint("已收录 "+demo.address_count+" 条部门地址。联系地址和信息公开地址仅供核对，办理窗口请另行确认。每区选取七个业务方向，合署挂牌分别映射。当前有 "+demo.originals+" 条已核对原文，其余为摘要或文件索引。")+
     '<select id="area" aria-label="查询部门所属区"></select><div id="offices"></div>'+
     '<h3>事项与属地条件</h3>'+table(["支持事项","按哪个区查询"],demo.issues.map(i=>[i.title,i.role?i.basis:"仅提示人工核查"]))+
     hint("住房退单程序只用于市房管局转派的相应工单。所有工单均为合成样例。")+
@@ -67,7 +80,7 @@ function directory(){
   select.onchange=()=>{
     const d=demo.districts.find(x=>x.district===select.value);
     $("offices").innerHTML='<h3>'+safe(d.district)+' · '+safe(d.code)+'</h3><ul>'+d.offices.map(o=>
-    '<li>'+sourceLink(o.url||d.url,o.name)+'</li>').join("")+'</ul>'+hint(d.source+" 等 · 点击机构名查看资料");
+    '<li>'+sourceLink(o.url||d.url,o.name)+'<br>'+safe(o.office_location?.kind||"部门地址")+' · '+officeAddress(o.office_location)+'</li>').join("")+'</ul>'+hint(d.source+" 等 · 点击机构名查看资料");
   };
   select.onchange();
   $("metrics").showModal();
@@ -76,6 +89,9 @@ function updateOffices(){
   const choice=form.elements.department;
   choice.replaceChildren(new Option("未分派",""));
   const d=demo.districts.find(x=>x.district===form.elements.district.value);
+  const town=form.elements.subdistrict;
+  town.replaceChildren(new Option("街镇待确认",""));
+  for(const name of demo.subdistricts[d.district])town.add(new Option(name,name));
   for(const office of d.offices) choice.add(new Option(office.name,office.name));
   choice.add(new Option("其他部门（需核实）","其他部门"));
 }
@@ -92,7 +108,9 @@ function setupShanghai(){
   $("scope").innerHTML='<div class="sub">资料核对窗口　'+safe(demo.window_start)+' 至 '+safe(demo.snapshot)+'</div><button type="button" id="browse">查看本区部门与支持事项 ↗</button>';
   $("extra").innerHTML='<div class="pair"><label>辖区依据<select name="basis">'+
     ["事发地","服务场所","用工地或单位住所","经营地或经营者住所","拟入学区","待确认"].map(x=>'<option>'+x+'</option>').join("")+
-    '</select></label><label>工单来源<select name="channel"><option>普通</option><option>市房管局转派</option></select></label></div>';
+    '</select></label><label>工单来源<select name="channel"><option>普通</option><option>市房管局转派</option></select></label></div>'+
+    '<label>街道 / 镇 / 乡<select name="subdistrict"></select></label>'+
+    '<label><span id="placeLabel">具体事发地点</span><input name="address" maxlength="160" placeholder="路名门牌、路口或地标，勿填个人信息"></label>';
   form.elements.district.closest('label').firstChild.textContent='业务辖区';
   $("bench").textContent="部门与事项";
   document.querySelector("dialog h2").textContent="上海 · 部门与事项";
@@ -106,7 +124,7 @@ function setupShanghai(){
     $("scope").appendChild(search);
     if(demo.retrieval_through>demo.snapshot)$("scope").insertAdjacentHTML("beforeend",hint("核对日后至 "+demo.retrieval_through+" 可查参考资料，需人工确认。"));
   }
-  if(snapshot)for (const field of $("extra").querySelectorAll("select"))field.disabled=true;
+  if(snapshot)for (const field of $("extra").querySelectorAll("select,input"))field.disabled=true;
 }
 const block = s=>'<section>'+s+'</section>';
 const hint = s=>'<p class="desc">'+safe(s)+'</p>';
@@ -116,6 +134,7 @@ function ticketData(){
   return fields;
 }
 function showTicket(t){
+  if(sh)$("placeLabel").textContent=t.basis==="事发地"?"具体事发地点":t.basis==="待确认"?"具体地点（辖区待确认）":t.basis+" · 具体地址";
   $("payload").textContent=JSON.stringify(t,null,2);
 }
 function traceItem(t,i,rounds){
@@ -131,7 +150,7 @@ function traceItem(t,i,rounds){
 }
 function render(r) {
   const answer = '<section class="hero"><div class="row"><span class="sub">'+(sh?"建议核实方向":"建议承办部门")+'</span><strong class="badge '+(r.manual?"warn":"")+'">'+
-    safe(r.verdict)+'</strong></div><h2>'+safe(r.department||"暂不推荐")+'</h2><p>'+safe(r.explanation)+'</p>'+
+    safe(r.verdict)+'</strong></div><h2>'+safe(r.department||"暂不推荐")+'</h2>'+(sh?locations(r):"")+'<p>'+safe(r.explanation)+'</p>'+
     (sh&&r.intent?'<p class="sub" style="margin-top:12px">'+safe(({rules:'规则识别',abstain:'信息待核实','bge-qwen':'BGE-M3 与 Qwen3 联合识别'})[r.intent.method])+
     (r.intent.span?'　·　原话「'+safe(r.intent.span)+'」':'')+'</p>':'')+'</section>';
   const flow = '<div class="steps">'+r.trace.map((t,i)=>'<div class="step'+(t.round>1?" extra":"")+'"><span>'+(i+1)+'</span>'+safe(t.node)+'</div>').join('<b class="arrow">›</b>')+'</div>';
@@ -184,7 +203,11 @@ function load(i){
 }
 form.onsubmit=e=>{e.preventDefault();analyze();};
 form.oninput=e=>{
-  if(sh && e.target===form.elements.district)updateOffices();
+  if(sh && [form.elements.district,form.elements.basis].includes(e.target)){
+    form.elements.subdistrict.value="";
+    form.elements.address.value="";
+    if(e.target===form.elements.district)updateOffices();
+  }
   showTicket(ticketData());
   seq++;
   $("submit").disabled=false;

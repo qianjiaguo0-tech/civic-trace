@@ -16,18 +16,20 @@ import httpx
 ticket = json.loads(Path("docs/examples/shanghai-ticket.json").read_text(encoding="utf8"))
 r = httpx.post("http://127.0.0.1:8756/api/shanghai/analyze", json=ticket, timeout=30)
 result = r.raise_for_status().json()
+print(result["site"]["display"], result["site"]["status"])
+print(result["office_location"])  # 未推荐时为 None
 print(result["manual"], result["department"], result["gaps"])
 for item in result["citations"]:
     print(item["scope"], item["source"], item["locator"], item["url"])
 ```
 
-示例是浦东新区的餐馆油烟投诉。检查输出应包含 AIR4、AIR9、AIR18、AIR16 与 ORG-310115-environment。部门名录只验证机构名称。检查来源时请点击原文，摘要未包含全文和全部例外。
+示例是浦东新区的餐馆油烟投诉。检查输出应包含 AIR4、AIR9、AIR18、AIR16 与 ORG-310115-environment。部门名录用于核对机构和公开地址。检查来源时请点击原文，摘要未包含全文和全部例外。
 
 ## HTTP 接口
 
 | 方法与路径 | 输入 | 返回 |
 | --- | --- | --- |
-| GET /api/shanghai/demo | 无 | window_start、snapshot、code_source、districts、regions、count、office_count、issues、encoder、ranker、intent_parser、storage、snapshot_id、chunks、originals、parents、examples。部门可单独指定来源，否则继承区级出处。提交 examples 前删除 label |
+| GET /api/shanghai/demo | 无 | window_start、snapshot、code_source、districts、regions、count、office_count、address_count、subdistricts、issues、encoder、ranker、intent_parser、storage、snapshot_id、chunks、originals、parents、examples。部门可单独指定来源，否则继承区级出处。提交 examples 前删除 label |
 | GET /api/shanghai/search | q 为 2 至 800 字，district 为区全名，day 为 YYYY-MM-DD，limit 默认 10，范围 1 至 24 | 条款候选列表。按全国、上海和本区筛选。排除办理程序和部门名录。可选 role、department、business_category、policy_level。快照后到上海当日仅返回参考条目。语义通道允许没有字面重合的候选，返回条款不代表可派单 |
 | POST /api/shanghai/analyze | 下表中的标准工单，JSON 请求体 | Result。缺少业务证据返回 200 和人工核实提示。字段格式、区名、枚举、条数不符合契约返回 422 |
 
@@ -35,6 +37,8 @@ for item in result["citations"]:
 | --- | --- |
 | text | 必填，2 至 800 字。诉求识别只读取正文，不把原部门、退单理由拼入检索词 |
 | district | 必填，使用目录中的区全名，例如浦东新区。按业务地点选择 |
+| subdistrict | 选填，最长 40 字。街道、镇或乡全名，取自 /demo 的 subdistricts[district] |
+| address | 选填，最长 160 字。与 basis 对应的具体地点，可填路名门牌、交叉口、楼栋或地标，避免输入个人信息 |
 | date | 必填，受理日。用于筛选资料版本。历史事件须另行核实 |
 | basis | 默认事发地。还可选服务场所、用工地或单位住所、经营地或经营者住所、拟入学区、待确认。与事项不一致时停止推荐 |
 | channel | 默认普通。市房管局转派仅在房管退单复核时启用专用办理程序 |
@@ -43,6 +47,18 @@ for item in result["citations"]:
 | reason | 退单说明，默认空字符串，最长 240 字。它与退单次数任一非空或非零时进入复核，均不自动认定理由成立 |
 
 读取结果时先检查 `manual`、`gaps` 和 `verdict`。人工复核的退单可能仍有 `department` 供比对。只有部门与职责证据齐备才展示建议。所有响应均需坐席核实。排序的 `score` 是检索分而非概率。其他输出包括 `district_code`、`topics`、`repeated`、`explanation`、`citations`、`query`、`ranking`、`attempts`、`rounds`、`trace`。
+
+### 两类地点
+
+`site.display` 是工单填报的地点。示例中的门牌、楼栋和事件是合成数据。变更区或辖区依据时，工作台清空原街镇和门牌。请按事项填写事发地、实际用工地、服务场所或拟入学地址。结构化地点单独参与辖区检查，检索词仍使用诉求正文。正文自身包含的地址不会被自动脱敏。
+
+- `已填报` 表示填了地点描述，系统没有联网核验门牌或定位坐标。
+- `待补充` 表示缺少具体地点，仍可查区级职责方向。
+- `待核实` 表示命中其他区、街镇不匹配、街镇不在目录或命中特殊区域等情况。系统保留填报内容，阻止推荐。文本规则无法覆盖所有异地地址和边界情形。
+
+[街镇名录](../data/shanghai/subdistricts.json)基于[上海市民政局行政区划表](https://www.shanghai.gov.cn/nw12344/20230105/6c75c59dad84431a8ad49a9c8f2ca8cb.html?siteId=1)，增补[奉贤区头桥街道](https://www.shanghai.gov.cn/gwk/search/content/de9f1f55d21246c9836fa54047388fef)，按[2025 年末统计表](https://mzj.sh.gov.cn/MZ_zhuzhan1539_0-2-8-1459/20250701/fbd1ad7315b4496397ae7bb5e8ee2f7c.html)复核各区数量。更新名录后重启服务。
+
+`office_location` 来自[部门名录](../data/shanghai/directory.json)，含 `kind`、`address`、`source`、`url`。112 条角色映射含 25 条办公地址、74 条联系地址、13 条信息公开地址。来源包括机关介绍、主管部门通讯录、公告、采购文件与信息公开指南。各来源日期不同，地址可能变更。请查看所附原文并另行确认业务窗口。未推荐部门或地址未收录时返回 null。部门地址仅供查阅，不影响职责排序或派单权限。
 
 ## LangGraph 共享 State
 
@@ -61,6 +77,7 @@ flowchart LR
 | --- | --- |
 | intent | parse 写入识别方式、说明和原文片段，judge 将审计信息写入响应。method 取 rules、bge-qwen 或 abstain。相似度只供检查 |
 | ticket | 调用方传入 ShanghaiTicket，四节点共享 |
+| site | parse 记录 district、basis、subdistrict、address、display、status。judge 返回给调用方 |
 | issues | parse 识别受控事项，match 再据此核对证据与职责 |
 | gaps | parse 记录辖区、年度、特殊区域等问题，match 追加证据缺口，judge 汇总到 result.gaps |
 | query | parse 保留原文，语义回退成功会附加事项标题，retrieve 并行使用查询和规则扩展词，改写内容记录在 rounds 中 |
@@ -68,7 +85,7 @@ flowchart LR
 | ranking | retrieve 保存首轮最多十条候选供调试 |
 | request | 当前检索请求方为 parse、match 或 judge。用于限定回调方向和次数 |
 | missing | match 或 judge 写入待查条款 ID。补查后由请求方清空 |
-| office | match 依据业务区和角色核验公开机构记录。证据不足时为空 |
+| office | match 依据业务区和角色核验公开机构记录，包含 office_location。证据不足时为空 |
 | rounds | retrieve 追加 round、requester、return_to 和 queries，每条查询记录新增 ID。证据 pdf_url 为已核验的原文链接，可能为空 |
 | trace | 各节点按执行顺序追加说明，不包含隐式推理内容 |
 | result | judge 输出 Result，工作流结束 |

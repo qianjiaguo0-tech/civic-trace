@@ -44,6 +44,13 @@ class Source(Strict):
         return value
 
 
+class OfficeLocation(Source):
+    """部门公开地址。联系地址不代表实际受理窗口。"""
+
+    kind: Literal["办公地址", "联系地址", "信息公开地址"]
+    address: str = Field(max_length=120)
+
+
 class Clause(Strict):
     id: str
     locator: str
@@ -67,6 +74,7 @@ class Evidence(Source, Clause):
     pdf_url: str | None = None
     valid_from: date | None = None
     valid_until: date | None = None
+    office_location: OfficeLocation | None = None
     department: str | None = None
     role: str | None = None
 
@@ -101,6 +109,14 @@ class ShanghaiTicket(Ticket):
 
     district: str = Field(description="上海市区名全称，须与 basis 对应", max_length=8)
     basis: Basis = "事发地"
+    subdistrict: str = Field(
+        default="", max_length=40, description="事发或业务地点所属街道、镇或乡"
+    )
+    address: str = Field(
+        default="",
+        max_length=160,
+        description="与辖区依据对应的路名门牌、交叉口或地标，不填来电人联系方式",
+    )
     channel: Literal["普通", "市房管局转派"] = "普通"
 
     @field_validator("district")
@@ -141,6 +157,7 @@ class Issue(BaseModel):
 
 
 class Office(Strict):
+    office_location: OfficeLocation | None = None
     role: str
     name: str
     source: str | None = None
@@ -255,7 +272,13 @@ def compile_register(folder=DATA, *, historical=False):
                 office.source
             ) != bool(office.url):
                 raise ValueError(office.name)
+            location = office.office_location
+            if location and not location.address.startswith(
+                "上海市" + district.district
+            ):
+                raise ValueError(f"{office.name}地址与区划不一致")
             record = Evidence(
+                office_location=location,
                 id=f"ORG-{district.code}-{office.role}",
                 kind="directory",
                 roles=(office.role,),

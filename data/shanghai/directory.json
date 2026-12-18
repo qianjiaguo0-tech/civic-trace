@@ -11,31 +11,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "黄浦区生态环境局"
+          "name": "黄浦区生态环境局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市黄浦区重庆南路100号",
+            "source": "上海市生态环境局 · 2021 年联系方式附录",
+            "url": "https://sthj.sh.gov.cn/cmsres/24/240247b4c46e46b1bf3019b878d8edfe/99bde55cdc94dddbfe7ea5703de579f4.pdf#page=16"
+          }
         },
         {
           "role": "market",
-          "name": "黄浦区市场监督管理局"
+          "name": "黄浦区市场监督管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市黄浦区河南南路800号",
+            "source": "上海市市场监督管理局 · 各区联系方式",
+            "url": "https://scjgj.sh.gov.cn/5001/"
+          }
         },
         {
           "role": "education",
-          "name": "黄浦区教育局"
+          "name": "黄浦区教育局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市黄浦区延安东路300号西15楼",
+            "source": "黄浦区政府 · 公开联系信息",
+            "url": "https://www.shhuangpu.gov.cn/uploadfile/f9d07d9d-1ac3-4115-b433-9edb3a00b3ba/SY0024323090202000618%E9%BB%84%E6%95%99%5B2020%5D19%E5%8F%B7%28%E5%8C%BA%E4%BA%8C%E5%B1%8A%E4%B8%83%E6%AC%A1%E4%BC%9A%E8%AE%AE%E7%AC%AC0014%E5%8F%B7%E4%BB%A3%E8%A1%A8%E5%BB%BA%E8%AE%AE%E7%9A%84%E7%AD%94%E5%A4%8D%29.pdf#page=4"
+          }
         },
         {
           "role": "civil",
-          "name": "黄浦区民政局"
+          "name": "黄浦区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市黄浦区重庆南路100号9、10楼",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "黄浦区人力资源和社会保障局"
+          "name": "黄浦区人力资源和社会保障局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市黄浦区延安东路300号",
+            "source": "上海市人力资源和社会保障局 · 各区联系方式",
+            "url": "https://rsj.sh.gov.cn/tdzdt_17596/index.html"
+          }
         },
         {
           "role": "sanitation",
-          "name": "黄浦区绿化和市容管理局"
+          "name": "黄浦区绿化和市容管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市黄浦区瑞金南路65号",
+            "source": "上海政府采购网 · 采购文件所列地址",
+            "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/1267b0b8-86ef-47e6-869e-673289b02a9d.pdf#page=4"
+          }
         },
         {
           "role": "housing",
-          "name": "黄浦区住房保障和房屋管理局"
+          "name": "黄浦区住房保障和房屋管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市黄浦区延安东路300号",
+            "source": "上海市房屋管理局 · 各区主管部门",
+            "url": "https://fgj.sh.gov.cn/gqzgbm/20200611/aca5b408d3504323b56d2838b137b73c.html"
+          }
         }
       ]
     },
@@ -47,31 +89,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "徐汇区生态环境局"
+          "name": "徐汇区生态环境局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市徐汇区南宁路969号7楼",
+            "source": "徐汇区政府 · 公开联系信息",
+            "url": "https://www.xuhui.gov.cn/xxgk/portal/article/detail?id=8a4c0c069a97abda019d41634aa21a00"
+          }
         },
         {
           "role": "market",
-          "name": "徐汇区市场监督管理局"
+          "name": "徐汇区市场监督管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市徐汇区南宁路969号1号楼",
+            "source": "上海市市场监督管理局 · 各区联系方式",
+            "url": "https://scjgj.sh.gov.cn/5001/"
+          }
         },
         {
           "role": "education",
-          "name": "徐汇区教育局"
+          "name": "徐汇区教育局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市徐汇区漕溪北路366号",
+            "source": "徐汇区政府 · 机构信息",
+            "url": "https://www.xuhui.gov.cn/xxgk/portal/article/detail?id=8a4c0c069a97abda019f02a85e0b2a68"
+          }
         },
         {
           "role": "civil",
-          "name": "徐汇区民政局"
+          "name": "徐汇区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市徐汇区漕溪北路336号1号楼14楼",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "徐汇区人力资源和社会保障局"
+          "name": "徐汇区人力资源和社会保障局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市徐汇区虹桥路432号（劳动维权大厅）",
+            "source": "徐汇区政府 · 机构信息",
+            "url": "https://www.xuhui.gov.cn/xxgk/portal/article/detail?id=8a4c0c069010d7ca019204373faf16cf"
+          }
         },
         {
           "role": "sanitation",
-          "name": "徐汇区绿化和市容管理局"
+          "name": "徐汇区绿化和市容管理局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市徐汇区汇站街78号",
+            "source": "徐汇区政府 · 机构信息",
+            "url": "https://www.xuhui.gov.cn/xxgk/portal/article/detail?id=8a4c0c06829b645701829b6b353f4b4f"
+          }
         },
         {
           "role": "housing",
-          "name": "徐汇区住房保障和房屋管理局"
+          "name": "徐汇区住房保障和房屋管理局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市徐汇区漕溪北路366号1号楼11楼",
+            "source": "徐汇区政府 · 机构信息",
+            "url": "https://www.xuhui.gov.cn/xxgk/portal/article/detail?id=8a4c0c069a97abda019bc4ada7120a7e"
+          }
         }
       ]
     },
@@ -83,31 +167,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "长宁区生态环境局"
+          "name": "长宁区生态环境局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市长宁区云雾山路79号",
+            "source": "长宁区政府 · 公开联系信息",
+            "url": "https://zwgk.shcn.gov.cn/xxgk/qjytabljg-jyta/2026/126/81407/df1f6db0b43e4a9181eb0bc62d0e544d.pdf#page=4"
+          }
         },
         {
           "role": "market",
-          "name": "长宁区市场监督管理局"
+          "name": "长宁区市场监督管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市长宁区长宁路1436号",
+            "source": "上海市市场监督管理局 · 各区联系方式",
+            "url": "https://scjgj.sh.gov.cn/5001/"
+          }
         },
         {
           "role": "education",
-          "name": "长宁区教育局"
+          "name": "长宁区教育局",
+          "office_location": {
+            "kind": "信息公开地址",
+            "address": "上海市长宁区长宁路599号",
+            "source": "长宁区政府 · 政府信息公开指南",
+            "url": "https://zwgk.shcn.gov.cn/xxgk/gkzn-jyjzfxxgk/2022/266/9431.html"
+          }
         },
         {
           "role": "civil",
-          "name": "长宁区民政局"
+          "name": "长宁区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市长宁区长宁路1436号2号楼",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "长宁区人力资源和社会保障局"
+          "name": "长宁区人力资源和社会保障局",
+          "office_location": {
+            "kind": "信息公开地址",
+            "address": "上海市长宁区长宁路599号",
+            "source": "长宁区政府 · 政府信息公开指南",
+            "url": "https://zwgk.shcn.gov.cn/xxgk/gkzn-rsjzfxxgk/2022/266/2889.html"
+          }
         },
         {
           "role": "sanitation",
-          "name": "长宁区绿化和市容管理局"
+          "name": "长宁区绿化和市容管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市长宁区芙蓉江路36号",
+            "source": "长宁区政府 · 公开联系信息",
+            "url": "https://zwgk.shcn.gov.cn/xxgk/lrj-wbjzfjg/index.html"
+          }
         },
         {
           "role": "housing",
-          "name": "长宁区住房保障和房屋管理局"
+          "name": "长宁区住房保障和房屋管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市长宁区长宁路599号6楼",
+            "source": "上海市房屋管理局 · 各区主管部门",
+            "url": "https://fgj.sh.gov.cn/gqzgbm/20200611/aca5b408d3504323b56d2838b137b73c.html"
+          }
         }
       ]
     },
@@ -119,31 +245,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "静安区生态环境局"
+          "name": "静安区生态环境局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市静安区大统路480号",
+            "source": "静安区政府 · 公开联系信息",
+            "url": "https://www.jingan.gov.cn/govxxgk/JC4/2026-01-19/5b605c46-603f-4f8a-9b0a-6118fcf366a6.html"
+          }
         },
         {
           "role": "market",
-          "name": "静安区市场监督管理局"
+          "name": "静安区市场监督管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市静安区洛川中路880号",
+            "source": "上海市市场监督管理局 · 各区联系方式",
+            "url": "https://scjgj.sh.gov.cn/5001/"
+          }
         },
         {
           "role": "education",
-          "name": "静安区教育局"
+          "name": "静安区教育局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市静安区共和新路街道和田路195号",
+            "source": "静安区政府 · 机构信息",
+            "url": "https://www.jingan.gov.cn/sy/004009/004009010/004009010007/004009010007001/004009010007001001/20190101/d5a387b7-841b-4130-ad9e-a2245ac899fe.html?type=2"
+          }
         },
         {
           "role": "civil",
-          "name": "静安区民政局"
+          "name": "静安区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市静安区大统路480号",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "静安区人力资源和社会保障局"
+          "name": "静安区人力资源和社会保障局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市静安区大统路480号",
+            "source": "上海政府采购网 · 采购文件所列地址",
+            "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1046AF/sh/protocolExport/47387e61-0b29-471c-9f61-bae4c285e270.pdf#page=118"
+          }
         },
         {
           "role": "sanitation",
-          "name": "静安区绿化和市容管理局"
+          "name": "静安区绿化和市容管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市静安区武定路1128弄16号",
+            "source": "静安区政府 · 公开联系信息",
+            "url": "https://www.jingan.gov.cn/main/0ff6ecc4-d1bb-4e6b-85fa-7b5fe58d7ea0/c4fb98e5-f6b1-48fb-b4ad-0f7bc5df7ff4/%E5%AF%B9%E5%8C%BA%E4%B8%80%E5%B1%8A%E4%BA%BA%E5%A4%A7%E5%8D%81%E4%B8%80%E6%AC%A1%E4%BC%9A%E8%AE%AE%E7%AC%AC097%E5%8F%B7%E4%BB%A3%E8%A1%A8%E5%BB%BA%E8%AE%AE%E7%9A%84%E7%AD%94%E5%A4%8D.pdf#page=2"
+          }
         },
         {
           "role": "housing",
-          "name": "静安区住房保障和房屋管理局"
+          "name": "静安区住房保障和房屋管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市静安区大统路1051号",
+            "source": "上海市房屋管理局 · 各区主管部门",
+            "url": "https://fgj.sh.gov.cn/gqzgbm/20200611/aca5b408d3504323b56d2838b137b73c.html"
+          }
         }
       ]
     },
@@ -155,31 +323,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "普陀区生态环境局"
+          "name": "普陀区生态环境局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市普陀区大渡河路1668号2号楼6楼",
+            "source": "普陀区政府 · 机构信息",
+            "url": "https://www.shpt.gov.cn/zhengwu/jgjj-sthjjjgxx/2024/105/144850.html"
+          }
         },
         {
           "role": "market",
-          "name": "普陀区市场监督管理局"
+          "name": "普陀区市场监督管理局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市普陀区大渡河路1668号",
+            "source": "普陀区政府 · 机构信息",
+            "url": "https://www.shpt.gov.cn/zhengwu/jgjj-scjgjjgxx/2024/106/164224.html"
+          }
         },
         {
           "role": "education",
-          "name": "普陀区教育局"
+          "name": "普陀区教育局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市普陀区大渡河路1668号2号楼15、16楼",
+            "source": "普陀区政府 · 公开联系信息",
+            "url": "https://www.shpt.gov.cn/zhengwu/jgjj-jyjjgxx/2024/105/127960.html"
+          }
         },
         {
           "role": "civil",
-          "name": "普陀区民政局"
+          "name": "普陀区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市普陀区大渡河路1668号",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "普陀区人力资源和社会保障局"
+          "name": "普陀区人力资源和社会保障局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市普陀区大渡河路1668号3号楼9楼",
+            "source": "普陀区政府 · 机构信息",
+            "url": "https://www.shpt.gov.cn/zhengwu/jgjj-rsjjgxx/2024/105/141327.html"
+          }
         },
         {
           "role": "sanitation",
-          "name": "普陀区绿化和市容管理局"
+          "name": "普陀区绿化和市容管理局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市普陀区枣阳路226号",
+            "source": "普陀区政府 · 机构信息",
+            "url": "https://www.shpt.gov.cn/zhengwu/nsjg-lhsrjzfjg/index.html"
+          }
         },
         {
           "role": "housing",
-          "name": "普陀区住房保障和房屋管理局"
+          "name": "普陀区住房保障和房屋管理局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市普陀区大渡河路1668号",
+            "source": "普陀区政府 · 机构信息",
+            "url": "https://www.shpt.gov.cn/zhengwu/jgjj-fgjjgxx/2024/105/149953.html"
+          }
         }
       ]
     },
@@ -191,31 +401,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "虹口区生态环境局"
+          "name": "虹口区生态环境局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市虹口区飞虹路518号12楼1205室",
+            "source": "虹口区政府 · 公开联系信息",
+            "url": "https://hkepb.shhk.gov.cn/f"
+          }
         },
         {
           "role": "market",
-          "name": "虹口区市场监督管理局"
+          "name": "虹口区市场监督管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市虹口区大连西路296号",
+            "source": "上海市市场监督管理局 · 各区联系方式",
+            "url": "https://scjgj.sh.gov.cn/5001/"
+          }
         },
         {
           "role": "education",
-          "name": "虹口区教育局"
+          "name": "虹口区教育局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市虹口区祥德路96弄11号",
+            "source": "虹口区政府 · 机构信息",
+            "url": "https://www.shhk.gov.cn/hkjy/zfxx/001002/001002001/001002001001/20251110/bb8f0a81-14af-4ba6-a2bf-b29bf6d54831.html"
+          }
         },
         {
           "role": "civil",
-          "name": "虹口区民政局"
+          "name": "虹口区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市虹口区飞虹路518号2号楼",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "虹口区人力资源和社会保障局"
+          "name": "虹口区人力资源和社会保障局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市虹口区飞虹路518号",
+            "source": "虹口区政府 · 公开联系信息",
+            "url": "https://lyhk.shhk.gov.cn/lyhkonline/pages/footer.html"
+          }
         },
         {
           "role": "sanitation",
-          "name": "虹口区绿化和市容管理局"
+          "name": "虹口区绿化和市容管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市虹口区飞虹路518号",
+            "source": "上海政府采购网 · 采购文件所列地址",
+            "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1046AF/sh/protocolExport/47387e61-0b29-471c-9f61-bae4c285e270.pdf#page=32"
+          }
         },
         {
           "role": "housing",
-          "name": "虹口区住房保障和房屋管理局"
+          "name": "虹口区住房保障和房屋管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市虹口区东体育会路359号",
+            "source": "上海市房屋管理局 · 各区主管部门",
+            "url": "https://fgj.sh.gov.cn/gqzgbm/20200611/aca5b408d3504323b56d2838b137b73c.html"
+          }
         }
       ]
     },
@@ -227,31 +479,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "杨浦区生态环境局"
+          "name": "杨浦区生态环境局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市杨浦区惠民路800号",
+            "source": "杨浦区政府 · 公开联系信息",
+            "url": "https://www.shyp.gov.cn/shypq/yqyw-wb-hbjzl-wryhjjgxx-ggl/20200605/357375/ebe6021eec1a3a2164f8b8cfb60c22b1.pdf#page=1"
+          }
         },
         {
           "role": "market",
-          "name": "杨浦区市场监督管理局"
+          "name": "杨浦区市场监督管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市杨浦区榆林路791号",
+            "source": "上海市市场监督管理局 · 各区联系方式",
+            "url": "https://scjgj.sh.gov.cn/5001/"
+          }
         },
         {
           "role": "education",
-          "name": "杨浦区教育局"
+          "name": "杨浦区教育局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市杨浦区长岭路91号",
+            "source": "上海政府采购网 · 采购文件所列地址",
+            "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/f6f454cd-5af3-4fd3-86f7-b1c47767195f.pdf#page=5"
+          }
         },
         {
           "role": "civil",
-          "name": "杨浦区民政局"
+          "name": "杨浦区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市杨浦区惠民路800号12楼",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "杨浦区人力资源和社会保障局"
+          "name": "杨浦区人力资源和社会保障局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市杨浦区惠民路800号",
+            "source": "杨浦区政府 · 公开联系信息",
+            "url": "https://www.shyp.gov.cn/zhengwu/rsj-sydwgkzp/2026/349/6063.html"
+          }
         },
         {
           "role": "sanitation",
-          "name": "杨浦区绿化和市容管理局"
+          "name": "杨浦区绿化和市容管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市杨浦区隆昌路677号",
+            "source": "杨浦区政府 · 公开联系信息",
+            "url": "https://www.shyp.gov.cn/zhengwu/bljggk-lhsrj/2025/336/841/1fc1c64d83614fb7b7b04fb515fb825b.pdf#page=3"
+          }
         },
         {
           "role": "housing",
-          "name": "杨浦区住房保障和房屋管理局"
+          "name": "杨浦区住房保障和房屋管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市杨浦区长岭路115号",
+            "source": "上海市房屋管理局 · 各区主管部门",
+            "url": "https://fgj.sh.gov.cn/gqzgbm/20200611/aca5b408d3504323b56d2838b137b73c.html"
+          }
         }
       ]
     },
@@ -263,31 +557,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "闵行区生态环境局"
+          "name": "闵行区生态环境局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市闵行区莘凌路248号",
+            "source": "闵行区政府 · 公开联系信息",
+            "url": "https://zwgk.shmh.gov.cn/mh-xxgk-cms/website/mh_xxgk/fzgh_zxxd/content/000a64fe-ae65-469f-989f-fcb1f53237c9.htm"
+          }
         },
         {
           "role": "market",
-          "name": "闵行区市场监督管理局"
+          "name": "闵行区市场监督管理局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市闵行区沪闵路6388号",
+            "source": "闵行区政府 · 机构信息",
+            "url": "https://zwgk.shmh.gov.cn/mh-xxgk-cms/website/mh_xxgk/xxgk_scjdgl/List/index.htm"
+          }
         },
         {
           "role": "education",
-          "name": "闵行区教育局"
+          "name": "闵行区教育局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市闵行区七莘路400号",
+            "source": "闵行区政府 · 机构信息",
+            "url": "https://zwgk.shmh.gov.cn/mh-xxgk-cms/website/mh_xxgk/xxgk_jyj/List/index.htm"
+          }
         },
         {
           "role": "civil",
-          "name": "闵行区民政局"
+          "name": "闵行区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市闵行区七莘路680号",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "闵行区人力资源和社会保障局"
+          "name": "闵行区人力资源和社会保障局",
+          "office_location": {
+            "kind": "信息公开地址",
+            "address": "上海市闵行区莘北路168号",
+            "source": "闵行区政府 · 政府信息公开指南",
+            "url": "https://zwgk.shmh.gov.cn/mh-xxgk-cms/website/mh_xxgk/xxgk_sbj_gkzn/content/215638B9-3697-11ED-9808-9EB60EF7DCFF.htm"
+          }
         },
         {
           "role": "sanitation",
-          "name": "闵行区绿化和市容管理局"
+          "name": "闵行区绿化和市容管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市闵行区疏影路700号",
+            "source": "上海政府采购网 · 采购文件所列地址",
+            "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/cf2433f0-1dde-4518-afe0-d6aeecd8df1c.pdf#page=5"
+          }
         },
         {
           "role": "housing",
-          "name": "闵行区住房保障和房屋管理局"
+          "name": "闵行区住房保障和房屋管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市闵行区秀文路600号",
+            "source": "上海市房屋管理局 · 各区主管部门",
+            "url": "https://fgj.sh.gov.cn/gqzgbm/20200611/aca5b408d3504323b56d2838b137b73c.html"
+          }
         }
       ]
     },
@@ -299,31 +635,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "宝山区生态环境局"
+          "name": "宝山区生态环境局",
+          "office_location": {
+            "kind": "信息公开地址",
+            "address": "上海市宝山区密山路2号",
+            "source": "宝山区政府 · 政府信息公开指南",
+            "url": "https://xxgk.shbsq.gov.cn/zfxxgk/pubguidesub.html?dept=002022"
+          }
         },
         {
           "role": "market",
-          "name": "宝山区市场监督管理局"
+          "name": "宝山区市场监督管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市宝山区新二路88号",
+            "source": "上海市市场监督管理局 · 各区联系方式",
+            "url": "https://scjgj.sh.gov.cn/5001/"
+          }
         },
         {
           "role": "education",
-          "name": "宝山区教育局"
+          "name": "宝山区教育局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市宝山区宝林路29号",
+            "source": "宝山区政府 · 机构信息",
+            "url": "https://xxgk.shbsq.gov.cn/article.html?infoid=04c5b2f3-b1a2-4ad7-8597-7f42ee400271"
+          }
         },
         {
           "role": "civil",
-          "name": "宝山区民政局"
+          "name": "宝山区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市宝山区友谊支路79号",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "宝山区人力资源和社会保障局"
+          "name": "宝山区人力资源和社会保障局",
+          "office_location": {
+            "kind": "信息公开地址",
+            "address": "上海市宝山区友谊路15号6号楼",
+            "source": "宝山区政府 · 政府信息公开指南",
+            "url": "https://xxgk.shbsq.gov.cn/zfxxgk/pubguidesub.html?dept=002011"
+          }
         },
         {
           "role": "sanitation",
-          "name": "宝山区绿化和市容管理局"
+          "name": "宝山区绿化和市容管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市宝山区淞青路18号",
+            "source": "宝山区政府 · 公开联系信息",
+            "url": "https://xxgk.shbsq.gov.cn/article.html?infoid=2783dbc2-1039-4154-9793-ad5845199106"
+          }
         },
         {
           "role": "housing",
-          "name": "宝山区住房保障和房屋管理局"
+          "name": "宝山区住房保障和房屋管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市宝山区盘古路572号1号楼",
+            "source": "上海市房屋管理局 · 各区主管部门",
+            "url": "https://fgj.sh.gov.cn/gqzgbm/20200611/aca5b408d3504323b56d2838b137b73c.html"
+          }
         }
       ]
     },
@@ -335,35 +713,77 @@
       "offices": [
         {
           "role": "environment",
-          "name": "嘉定区生态环境局"
+          "name": "嘉定区生态环境局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市嘉定区塔城东路400号",
+            "source": "嘉定区政府 · Departments",
+            "url": "https://english.jiading.gov.cn/2026-06/04/c_709180.htm"
+          }
         },
         {
           "role": "market",
-          "name": "嘉定区市场监督管理局"
+          "name": "嘉定区市场监督管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市嘉定区迎园路955号",
+            "source": "上海市市场监督管理局 · 各区联系方式",
+            "url": "https://scjgj.sh.gov.cn/5001/"
+          }
         },
         {
           "role": "education",
-          "name": "嘉定区教育局"
+          "name": "嘉定区教育局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市嘉定区嘉行公路601号",
+            "source": "嘉定区政府 · 公开联系信息",
+            "url": "https://www.jiading.gov.cn/upload/jiaoyu/infopublicity/publicinformation/file/c01995a084634118b6cc0864cb232742.pdf#page=4"
+          }
         },
         {
           "role": "civil",
-          "name": "嘉定区民政局"
+          "name": "嘉定区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市嘉定区德富路1288号4、6楼",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
           "name": "嘉定区人力资源和社会保障局",
           "source": "嘉定区人社局 2024 年部门预算",
-          "url": "https://www.jiading.gov.cn/upload/main/infopublicity/publicinformation/file/4015b3961d31429e9203f8879688a920.pdf#page=16"
+          "url": "https://www.jiading.gov.cn/upload/main/infopublicity/publicinformation/file/4015b3961d31429e9203f8879688a920.pdf#page=16",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市嘉定区金沙路68号",
+            "source": "嘉定区政府 · Departments",
+            "url": "https://english.jiading.gov.cn/2026-06/04/c_709180.htm"
+          }
         },
         {
           "role": "sanitation",
-          "name": "嘉定区绿化市容局"
+          "name": "嘉定区绿化市容局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市嘉定区塔城东路400号1号楼5楼",
+            "source": "上海政府采购网 · 采购文件所列地址",
+            "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1046AF/sh/protocolExport/5d27b649-49c2-4dfe-8dc0-c53e4a9edb3b.pdf#page=101"
+          }
         },
         {
           "role": "housing",
           "name": "嘉定区住房保障和房屋管理局",
           "source": "嘉定区房管局 2024 年度决算",
-          "url": "https://www.jiading.gov.cn/upload/main/infopublicity/publicinformation/file/e477c6c9467f4143b8cc3e65ec060283.pdf#page=5"
+          "url": "https://www.jiading.gov.cn/upload/main/infopublicity/publicinformation/file/e477c6c9467f4143b8cc3e65ec060283.pdf#page=5",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市嘉定区嘉定镇金沙路68号",
+            "source": "上海市房屋管理局 · 各区主管部门",
+            "url": "https://fgj.sh.gov.cn/gqzgbm/20200611/aca5b408d3504323b56d2838b137b73c.html"
+          }
         }
       ]
     },
@@ -375,31 +795,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "浦东新区生态环境局"
+          "name": "浦东新区生态环境局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市浦东新区成山路990号10楼-13楼",
+            "source": "浦东新区政府 · 机构信息",
+            "url": "https://www.pudong.gov.cn/zwgk/14482.gkml_zhzw_jgxx_jgjj/2022/273/20151.html"
+          }
         },
         {
           "role": "market",
-          "name": "浦东新区市场监督管理局"
+          "name": "浦东新区市场监督管理局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市浦东新区杨高中路2900号",
+            "source": "浦东新区政府 · 机构信息",
+            "url": "https://www.pudong.gov.cn/zwgk/14470.gkml_zhzw_jgxx_jgjj/2022/273/13825.html"
+          }
         },
         {
           "role": "education",
-          "name": "浦东新区教育局"
+          "name": "浦东新区教育局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市浦东新区锦安东路475号3号楼",
+            "source": "浦东新区政府 · 公开联系信息",
+            "url": "https://www.pudong.gov.cn/zwgk/jytabl_jyj/2025/269/346410/cc59589419da477c909c76db9aa50b5e.pdf#page=5"
+          }
         },
         {
           "role": "civil",
-          "name": "浦东新区民政局"
+          "name": "浦东新区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市浦东新区成山路990号",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "浦东新区人力资源和社会保障局"
+          "name": "浦东新区人力资源和社会保障局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市浦东新区锦安东路475号3号楼",
+            "source": "浦东新区政府 · 机构信息",
+            "url": "https://www.pudong.gov.cn/zwgk/14533.gkml_zhzw_jgxx_jgjj/2022/273/14575.html"
+          }
         },
         {
           "role": "sanitation",
-          "name": "浦东新区生态环境局（浦东新区绿化和市容管理局）"
+          "name": "浦东新区生态环境局（浦东新区绿化和市容管理局）",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市浦东新区成山路990号10楼-13楼",
+            "source": "浦东新区政府 · 机构信息",
+            "url": "https://www.pudong.gov.cn/zwgk/14482.gkml_zhzw_jgxx_jgjj/2022/273/20151.html"
+          }
         },
         {
           "role": "housing",
-          "name": "浦东新区建设和交通委员会（浦东新区住房保障和房屋管理局）"
+          "name": "浦东新区建设和交通委员会（浦东新区住房保障和房屋管理局）",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市浦东新区世纪大道2001号5号楼",
+            "source": "上海市房屋管理局 · 各区主管部门",
+            "url": "https://fgj.sh.gov.cn/gqzgbm/20200611/aca5b408d3504323b56d2838b137b73c.html"
+          }
         }
       ]
     },
@@ -411,31 +873,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "金山区生态环境局"
+          "name": "金山区生态环境局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市金山区临桂路2430号",
+            "source": "上海政府采购网 · 采购文件所列地址",
+            "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1035IC/ead52e54-22ec-453c-8b2b-6e6602e74ba3.pdf#page=1"
+          }
         },
         {
           "role": "market",
-          "name": "金山区市场监管局"
+          "name": "金山区市场监管局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市金山区石化龙山路555号",
+            "source": "上海市市场监督管理局 · 各区联系方式",
+            "url": "https://scjgj.sh.gov.cn/5001/"
+          }
         },
         {
           "role": "education",
-          "name": "金山区教育局"
+          "name": "金山区教育局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市金山区金一东路2号",
+            "source": "上海政府采购网 · 采购文件所列地址",
+            "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1046AF/sh/protocolExport/47387e61-0b29-471c-9f61-bae4c285e270.pdf#page=69"
+          }
         },
         {
           "role": "civil",
-          "name": "金山区民政局"
+          "name": "金山区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市金山区龙山路555号西楼4-6楼",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "金山区人社局"
+          "name": "金山区人社局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市金山区龙山路555号",
+            "source": "一网通办 · 金山区人社局通讯地址",
+            "url": "https://zwdt.sh.gov.cn/govPortals/bsfw/item/318a123e-eea9-48e4-a9bd-63748a302fd7"
+          }
         },
         {
           "role": "sanitation",
-          "name": "金山区绿化市容局"
+          "name": "金山区绿化市容局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市金山区龙山路758号11楼",
+            "source": "上海政府采购网 · 采购文件所列地址",
+            "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1035IC/0af07325-083d-4680-9564-68b0177e536e.pdf#page=1"
+          }
         },
         {
           "role": "housing",
-          "name": "金山区房管局"
+          "name": "金山区房管局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市金山区龙山路758号合欣大厦6楼",
+            "source": "上海市房屋管理局 · 各区主管部门",
+            "url": "https://fgj.sh.gov.cn/gqzgbm/20200611/aca5b408d3504323b56d2838b137b73c.html"
+          }
         }
       ]
     },
@@ -447,31 +951,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "松江区生态环境局"
+          "name": "松江区生态环境局",
+          "office_location": {
+            "kind": "信息公开地址",
+            "address": "上海市松江区荣乐东路2279号",
+            "source": "松江区政府 · 政府信息公开指南",
+            "url": "https://www.songjiang.gov.cn/govxxgk/SHSJ19/b9aa6b45-acbd-48ca-9880-16f6c865d2b9.html"
+          }
         },
         {
           "role": "market",
-          "name": "松江区市场监督管理局"
+          "name": "松江区市场监督管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市松江区文诚路69号",
+            "source": "上海市市场监督管理局 · 各区联系方式",
+            "url": "https://scjgj.sh.gov.cn/5001/"
+          }
         },
         {
           "role": "education",
-          "name": "松江区教育局"
+          "name": "松江区教育局",
+          "office_location": {
+            "kind": "信息公开地址",
+            "address": "上海市松江区中山中路38号1号楼603室",
+            "source": "松江区政府 · 政府信息公开指南",
+            "url": "https://www.songjiang.gov.cn/govxxgk/SHSJ15/2023-01-05/931b5b6f-7f68-4f03-afcc-6597df6f7a39.html"
+          }
         },
         {
           "role": "civil",
-          "name": "松江区民政局"
+          "name": "松江区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市松江区中山中路38号",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "松江区人力资源和社会保障局"
+          "name": "松江区人力资源和社会保障局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市松江区荣乐东路2378号",
+            "source": "松江区政府 · 公开联系信息",
+            "url": "https://www.songjiang.gov.cn/govxxgk/SHSJ9/2026-01-16/6bff6bfa-1422-4f68-b8bc-c23d77fc0fd4.html"
+          }
         },
         {
           "role": "sanitation",
-          "name": "松江区绿化和市容管理局"
+          "name": "松江区绿化和市容管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市松江区乐都路490号",
+            "source": "松江区政府 · 公开联系信息",
+            "url": "https://www.songjiang.gov.cn/Template/dynamic/jzbmzwgk/departPublic.html?deptcode=002022"
+          }
         },
         {
           "role": "housing",
-          "name": "松江区住房保障和房屋管理局"
+          "name": "松江区住房保障和房屋管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市松江区中山中路38号",
+            "source": "上海市房屋管理局 · 各区主管部门",
+            "url": "https://fgj.sh.gov.cn/gqzgbm/20200611/aca5b408d3504323b56d2838b137b73c.html"
+          }
         }
       ]
     },
@@ -483,31 +1029,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "青浦区生态环境局"
+          "name": "青浦区生态环境局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市青浦区公园东路1155号",
+            "source": "青浦区政府 · 机构信息",
+            "url": "https://www.shqp.gov.cn/shqp/zwgk/jgzn/20191015/570265.html"
+          }
         },
         {
           "role": "market",
-          "name": "青浦区市场监督管理局"
+          "name": "青浦区市场监督管理局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市青浦区青松路175号",
+            "source": "青浦区政府 · 机构信息",
+            "url": "https://www.shqp.gov.cn/cindu/sczwgk/jgxx/jgjj/20221025/988073.html"
+          }
         },
         {
           "role": "education",
-          "name": "青浦区教育局"
+          "name": "青浦区教育局",
+          "office_location": {
+            "kind": "信息公开地址",
+            "address": "上海市青浦区公园东路1155号",
+            "source": "青浦区政府 · 政府信息公开指南",
+            "url": "https://www.shqp.gov.cn/edu/eduzwgk/xxgk/zn/"
+          }
         },
         {
           "role": "civil",
-          "name": "青浦区民政局"
+          "name": "青浦区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市青浦区公园东路1155号1幢3层",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "青浦区人力资源和社会保障局"
+          "name": "青浦区人力资源和社会保障局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市青浦区青舟路220号",
+            "source": "青浦区政府 · 机构信息",
+            "url": "https://www.shqp.gov.cn/shqp/zwgk/jgzn/20191015/570259.html"
+          }
         },
         {
           "role": "sanitation",
-          "name": "青浦区绿化和市容管理局"
+          "name": "青浦区绿化和市容管理局",
+          "office_location": {
+            "kind": "信息公开地址",
+            "address": "上海市青浦区城中西路57弄81号",
+            "source": "青浦区政府 · 政府信息公开指南",
+            "url": "https://www.shqp.gov.cn/mac/lrzwgk/zn/20211014/894051.html"
+          }
         },
         {
           "role": "housing",
-          "name": "青浦区住房保障和房屋管理局"
+          "name": "青浦区住房保障和房屋管理局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市青浦区漕盈路2500号",
+            "source": "青浦区政府 · 机构信息",
+            "url": "https://www.shqp.gov.cn/housing/zfzwgk/jgxx/jgjs/20221021/982126.html"
+          }
         }
       ]
     },
@@ -519,31 +1107,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "奉贤区生态环境局"
+          "name": "奉贤区生态环境局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市奉贤区奉浦街道环城东路383号",
+            "source": "奉贤区政府 · 公开联系信息",
+            "url": "https://www.fengxian.gov.cn/zwgk/xxgk/zdgk/qtfd/jc/cy/2026/164/i20220603-asi38yeqka2bz0jgbz.html"
+          }
         },
         {
           "role": "market",
-          "name": "奉贤区市场监管局"
+          "name": "奉贤区市场监管局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市奉贤区解放东路58号",
+            "source": "上海市市场监督管理局 · 各区联系方式",
+            "url": "https://scjgj.sh.gov.cn/5001/"
+          }
         },
         {
           "role": "education",
-          "name": "奉贤区教育局"
+          "name": "奉贤区教育局",
+          "office_location": {
+            "kind": "信息公开地址",
+            "address": "上海市奉贤区南桥镇古华路758号",
+            "source": "奉贤区政府 · 政府信息公开指南",
+            "url": "https://www.fengxian.gov.cn/zwgk/jyj/zhzw/xxgk/zn/index.html"
+          }
         },
         {
           "role": "civil",
-          "name": "奉贤区民政局"
+          "name": "奉贤区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市奉贤区南桥镇解放东路8号B2栋",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "奉贤区人力资源和社会保障局"
+          "name": "奉贤区人力资源和社会保障局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市奉贤区南桥镇南奉公路9501号",
+            "source": "奉贤区政府 · 机构信息",
+            "url": "https://www.fengxian.gov.cn/zwgk/rsj/jgxx/jj/index.html"
+          }
         },
         {
           "role": "sanitation",
-          "name": "奉贤区绿化市容局"
+          "name": "奉贤区绿化市容局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市奉贤区南桥镇解放中路99号",
+            "source": "奉贤区政府 · 公开联系信息",
+            "url": "https://www.fengxian.gov.cn/lhsr/tzgg/20190328/2477-e0f68826-5ef9-4bad-a265-67c025477e47.html"
+          }
         },
         {
           "role": "housing",
-          "name": "奉贤区房管局"
+          "name": "奉贤区房管局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市奉贤区南桥镇江海路443号",
+            "source": "上海市房屋管理局 · 各区主管部门",
+            "url": "https://fgj.sh.gov.cn/gqzgbm/20200611/aca5b408d3504323b56d2838b137b73c.html"
+          }
         }
       ]
     },
@@ -555,31 +1185,73 @@
       "offices": [
         {
           "role": "environment",
-          "name": "崇明区生态环境局"
+          "name": "崇明区生态环境局",
+          "office_location": {
+            "kind": "信息公开地址",
+            "address": "上海市崇明区城桥镇威远路18号",
+            "source": "崇明区政府 · 政府信息公开指南",
+            "url": "https://www.shcm.gov.cn/govxxgk/qsthjj/2026-02-12/af95251c-ab1d-40fa-96c9-dbee168aec84.html"
+          }
         },
         {
           "role": "market",
-          "name": "崇明区市场监督管理局"
+          "name": "崇明区市场监督管理局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市崇明区城桥镇东门路388号",
+            "source": "崇明区政府 · 机构信息",
+            "url": "https://www.shcm.gov.cn/govxxgk/qscjgj/2023-08-15/4ac6a6c8-0bb8-42e6-91fe-4c82d8397a70.html"
+          }
         },
         {
           "role": "education",
-          "name": "崇明区教育局"
+          "name": "崇明区教育局",
+          "office_location": {
+            "kind": "信息公开地址",
+            "address": "上海市崇明区城桥镇崇明大道8188号3号楼4楼",
+            "source": "崇明区政府 · 政府信息公开指南",
+            "url": "https://shcm.gov.cn/govxxgk/qjyj/2026-01-27/c6bcb258-e030-4330-bcf1-bb71f2fb0f70.html"
+          }
         },
         {
           "role": "civil",
-          "name": "崇明区民政局"
+          "name": "崇明区民政局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市崇明区崇明大道8188号",
+            "source": "上海市民政局 · 各区民政",
+            "url": "https://mzj.sh.gov.cn/MZ_zhuzhan166_0-2-8-15-56/"
+          }
         },
         {
           "role": "labor",
-          "name": "崇明区人力资源和社会保障局"
+          "name": "崇明区人力资源和社会保障局",
+          "office_location": {
+            "kind": "办公地址",
+            "address": "上海市崇明区城桥镇崇明大道8188号3号楼",
+            "source": "崇明区政府 · 机构信息",
+            "url": "https://www.shcm.gov.cn/govxxgk/qrlzyshbzj/2023-12-06/f3e76e2d-15ba-4586-810d-410985275d90.html"
+          }
         },
         {
           "role": "sanitation",
-          "name": "崇明区绿化和市容管理局"
+          "name": "崇明区绿化和市容管理局",
+          "office_location": {
+            "kind": "信息公开地址",
+            "address": "上海市崇明区城桥镇崇明大道8188号行政中心2号楼",
+            "source": "崇明区政府 · 政府信息公开指南",
+            "url": "https://www.shcm.gov.cn/govxxgk/qlhsrj/2022-11-11/4e97b0d0-7582-4075-94a7-c7506fdb05c5.html"
+          }
         },
         {
           "role": "housing",
-          "name": "崇明区住房保障和房屋管理局"
+          "name": "崇明区住房保障和房屋管理局",
+          "office_location": {
+            "kind": "联系地址",
+            "address": "上海市崇明区城桥镇崇明大道8188号2号楼6楼",
+            "source": "上海市房屋管理局 · 各区主管部门",
+            "url": "https://fgj.sh.gov.cn/gqzgbm/20200611/aca5b408d3504323b56d2838b137b73c.html"
+          }
         }
       ]
     }

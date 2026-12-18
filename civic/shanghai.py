@@ -15,8 +15,10 @@ from .sh_kb import (
     DATA,
     DISTRICTS,
     PROCEDURE,
+    Basis,
     Hit,
     Issue,
+    OfficeLocation,
     ShanghaiIndex,
     ShanghaiTicket,
     clean,
@@ -51,7 +53,83 @@ class Event(BaseModel):
     round: int | None = None
 
 
+@lru_cache(maxsize=1)
+def subdistricts():
+    areas = read("subdistricts")["districts"]
+    if areas.keys() != DISTRICTS.keys() or any(not names for names in areas.values()):
+        raise ValueError("街镇名录缺少行政区")
+    return areas
+
+
+class Site(BaseModel):
+    district: str
+    basis: Basis
+    subdistrict: str
+    address: str
+    display: str
+    status: Literal["待核实", "待补充", "已填报"]
+
+
+def resolve_site(t: ShanghaiTicket) -> Site:
+    # Keep entered values intact for review. Do not infer a district from an office.
+    prefix = "上海市" + t.district
+
+    def local(value):
+        return value.removeprefix("上海市").removeprefix(t.district).strip()
+
+    town = local(clean(t.subdistrict))
+    detail = local(t.address)
+    areas = subdistricts()
+    valid = areas[t.district]
+    embedded = next(
+        (
+            name
+            for names in areas.values()
+            for name in names
+            if clean(detail).startswith(name)
+        ),
+        "",
+    )
+    raw = clean(t.subdistrict + " " + t.address)
+    conflict = any(d in raw for d in DISTRICTS if d != t.district) or re.search(
+        r"跨区|外省|外市|非上海|临港|自贸区|保税区|机场|示范区|管委会|开发区|"
+        r"(?:江苏|浙江|安徽|广东|福建|山东|河北|河南|湖北|湖南|江西)省|"
+        r"(?:北京|天津|重庆|苏州|杭州|昆山|嘉兴|南京|宁波|深圳|广州)市",
+        raw,
+    )
+    if town and town not in valid:
+        conflict = True
+    if embedded:
+        if embedded not in valid or (town and embedded != town):
+            conflict = True
+        elif detail.startswith(embedded):
+            town = embedded
+            detail = detail.removeprefix(town).strip()
+    elif re.match(r"^[\u4e00-\u9fff]{2,10}街道", detail):
+        conflict = True
+    if conflict:
+        status = "待核实"
+        display = " · ".join(filter(None, (t.subdistrict, t.address)))
+    else:
+        status = (
+            "已填报"
+            if detail and detail not in {"未知", "不详", "待确认", "待补充"}
+            else "待补充"
+        )
+        display = prefix + town + detail
+    return Site(
+        district=t.district,
+        basis=t.basis,
+        subdistrict=t.subdistrict,
+        address=t.address,
+        display=display,
+        status=status,
+    )
+
+
 class Result(BaseModel):
+    site: Site
+    office_location: OfficeLocation | None
     intent: IntentAudit
     district_code: str
     topics: list[str]
@@ -70,6 +148,7 @@ class Result(BaseModel):
 
 
 class State(TypedDict, total=False):
+    site: Site
     intent: IntentAudit
     ticket: ShanghaiTicket
     issues: list[Issue]
@@ -165,8 +244,14 @@ def build(index):
         t = s["ticket"]
         issues, audit = interpret(index, t.text)
         gaps = guard(index, t, issues)
+        site = resolve_site(t)
+        if site.status == "待核实":
+            gaps.append(
+                "请核实区与街镇是否匹配、街镇是否在名录内，以及地点是否涉及特殊管理区域。"
+            )
         query = t.text if audit.method != "bge-qwen" else f"{t.text} {issues[0].title}"
         return {
+            "site": site,
             "intent": audit,
             "issues": issues,
             "query": query,
@@ -178,7 +263,7 @@ def build(index):
             "trace": [
                 Event(
                     node="诉求解析",
-                    detail=f"{t.district} · {t.basis} · "
+                    detail=f"{t.district} · {t.basis} · 地点{site.status} · "
                     + ("、".join(i.title for i in issues) or "待确认")
                     + " · "
                     + audit.note,
@@ -368,6 +453,8 @@ def build(index):
         message = (s["issues"][0].tip if office else "") + "".join(gaps)
         trace = s["trace"] + [Event(node="综合判责", detail=message)]
         result = Result(
+            site=s["site"],
+            office_location=office.office_location if office else None,
             intent=s["intent"],
             district_code=DISTRICTS[t.district].code,
             topics=[i.title for i in s["issues"]],
@@ -448,6 +535,7 @@ def demo():
     return {
         **idx.register.model_dump(mode="json"),
         "regions": list(DISTRICTS),
+        "subdistricts": subdistricts(),
         "examples": read("examples") + ([read("voice")] if idx.resolver else []),
         "count": len(idx.docs),
         "filters": {
@@ -462,6 +550,9 @@ def demo():
             ),
         },
         "office_count": len(idx.offices),
+        "address_count": sum(
+            o.office_location is not None for o in idx.offices.values()
+        ),
         **idx.status(),
         "issues": [
             {"title": i.title, "basis": i.basis, "role": i.role} for i in idx.issues

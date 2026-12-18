@@ -16,6 +16,9 @@ client = TestClient(app)
 def sample(n, **changes):
     case = read("examples")[n]
     case.pop("label")
+    if "district" in changes or "basis" in changes:
+        case.pop("subdistrict")
+        case.pop("address")
     case.update(changes)
     return case
 
