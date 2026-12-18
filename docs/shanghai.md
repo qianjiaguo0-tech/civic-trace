@@ -28,7 +28,7 @@ for item in result["citations"]:
 | 方法与路径 | 输入 | 返回 |
 | --- | --- | --- |
 | GET /api/shanghai/demo | 无 | window_start、snapshot、code_source、districts、regions、count、office_count、issues、encoder、ranker、intent_parser、storage、snapshot_id、chunks、originals、parents、examples。部门可单独指定来源，否则继承区级出处。提交 examples 前删除 label |
-| GET /api/shanghai/search | q 为 2 至 800 字，district 为区全名，day 为 YYYY-MM-DD，limit 默认 10，范围 1 至 24 | 条款候选列表。按全国、上海和本区筛选。排除办理程序和部门名录。窗口外返回空列表。语义通道允许没有字面重合的候选，返回条款不代表可派单 |
+| GET /api/shanghai/search | q 为 2 至 800 字，district 为区全名，day 为 YYYY-MM-DD，limit 默认 10，范围 1 至 24 | 条款候选列表。按全国、上海和本区筛选。排除办理程序和部门名录。可选 role、department、business_category、policy_level。快照后到上海当日仅返回参考条目。语义通道允许没有字面重合的候选，返回条款不代表可派单 |
 | POST /api/shanghai/analyze | 下表中的标准工单，JSON 请求体 | Result。缺少业务证据返回 200 和人工核实提示。字段格式、区名、枚举、条数不符合契约返回 422 |
 
 | 字段 | 规则 |
@@ -73,7 +73,38 @@ flowchart LR
 | trace | 各节点按执行顺序追加说明，不包含隐式推理内容 |
 | result | judge 输出 Result，工作流结束 |
 
-首轮不传候选部门。原问和扩词分别做 BM25 与稠密召回，按条款去重，加权 RRF 融合并用上海成对排序模型精排。职责补查会扩展职责、管辖与例外条件，回看首轮高排名来源的兄弟条款。程序补查单独检索房管办理规范。两个节点最多各补查一次，整图最多三轮。缺口 ID 只用于检查证据是否齐全。规则未命中时数据库版可用本地 BGE-M3 与 Qwen3 复核候选，职责关联仍由受控规则约束。详见[数据库、训练和检索实测](retrieval.md)。
+首轮不限制候选部门。原问和扩词分别做 BM25 与稠密召回，按条款去重，加权 RRF 融合并用上海成对排序模型精排。职责补查会扩展职责、管辖与例外条件，回看首轮高排名来源的兄弟条款。程序补查单独检索房管办理规范。两个节点最多各补查一次，整图最多三轮。缺口 ID 只用于检查证据是否齐全。规则未命中时数据库版可用本地 BGE-M3 与 Qwen3 复核候选，职责关联仍由受控规则约束。详见[数据库、训练和检索实测](retrieval.md)。
+
+## 元数据筛选与增量更新
+
+工作台选择「按职责与分类查政策」，按当前工单的文字、区和受理日发起独立查询。筛选控件只影响该弹窗。以下请求的预期命中为 AIR4 和 AIR7，角色包含协同方向，不表示市场监管负责处理所有油烟投诉。
+
+```http
+GET /api/shanghai/search?q=餐饮油烟&district=浦东新区&day=2026-12-10&role=market&business_category=餐饮大气&policy_level=地方政府规章
+```
+
+- [标签表](../data/shanghai/metadata.json)与政策 ID 一一校验，district 为区级招生索引的公共标签。roles 是多值职责标签。夜间噪声处罚 NIGHT13 无明确实施主体，保留在不限定角色的检索中。住建、房管、城管等标签与已有的七种区级部门目录映射分开。仅带角色标签不会新增派单权限。
+- role、business_category 和 policy_level 支持同名参数重复，组内取并集，组间取交集。department 必须与本区名录全名或所列简称相符，按角色映射，与 role 取交集。未知取值返回 422，范围内无匹配返回空列表。/demo 的 filters 提供可选值。SQL 对 payload 的 JSONB 字段使用参数绑定，词法候选、向量候选、同源摘要与补查遵守相同条件。
+- /analyze 的 department 仍只代表原承办单位。首轮仅按识别出的事项生成偏好，不使用退单理由、预设部门或参考条款 ID 缩小召回范围。类别匹配加 0.08，角色有交集加 0.04。同类行政法规和地方性法规再加 0.018，部门规章和地方政府规章再加 0.012。其余不增分。文件层级仅用于小幅排序调整，不裁定法源效力冲突。metadata_boost 展示实际加分。单事项有确定方向且缺证据时，同一次回调中先按角色补查再跨角色回溯。房管专用程序查询同时限定办理类型、房管角色和退单分类。rounds[].queries[] 增加 filters 和 preferences。
+- 服务每次处理请求前检查本地目录、元数据、权重和原文缓存的内容摘要。变化后重新校验并加载，已开始的图执行保持原版本。pg-bge 使用事务与同库互斥锁创建快照，按模型摘要与完整切片文本复用旧向量，不删除旧版。首次升级实测复用 65 条，仅编码 3 条。embedded_on_load 与 reused_on_load 只统计该进程本次加载，复用已有完整快照时均为零。外部站点的法规变更仍需人工核对并更新本地登记，不能通过刷新快照自动认定政策有效。
+- snapshot 是人工维护的资料核对日。超过该日且不晚于上海当日，命中条目标记 reference_only，工单强制人工复核，不推荐部门。早于窗口起点或晚于可查询截止日 retrieval_through 则不召回。2026 年招生索引及市级招生文件限本年度。空有效期代表未录入单独限制。
+- [房管部门解读](https://shpt.gov.cn/fgj-zfbm/xwdt-fgj/20261209/975074.html)确认修改自 2026-11-01 施行。根据[上海人大公布的修改决定](https://m.thepaper.cn/newsDetail_forward_34104313)第二、三、五项，旧第四条变为第六条，旧第九、十条按新增三条换算为第十二、十三条。新增[修订版摘要](../data/shanghai/housing_2026.json)沿用逻辑 ID HOME4、HOME9、HOME10，实际条号读取 locator。旧版内部编号有 -2023 后缀，含原文的缓存只挂接到旧版。新条号按修正决定换算，未收录完整新版原文。困难负样本 v1 沿用冻结时的原始资料，不能当作现行法规清单。
+
+### 同一快照的合成题对照
+
+2026-12-18 在 pg-bge 模式运行原 100 题，受理日保持 2026-12-10，84 题范围内，16 题范围外。仅切换 Filters.boost 的返回值。两次都启用硬筛选和新补查。下表是首次检索，数据用于开发，不能据此推算真实业务准确率。
+
+| 模式 | 主条款第一 | Recall@5 | 前五证据集齐 | Recall@10 | 发起补查 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [加分为零](results/metadata-no-boost.json) | 65/84 | 97.62% | 80/84 | 100% | 4 |
+| [启用加分](results/metadata.json) | 65/84 | 98.21% | 81/84 | 100% | 3 |
+
+两次提供部门方向均为 71/84。范围外均为 0/16。重跑使用 `python -m civic.sh_eval`，对照可在同一环境运行以下独立进程。每次先保存 artifacts/pg-bge/metrics.json，避免被后续实验覆盖。
+
+```powershell
+$env:CIVIC_SH_PROFILE="pg-bge"
+python -c "from unittest.mock import patch; from civic.sh_eval import evaluate; patch('civic.sh_metadata.Filters.boost', return_value=0.0).start(); evaluate()"
+```
 
 ## 知识库与适用边界
 

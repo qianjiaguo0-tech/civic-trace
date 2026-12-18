@@ -3,7 +3,8 @@
 import re
 from datetime import date
 from functools import lru_cache
-from typing import Literal, TypedDict
+from threading import RLock
+from typing import Annotated, Literal, TypedDict
 
 from fastapi import APIRouter, HTTPException, Query
 from langgraph.graph import END, START, StateGraph
@@ -11,6 +12,7 @@ from pydantic import BaseModel
 
 from .sh_intent import IntentAudit, interpret
 from .sh_kb import (
+    DATA,
     DISTRICTS,
     PROCEDURE,
     Hit,
@@ -20,7 +22,9 @@ from .sh_kb import (
     clean,
     read,
 )
+from .sh_metadata import Category, Filters, Level, Role, preferences
 from .sh_rank import followup, rewrite
+from .sh_store import RAW, digest
 
 router = APIRouter(prefix="/api/shanghai", tags=["上海 · 公开资料试点"])
 
@@ -29,6 +33,8 @@ class QueryLog(BaseModel):
     label: str
     query: str
     added_ids: list[str]
+    filters: Filters = Filters()
+    preferences: Filters = Filters()
 
 
 class Round(BaseModel):
@@ -82,7 +88,11 @@ class State(TypedDict, total=False):
 def guard(index, t, issues):
     problems = []
     s = clean(t.text).replace("二〇二六年", "2026年").replace("二零二六年", "2026年")
-    if not index.covered(t.date):
+    if not index.covered(t.date) and index.searchable(t.date):
+        problems.append(
+            f"资料仅核对至 {index.register.snapshot}，后续条款仅供参考，请人工确认受理日版本。"
+        )
+    elif not index.covered(t.date):
         problems.append(
             f"受理日期超出已核对窗口 {index.register.window_start} 至 {index.register.snapshot}，请核实对应版本。"
         )
@@ -139,9 +149,15 @@ def guard(index, t, issues):
     return problems
 
 
-def references(s):
+def references(s, index):
     code = DISTRICTS[s["ticket"].district].code
-    return list(dict.fromkeys(key for i in s["issues"] for key in i.references(code)))
+    return list(
+        dict.fromkeys(
+            index.versioned_id(key, s["ticket"].date)
+            for i in s["issues"]
+            for key in i.references(code)
+        )
+    )
 
 
 def build(index):
@@ -177,15 +193,17 @@ def build(index):
         hits = s["hits"].copy()
         logs = []
         ranking = s.get("ranking", [])
+        signals = preferences(s["issues"])
         if initial:
             # The first search is global within jurisdiction. No department filter.
-            ranking = index.lookup(s["query"], t.district, t.date)
+            ranking = index.lookup(s["query"], t.district, t.date, prefer=signals)
             picked = ranking[:5]
             for h in picked:
                 hits[h.id] = h
             logs.append(
                 QueryLog(
                     label="原问与扩词并行",
+                    preferences=signals,
                     query=rewrite(s["query"]),
                     added_ids=[h.id for h in picked],
                 )
@@ -198,8 +216,36 @@ def build(index):
                 if procedure
                 else list(dict.fromkeys(h.parent_id for h in ranking[:3]))[:2]
             )
+            if not procedure and signals.roles and len(s["issues"]) == 1:
+                narrow = Filters(roles=signals.roles)
+                targeted = index.lookup(
+                    q, t.district, t.date, limit=5, filters=narrow, prefer=signals
+                )
+                extra = [h.id for h in targeted if h.id not in hits]
+                hits.update({h.id: h for h in targeted if h.id not in hits})
+                logs.append(
+                    QueryLog(
+                        label="定向补查职责",
+                        query=q,
+                        added_ids=extra,
+                        filters=narrow,
+                        preferences=signals,
+                    )
+                )
+            strict = (
+                Filters(roles=("housing",), categories=("退单程序",))
+                if procedure
+                else Filters()
+            )
             found = index.lookup(
-                q, t.district, t.date, limit=12, procedure=procedure, related=related
+                q,
+                t.district,
+                t.date,
+                limit=12,
+                procedure=procedure,
+                related=related,
+                filters=strict,
+                prefer=signals,
             )
             added = []
             for h in found:
@@ -211,6 +257,8 @@ def build(index):
                     label="程序核对" if procedure else "回溯高排名文件，补查职责与例外",
                     query=q,
                     added_ids=added,
+                    filters=strict,
+                    preferences=signals,
                 )
             )
         n = len(s["rounds"]) + 1
@@ -234,12 +282,12 @@ def build(index):
 
     def match(s):
         t = s["ticket"]
-        missing = [k for k in references(s) if k not in s["hits"]]
+        missing = [k for k in references(s, index) if k not in s["hits"]]
         gaps = list(s["gaps"])
         if (
             missing
             and s["request"] == "parse"
-            and index.covered(t.date)
+            and index.searchable(t.date)
             and len(s["issues"]) == 1
         ):
             return {
@@ -296,7 +344,7 @@ def build(index):
                     )
                 ],
             }
-        keys = references(s) + (list(PROCEDURE) if housing else [])
+        keys = references(s, index) + (list(PROCEDURE) if housing else [])
         citations = [s["hits"][key] for key in keys if key in s["hits"]]
         gaps = list(s["gaps"])
         office = s["office"]
@@ -357,10 +405,41 @@ def build(index):
     return graph.compile()
 
 
-@lru_cache
-def engine():
+_lock = RLock()
+
+
+def source_version():
+    paths = [
+        DATA / (name + ".json")
+        for name in (
+            "directory",
+            "issues",
+            "policies",
+            "metadata",
+            "housing_2026",
+            "school",
+            "ranker",
+            "semantic_ranker",
+            "sources",
+        )
+    ]
+    if RAW.exists():
+        paths.append(RAW)
+    return digest("".join(digest(p.read_text(encoding="utf8")) for p in paths))
+
+
+@lru_cache(maxsize=1)
+def _load(version):
     idx = ShanghaiIndex()
+    if source_version() != version:
+        raise RuntimeError("知识库在加载期间变化，请重试")
     return idx, build(idx)
+
+
+def engine():
+    # Bind one immutable index to an entire graph run, including all callbacks.
+    with _lock:
+        return _load(source_version())
 
 
 @router.get("/demo", summary="上海试点范围、各区部门来源和合成样例")
@@ -371,6 +450,17 @@ def demo():
         "regions": list(DISTRICTS),
         "examples": read("examples") + ([read("voice")] if idx.resolver else []),
         "count": len(idx.docs),
+        "filters": {
+            "roles": sorted(
+                {r for d in idx.docs if d.kind != "procedure" for r in d.roles}
+            ),
+            "categories": sorted(
+                {d.business_category for d in idx.docs if d.kind != "procedure"}
+            ),
+            "levels": sorted(
+                {d.policy_level for d in idx.docs if d.kind != "procedure"}
+            ),
+        },
         "office_count": len(idx.offices),
         **idx.status(),
         "issues": [
@@ -385,10 +475,43 @@ def search(
     district: str = Query(json_schema_extra={"enum": list(DISTRICTS)}),
     q: str = Query(min_length=2, max_length=800),
     limit: int = Query(10, ge=1, le=24),
+    role: Annotated[
+        list[Role] | None, Query(description="职责方向，可重复。含协同标签")
+    ] = None,
+    business_category: Annotated[
+        list[Category] | None, Query(description="业务分类，可重复")
+    ] = None,
+    policy_level: Annotated[
+        list[Level] | None, Query(description="文件类型或层级，可重复")
+    ] = None,
+    department: str | None = Query(
+        None,
+        min_length=2,
+        max_length=80,
+        description="本区名录中的部门名称，按角色筛选",
+    ),
 ) -> list[Hit]:
     if district not in DISTRICTS:
         raise HTTPException(422, "辖区不在上海目录中")
-    return engine()[0].lookup(q, district, day, limit=limit)
+    idx = engine()[0]
+    selected = set(role or ())
+    if department:
+        mapped = {
+            r
+            for (area, r), doc in idx.offices.items()
+            if area == district and doc.department == department
+        }
+        if not mapped:
+            raise HTTPException(422, "部门未列入本区名录")
+        selected = mapped & selected if selected else mapped
+        if not selected:
+            return []
+    strict = Filters(
+        roles=tuple(sorted(selected)),
+        categories=tuple(business_category or ()),
+        levels=tuple(policy_level or ()),
+    )
+    return idx.lookup(q, district, day, limit=limit, filters=strict)
 
 
 @router.post("/analyze", summary="上海标准工单研判，仅返回核实建议")

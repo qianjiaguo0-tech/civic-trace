@@ -274,6 +274,123 @@
               "default": 10,
               "title": "Limit"
             }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "environment",
+                      "construction",
+                      "market",
+                      "urban_management",
+                      "housing",
+                      "township",
+                      "transport",
+                      "water",
+                      "sanitation",
+                      "civil",
+                      "labor",
+                      "education"
+                    ],
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "职责方向，可重复。含协同标签",
+              "title": "Role"
+            },
+            "description": "职责方向，可重复。含协同标签"
+          },
+          {
+            "name": "business_category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "餐饮大气",
+                      "施工噪声",
+                      "生活垃圾",
+                      "养老备案",
+                      "住宅物业",
+                      "退单程序",
+                      "劳动监察",
+                      "消费维权",
+                      "小学招生"
+                    ],
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "业务分类，可重复",
+              "title": "Business Category"
+            },
+            "description": "业务分类，可重复"
+          },
+          {
+            "name": "policy_level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "行政法规",
+                      "地方性法规",
+                      "部门规章",
+                      "地方政府规章",
+                      "市级部门文件",
+                      "办理规范",
+                      "区级招生资料"
+                    ],
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "文件类型或层级，可重复",
+              "title": "Policy Level"
+            },
+            "description": "文件类型或层级，可重复"
+          },
+          {
+            "name": "department",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 80
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "本区名录中的部门名称，按角色筛选",
+              "title": "Department"
+            },
+            "description": "本区名录中的部门名称，按角色筛选"
           }
         ],
         "responses": {
@@ -765,6 +882,71 @@
         "title": "Evidence",
         "description": "一个带来源、有效期和原始检索分数的片段。"
       },
+      "Filters": {
+        "properties": {
+          "roles": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "environment",
+                "construction",
+                "market",
+                "urban_management",
+                "housing",
+                "township",
+                "transport",
+                "water",
+                "sanitation",
+                "civil",
+                "labor",
+                "education"
+              ]
+            },
+            "type": "array",
+            "title": "Roles",
+            "default": []
+          },
+          "categories": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "餐饮大气",
+                "施工噪声",
+                "生活垃圾",
+                "养老备案",
+                "住宅物业",
+                "退单程序",
+                "劳动监察",
+                "消费维权",
+                "小学招生"
+              ]
+            },
+            "type": "array",
+            "title": "Categories",
+            "default": []
+          },
+          "levels": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "行政法规",
+                "地方性法规",
+                "部门规章",
+                "地方政府规章",
+                "市级部门文件",
+                "办理规范",
+                "区级招生资料"
+              ]
+            },
+            "type": "array",
+            "title": "Levels",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Filters"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -879,6 +1061,104 @@
               }
             ],
             "title": "Role"
+          },
+          "roles": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "environment",
+                "construction",
+                "market",
+                "urban_management",
+                "housing",
+                "township",
+                "transport",
+                "water",
+                "sanitation",
+                "civil",
+                "labor",
+                "education"
+              ]
+            },
+            "type": "array",
+            "title": "Roles",
+            "default": []
+          },
+          "business_category": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "餐饮大气",
+                  "施工噪声",
+                  "生活垃圾",
+                  "养老备案",
+                  "住宅物业",
+                  "退单程序",
+                  "劳动监察",
+                  "消费维权",
+                  "小学招生"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Category"
+          },
+          "policy_level": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "行政法规",
+                  "地方性法规",
+                  "部门规章",
+                  "地方政府规章",
+                  "市级部门文件",
+                  "办理规范",
+                  "区级招生资料"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Level"
+          },
+          "previous_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Id"
+          },
+          "metadata_boost": {
+            "type": "number",
+            "title": "Metadata Boost",
+            "default": 0
+          },
+          "reference_only": {
+            "type": "boolean",
+            "title": "Reference Only",
+            "default": false
+          },
+          "snapshot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot"
           },
           "parent_id": {
             "anyOf": [
@@ -1081,6 +1361,22 @@
             },
             "type": "array",
             "title": "Added Ids"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/Filters",
+            "default": {
+              "roles": [],
+              "categories": [],
+              "levels": []
+            }
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Filters",
+            "default": {
+              "roles": [],
+              "categories": [],
+              "levels": []
+            }
           }
         },
         "type": "object",

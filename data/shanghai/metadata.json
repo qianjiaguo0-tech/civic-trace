@@ -1,0 +1,200 @@
+{
+  "AIR4": {
+    "policy_level": "地方政府规章",
+    "business_category": "餐饮大气",
+    "roles": [
+      "environment",
+      "market",
+      "construction",
+      "housing",
+      "urban_management"
+    ]
+  },
+  "AIR7": {
+    "policy_level": "地方政府规章",
+    "business_category": "餐饮大气",
+    "roles": [
+      "environment",
+      "market",
+      "township"
+    ]
+  },
+  "AIR9": {
+    "policy_level": "地方政府规章",
+    "business_category": "餐饮大气",
+    "roles": [
+      "environment"
+    ]
+  },
+  "AIR16": {
+    "policy_level": "地方政府规章",
+    "business_category": "餐饮大气",
+    "roles": [
+      "environment",
+      "township"
+    ]
+  },
+  "AIR18": {
+    "policy_level": "地方政府规章",
+    "business_category": "餐饮大气",
+    "roles": [
+      "environment"
+    ]
+  },
+  "NIGHT3": {
+    "policy_level": "市级部门文件",
+    "business_category": "施工噪声",
+    "roles": [
+      "environment"
+    ]
+  },
+  "NIGHT12": {
+    "policy_level": "市级部门文件",
+    "business_category": "施工噪声",
+    "roles": [
+      "environment",
+      "construction",
+      "transport",
+      "water"
+    ]
+  },
+  "NIGHT13": {
+    "policy_level": "市级部门文件",
+    "business_category": "施工噪声",
+    "roles": []
+  },
+  "WASTE3": {
+    "policy_level": "地方政府规章",
+    "business_category": "生活垃圾",
+    "roles": [
+      "sanitation"
+    ]
+  },
+  "WASTE11": {
+    "policy_level": "地方政府规章",
+    "business_category": "生活垃圾",
+    "roles": [
+      "sanitation"
+    ]
+  },
+  "WASTE21": {
+    "policy_level": "地方政府规章",
+    "business_category": "生活垃圾",
+    "roles": [
+      "sanitation"
+    ]
+  },
+  "WASTE23": {
+    "policy_level": "地方政府规章",
+    "business_category": "生活垃圾",
+    "roles": [
+      "sanitation"
+    ]
+  },
+  "CARE4": {
+    "policy_level": "市级部门文件",
+    "business_category": "养老备案",
+    "roles": [
+      "civil"
+    ]
+  },
+  "CARE10": {
+    "policy_level": "市级部门文件",
+    "business_category": "养老备案",
+    "roles": [
+      "civil"
+    ]
+  },
+  "HOME4": {
+    "policy_level": "地方性法规",
+    "business_category": "住宅物业",
+    "roles": [
+      "housing"
+    ]
+  },
+  "HOME9": {
+    "policy_level": "地方性法规",
+    "business_category": "住宅物业",
+    "roles": [
+      "housing"
+    ]
+  },
+  "HOME10": {
+    "policy_level": "地方性法规",
+    "business_category": "住宅物业",
+    "roles": [
+      "housing",
+      "township"
+    ]
+  },
+  "HOT2": {
+    "policy_level": "办理规范",
+    "business_category": "退单程序",
+    "roles": [
+      "housing"
+    ]
+  },
+  "HOT7": {
+    "policy_level": "办理规范",
+    "business_category": "退单程序",
+    "roles": [
+      "housing"
+    ]
+  },
+  "PAY11": {
+    "policy_level": "行政法规",
+    "business_category": "劳动监察",
+    "roles": [
+      "labor"
+    ]
+  },
+  "PAY13": {
+    "policy_level": "行政法规",
+    "business_category": "劳动监察",
+    "roles": [
+      "labor"
+    ]
+  },
+  "LAB4": {
+    "policy_level": "地方政府规章",
+    "business_category": "劳动监察",
+    "roles": [
+      "labor"
+    ]
+  },
+  "SHOP3": {
+    "policy_level": "部门规章",
+    "business_category": "消费维权",
+    "roles": [
+      "market"
+    ]
+  },
+  "SHOP13": {
+    "policy_level": "部门规章",
+    "business_category": "消费维权",
+    "roles": [
+      "market"
+    ]
+  },
+  "SHOP29": {
+    "policy_level": "部门规章",
+    "business_category": "消费维权",
+    "roles": [
+      "market"
+    ]
+  },
+  "EDU1": {
+    "policy_level": "市级部门文件",
+    "business_category": "小学招生",
+    "roles": [
+      "education"
+    ]
+  },
+  "district": {
+    "policy_level": "区级招生资料",
+    "business_category": "小学招生",
+    "roles": [
+      "education"
+    ]
+  }
+}

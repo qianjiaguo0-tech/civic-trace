@@ -125,7 +125,7 @@ def validate(rules, groups, excluded, districts):
 
 
 def load_data():
-    register, _, base, names = compile_register()
+    register, _, base, names = compile_register(historical=True)
     check(str(register.snapshot) == DAY, "review policy window after snapshot change")
     rules = read("rules", ROOT)
     excluded = read("abstain", ROOT)

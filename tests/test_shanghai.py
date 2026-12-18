@@ -57,7 +57,7 @@ def test_matrix(district, text, role, basis, anchor):
     "change",
     [
         {"date": "2026-08-14"},
-        {"date": "2026-12-17"},
+        {"date": "2099-12-17"},
         {"text": "餐馆没有油烟，是楼上空调太响"},
         {"text": "临港新片区餐馆油烟扰民"},
         {"text": "虹口区的饭店排放油烟"},
@@ -112,7 +112,7 @@ def test_apis():
     assert all(h["scope"] in {"上海市", "全国", "杨浦区"} for h in hits)
     assert (
         client.get(
-            "/api/shanghai/search", params={**params, "day": "2027-01-01"}
+            "/api/shanghai/search", params={**params, "day": "2099-01-01"}
         ).json()
         == []
     )

@@ -81,12 +81,14 @@ def test_no_preselected_id_in_callback(monkeypatch):
         {"ticket": ShanghaiTicket(text="投诉餐馆排油烟", district="徐汇区", date=DAY)}
     )["result"]
     assert result.manual and not result.department
-    assert len(captured) == 2
+    assert len(captured) == 3
+    assert captured[1][1]["filters"].roles == ("environment",)
+    assert not captured[2][1]["filters"].roles
     assert all(
         "only" not in kw and "AIR18" not in q and "第十八条" not in q
         for q, kw in captured
     )
-    assert captured[1][1]["related"]
+    assert captured[2][1]["related"]
 
 
 def test_store_restart_and_vector_dimension(monkeypatch):
@@ -108,11 +110,13 @@ def test_store_restart_and_vector_dimension(monkeypatch):
             (idx.store.version,),
         ).fetchone()
     assert n == len(idx.parts) and low == high == 1024
-    if "HOME4" in idx.articles:
+    if "HOME4-2023" in idx.articles:
         hit = next(
             h
-            for h in idx.lookup("区房屋行政管理部门 物业监督管理", "浦东新区", DAY)
-            if h.id == "HOME4"
+            for h in idx.lookup(
+                "区房屋行政管理部门 物业监督管理", "浦东新区", date(2026, 10, 31)
+            )
+            if h.id == "HOME4-2023"
         )
         assert hit.original and hit.context.startswith("第四条")
         assert len(hit.context) > len(hit.summary)

@@ -129,7 +129,13 @@ def pair_text(d):
 
 def fit(register, docs, issues):
     # One generated brief per issue and region. No benchmark queries in training.
-    corpus = [d for d in docs if d.kind not in ("directory", "procedure")]
+    corpus = [
+        d
+        for d in docs
+        if d.kind not in ("directory", "procedure")
+        and (not d.valid_from or d.valid_from <= register.snapshot)
+        and (not d.valid_until or d.valid_until >= register.snapshot)
+    ]
     index = HybridIndex(
         corpus, [d.source + " " + d.summary for d in corpus], sparse_only=True
     )

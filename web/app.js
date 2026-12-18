@@ -11,9 +11,41 @@ let demo, seq=0;
 function sourceLink(link,label){
   return '<a class="source" href="'+safe(link)+'" target="_blank" rel="noopener noreferrer">'+safe(label)+' ↗</a>';
 }
+const roles={environment:"生态环境",market:"市场监管",township:"街道乡镇",urban_management:"城管",construction:"住建",housing:"房管",sanitation:"绿化市容",civil:"民政",education:"教育",labor:"人社",transport:"交通",water:"水务"};
+const labelRoles=list=>(list||[]).map(x=>roles[x]||x).join("、");
+function policySearch(){
+  const ticket=ticketData();
+  if(!form.reportValidity())return;
+  const choices=(label,key,list,names={})=>'<label>'+label+'<select id="'+key+'"><option value="">全部</option>'+
+    list.map(x=>'<option value="'+safe(x)+'">'+safe(names[x]||x)+'</option>').join("")+'</select></label>';
+  const options=demo.filters;
+  document.querySelector("dialog h2").textContent="政策检索 · "+ticket.district;
+  $("report").innerHTML=hint(ticket.date+"　"+ticket.text)+hint("以下条件仅用于本次查询。多项条件取交集，职责标签包含协同部门。")+
+    '<div class="pair">'+choices("职责","filterRole",options.roles,roles)+choices("本区部门","filterOffice",demo.districts.find(d=>d.district===ticket.district).offices.map(o=>o.name))+'</div>'+
+    '<div class="pair">'+choices("业务分类","filterCategory",options.categories)+choices("文件层级","filterLevel",options.levels)+'</div>'+
+    '<button type="button" id="runSearch">检索政策</button><div aria-live="polite" id="found"></div>';
+  $("metrics").showModal();
+  const button=$("runSearch"),area=$("found");
+  button.onclick=async()=>{
+    const params=new URLSearchParams({q:ticket.text,district:ticket.district,day:ticket.date,limit:10});
+    for(const [name,id] of Object.entries({role:"filterRole",department:"filterOffice",business_category:"filterCategory",policy_level:"filterLevel"})){
+      if($(id).value)params.set(name,$(id).value);
+    }
+    button.disabled=true;area.textContent="检索中…";
+    try{
+      const resp=await fetch(api+"/search?"+params);
+      if(!resp.ok)throw Error();
+      const rows=await resp.json();
+      area.innerHTML=rows.length ? hint("按相关性显示 "+rows.length+" 条，最多 10 条。")+rows.map(d=>citeShanghai(d,1)).join(""):hint("无匹配条款。请检查受理日和筛选条件。");
+    }catch{area.textContent="检索失败，请检查输入和本地服务。"}finally{button.disabled=false;}
+  };
+  button.click();
+}
 function citeShanghai(d,round){
   const kind={policy:"政策摘要",district:"区级文件",directory:"部门名录",procedure:"办理规范"}[d.kind];
   return '<article><h3><span class="badge">'+kind+'</span>'+safe(d.source)+'</h3>'+
+    (d.reference_only?hint("仅供参考 · 快照核对至 "+d.snapshot):"")+
+    (d.policy_level?hint([d.policy_level,d.business_category,labelRoles(d.roles)||"职责待核"].join("　·　")):"")+
     '<p>'+safe(d.summary)+'</p><div class="sub">'+safe(d.scope)+'　·　'+safe(d.locator)+
     '　·　'+(round?'第 '+round+' 轮':'目录核验')+'　·　'+safe(d.id)+'</div>'+
     (d.context ? '<details><summary>'+ (d.original?'展开原文条款':'查看同一文件的已收录摘要')+'</summary>'+
@@ -22,6 +54,7 @@ function citeShanghai(d,round){
     sourceLink(d.url,'查看官方出处')+(d.pdf_url?'　'+sourceLink(d.pdf_url,'核验原文 PDF'):'')+'</article>';
 }
 function directory(){
+  document.querySelector("dialog h2").textContent="上海 · 部门与事项";
   const selected=form.elements.district.value;
   $("report").innerHTML=hint("按公开资料列示部门名称或简称。每区选取七个业务方向，合署挂牌分别映射。当前有 "+demo.originals+" 条已核对原文，其余为摘要或文件索引。")+
     '<select id="area" aria-label="查询部门所属区"></select><div id="offices"></div>'+
@@ -56,7 +89,7 @@ function setupShanghai(){
   stack.className="sub";
   stack.textContent=demo.storage+"　·　"+demo.encoder+"　·　"+demo.ranker;
   $("meta").appendChild(stack);
-  $("scope").innerHTML='<div class="sub">资料适用窗口　'+safe(demo.window_start)+' 至 '+safe(demo.snapshot)+'</div><button type="button" id="browse">查看本区部门与支持事项 ↗</button>';
+  $("scope").innerHTML='<div class="sub">资料核对窗口　'+safe(demo.window_start)+' 至 '+safe(demo.snapshot)+'</div><button type="button" id="browse">查看本区部门与支持事项 ↗</button>';
   $("extra").innerHTML='<div class="pair"><label>辖区依据<select name="basis">'+
     ["事发地","服务场所","用工地或单位住所","经营地或经营者住所","拟入学区","待确认"].map(x=>'<option>'+x+'</option>').join("")+
     '</select></label><label>工单来源<select name="channel"><option>普通</option><option>市房管局转派</option></select></label></div>';
@@ -66,6 +99,13 @@ function setupShanghai(){
   document.querySelector("footer").textContent="上海公开资料摘编 · 合成工单 · 仅供人工核实，未接入实际派单系统";
   $("bench").onclick=directory;
   $("browse").onclick=directory;
+  if(!snapshot && demo.filters){
+    const search=document.createElement("button");
+    search.type="button";search.textContent="按职责与分类查政策 ↗";
+    search.onclick=policySearch;
+    $("scope").appendChild(search);
+    if(demo.retrieval_through>demo.snapshot)$("scope").insertAdjacentHTML("beforeend",hint("核对日后至 "+demo.retrieval_through+" 可查参考资料，需人工确认。"));
+  }
   if(snapshot)for (const field of $("extra").querySelectorAll("select"))field.disabled=true;
 }
 const block = s=>'<section>'+s+'</section>';
@@ -82,6 +122,7 @@ function traceItem(t,i,rounds){
   const round=rounds.find(x=>x.round===t.round);
   const queries=round ? round.queries.map(q=>
     '<div class="lookup"><b>'+safe(q.label)+'</b>　'+safe(q.query)+
+    (sh && q.filters ? hint("限定职责　"+(labelRoles(q.filters.roles)||"不限")+"　·　偏好　"+(q.preferences.categories.join("、")||"无")):"")+
     '<div class="sub">'+(q.added_ids.length?"新增 "+q.added_ids.map(safe).join(" · "):"没有新增证据")+
     '</div></div>').join("") : "";
   const tag=t.action==="request"?'<span class="badge">请求补查</span>':"";
@@ -104,7 +145,7 @@ function render(r) {
     '</div><details><summary>查看原文与归属</summary><p>'+safe(d.parent)+'<br>'+safe(d.district)+' / '+safe(d.department)+'</p></details></article>').join("");
   const panels=[
     body||hint("暂无可共同支持判责的条款和清单，请先补充信息。"),
-    r.attempts ? hint("首轮查询　"+r.query)+(r.ranking.length ? table(["证据 ID","BM25","向量","RRF",sh?"综合分":"精排"],r.ranking.map(d=>[d.id,d.bm25,d.dense,d.rrf,d.score]))+
+    r.attempts ? hint("首轮查询　"+r.query)+(r.ranking.length ? table(["证据 ID","BM25","向量","RRF",...(sh?["元数据加分","综合分"]:["精排"])],r.ranking.map(d=>[d.id,d.bm25,d.dense,d.rrf,...(sh?[d.metadata_boost]:[]),d.score]))+
       hint(sh?"BM25 和向量列为名次，原问和扩词各自召回，加权 RRF 融合后精排。取前五条核对，缺项时回溯相关文件并重检。":"首轮最多展示 10 条，前 5 条用于职责匹配。补查结果见执行记录。BM25 和向量列为名次，精排分数不代表概率。") : hint("没有适用的候选条款。")) : hint("未触发检索。"),
     (sh&&r.intent ? hint(r.intent.note+(r.intent.similarity==null?"":"　语义相似度 "+safe(r.intent.similarity)+"，不代表准确率。")):"")+
     hint("检索轮数　"+r.attempts+"　·　"+(r.manual?"需人工复核":"建议供坐席核实"))+

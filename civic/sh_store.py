@@ -10,6 +10,7 @@ import httpx
 import numpy as np
 
 from .corpus import ROOT
+from .sh_metadata import UNFILTERED
 
 RAW = ROOT / "artifacts" / "articles.json"
 OLLAMA = "http://127.0.0.1:11434/api"
@@ -86,6 +87,8 @@ def read_articles(docs):
     result = {}
     for key, row in json.loads(RAW.read_text(encoding="utf8")).items():
         d = by_id[key]
+        if d.previous_id and row["url"] != d.url:
+            d = by_id[d.previous_id]
         if (
             row["url"] != d.url
             or row["locator"] != d.locator
@@ -95,7 +98,7 @@ def read_articles(docs):
         source = manifest.get(row.get("anchor"))
         if source and row.get("file_sha256") == source["sha256"]:
             d.pdf_url = source["url"]
-        result[key] = row["article"]
+        result[d.id] = row["article"]
     return result
 
 
@@ -150,6 +153,8 @@ class PgBGE:
             + json.dumps(articles, sort_keys=True)
             + "".join(p.id + p.text for p in parts)
         )
+        self.embedded = 0
+        self.reused = 0
         with connect() as conn:
             conn.execute("SELECT pg_advisory_xact_lock(30751601)")
             conn.execute(DDL)
@@ -220,6 +225,30 @@ class PgBGE:
                 for d in docs
             ],
         )
+        # Snapshot rows stay immutable. Reuse by exact encoder digest and text,
+        # even if a revision changes the evidence ID or the metadata.
+        copied = conn.execute(
+            """
+            INSERT INTO civic_chunks(version,cid,eid,content,embedding)
+            SELECT %s,p.cid,p.eid,p.content,prior.embedding
+            FROM unnest(%s::text[],%s::text[],%s::text[]) p(cid,eid,content)
+            JOIN LATERAL (
+                SELECT c.embedding FROM civic_chunks c JOIN civic_snapshots s USING(version)
+                WHERE s.model=%s AND c.content=p.content AND c.version<>%s
+                ORDER BY s.created_at DESC,c.version,c.cid LIMIT 1
+            ) prior ON true RETURNING cid""",
+            (
+                v,
+                [p.id for p in parts],
+                [p.eid for p in parts],
+                [p.text for p in parts],
+                model,
+                v,
+            ),
+        ).fetchall()
+        reused = {r[0] for r in copied}
+        parts = [p for p in parts if p.id not in reused]
+        self.reused, self.embedded = len(reused), len(parts)
         for i in range(0, len(parts), 16):
             block = parts[i : i + 16]
             matrix = self.embed([p.text for p in block])
@@ -231,7 +260,8 @@ class PgBGE:
                 ],
             )
 
-    def nearest(self, texts, region, day, procedure):
+    def nearest(self, texts, region, day, procedure, filters=UNFILTERED):
+        clause, values = filters.sql()
         # Exact scan is appropriate for the small filtered pool. Enforce scope in SQL too.
         batches = []
         vectors = self.embed(texts)
@@ -244,8 +274,10 @@ class PgBGE:
                     WHERE version=%s AND scope IN ('全国','上海市',%s)
                     AND (starts IS NULL OR starts<=%s) AND (ends IS NULL OR ends>=%s)
                     AND (kind='procedure')=%s
-                    ORDER BY similarity DESC,cid""",
-                    (vector(x), self.version, region, day, day, procedure),
+                    """
+                    + clause
+                    + " ORDER BY similarity DESC,cid",
+                    (vector(x), self.version, region, day, day, procedure, *values),
                 )
                 batches.append({r[0]: float(r[1]) for r in rows if r[1] > 0})
         return batches

@@ -155,3 +155,9 @@ Content-Type: application/json
   "department": "",
   "channel": "普通"
 }
+
+### 多条件交集
+GET {{host}}/search?q=餐饮油烟&district=浦东新区&day=2026-12-10&role=market&business_category=餐饮大气&policy_level=地方政府规章
+
+### 显式部门
+GET {{host}}/search?q=餐饮项目选址&district=杨浦区&day=2026-12-18&department=杨浦区市场监督管理局&business_category=餐饮大气

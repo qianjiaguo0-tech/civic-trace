@@ -2,6 +2,8 @@
 
 入口为 [ShanghaiIndex](../civic/sh_kb.py)、[存储适配器](../civic/sh_store.py)、[LangGraph](../civic/shanghai.py)、[训练脚本](../civic/sh_rank.py)。使用合成输入。建议只在本机运行。
 
+最新[元数据筛选与增量检索对照](shanghai.md#元数据筛选与增量更新)单独评估。下文旧版本的数字以当时的代码和快照为准。
+
 ## 1.4 版 · 口语识别与排序实测
 
 先在工作台点「口语来电」，或向 /api/shanghai/analyze 提交[这张合成工单](examples/shanghai-voice.json)。该样例出自开发题，展示“快餐铺排风口让窗台积油”如何被识别为餐饮油烟问题。点击「执行记录」查看原话、候选核验说明和证据链。
@@ -93,9 +95,9 @@ SELECT version, count(*) AS vectors, min(vector_dims(embedding)) AS dims
 FROM civic_chunks GROUP BY version;
 ```
 
-当前快照含 112 条部门记录、24 条政策摘要、2 条程序摘要、16 条区级文件索引。42 个摘要向量，加上 23 个原文片段，共 65 个 1024 维向量。通过 [SHA-256 来源表](../data/shanghai/sources.json) 导入[住宅物业规定](https://static.shcn.gov.cn/cncms/2024/01/08/6bb70b03-bbcd-4cf5-b413-42d13561d2f0.pdf#page=4)第四、九、十条、[劳动保障监察条例](https://xzfg.moj.gov.cn/law/download?LawID=128&t=1794542833478&type=pdf)第十一、十三条、[市场监督管理投诉举报处理办法](https://www.jingyuan.gov.cn/cms_files/filemanager/947189616/attach/20263/4f8abef090cc455e8d4b344e6fd2b7e0.pdf?fileName=%E5%B8%82%E5%9C%BA%E7%9B%91%E7%9D%A3%E7%AE%A1%E7%90%86%E6%8A%95%E8%AF%89%E4%B8%BE%E6%8A%A5%E5%A4%84%E7%90%86%E5%8A%9E%E6%B3%95.pdf)第三、十三、二十九条。第十一条的定位指向其中第六项，展示时保留整条。其余 34 条是摘要或索引。运行 `python -m civic.sh_import --all` 验证全部登记源，整批成功后才替换原文缓存，失败时沿用原缓存。
+当前快照含 112 条部门记录、27 条政策摘要（含 3 条历史版）、2 条程序摘要、16 条区级文件索引。45 个摘要向量，加上 23 个原文片段，共 68 个 1024 维向量。通过 [SHA-256 来源表](../data/shanghai/sources.json) 导入[住宅物业规定](https://static.shcn.gov.cn/cncms/2024/01/08/6bb70b03-bbcd-4cf5-b413-42d13561d2f0.pdf#page=4)第四、九、十条、[劳动保障监察条例](https://xzfg.moj.gov.cn/law/download?LawID=128&t=1794542833478&type=pdf)第十一、十三条、[市场监督管理投诉举报处理办法](https://www.jingyuan.gov.cn/cms_files/filemanager/947189616/attach/20263/4f8abef090cc455e8d4b344e6fd2b7e0.pdf?fileName=%E5%B8%82%E5%9C%BA%E7%9B%91%E7%9D%A3%E7%AE%A1%E7%90%86%E6%8A%95%E8%AF%89%E4%B8%BE%E6%8A%A5%E5%A4%84%E7%90%86%E5%8A%9E%E6%B3%95.pdf)第三、十三、二十九条。第十一条的定位指向其中第六项，展示时保留整条。其中住宅物业原文仅限 2026-10-31 及以前的覆盖日期。其余 37 条是摘要或索引。运行 `python -m civic.sh_import --all` 验证全部登记源，整批成功后才替换原文缓存，失败时沿用原缓存。
 
-[导入器](../civic/sh_import.py) 支持带清晰条号边界的 PDF 和 HTML。默认校验上述 PDF 的 SHA-256，仅提取已登记的条款。导入其他文件时先由维护者核对版本、条号、内容与哈希，再执行 `python -m civic.sh_import --file 本地文件 --anchor AIR4 --sha256 已核验哈希`。标题不符、重复条号或缺少下一条边界会停止。非条号文件需要专门处理。更新后重启服务以构建新快照。
+[导入器](../civic/sh_import.py) 支持带清晰条号边界的 PDF 和 HTML。默认校验上述 PDF 的 SHA-256，仅提取已登记的条款。导入其他文件时先由维护者核对版本、条号、内容与哈希，再执行 `python -m civic.sh_import --file 本地文件 --anchor AIR4 --sha256 已核验哈希`。标题不符、重复条号或缺少下一条边界会停止。非条号文件需要专门处理。更新本地文件后，下次请求自动校验并加载新快照。
 
 ### 排名与训练
 
