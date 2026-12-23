@@ -359,8 +359,11 @@ class ShanghaiIndex:
         )
         self.weights = np.asarray(read("ranker")["weights"])
         self.semantic = None
-        if self.store and os.getenv("CIVIC_SH_RANK", "semantic") == "semantic":
-            self.semantic = read("semantic_ranker")
+        rank = os.getenv("CIVIC_SH_RANK", "boundary")
+        if self.store and rank not in {"boundary", "semantic", "pairwise"}:
+            raise ValueError("CIVIC_SH_RANK must be boundary, semantic or pairwise")
+        if self.store and rank in ("semantic", "boundary"):
+            self.semantic = read(f"{rank}_ranker")
         self.cross = None
         if model := os.getenv("CIVIC_SH_CROSS"):
             from .neural import CrossScorer
@@ -368,14 +371,22 @@ class ShanghaiIndex:
             self.cross = CrossScorer(model)
 
     def status(self):
+        ranker = "Shanghai Pairwise"
+        if self.semantic:
+            ranker = "BGE + MLP"
+            if self.semantic.get("train_pairs"):
+                ranker += " · 职责边界实验（合成未双审）"
+        if self.cross:
+            ranker = "Cross-Encoder"
         return {
             "retrieval_through": max(self.register.snapshot, today()).isoformat(),
             "storage": "PostgreSQL + pgvector" if self.store else "JSON + RAM",
             "encoder": self.encoder,
             "intent_parser": "规则 + BGE-M3 + Qwen3" if self.resolver else "规则",
-            "ranker": "Cross-Encoder"
-            if self.cross
-            else ("BGE + MLP" if self.semantic else "Shanghai Pairwise"),
+            "ranker": ranker,
+            "boundary_training_pairs": self.semantic.get("train_pairs", 0)
+            if self.semantic and not self.cross
+            else 0,
             "snapshot_id": self.store.version if self.store else "offline",
             "chunks": len(self.parts),
             "embedded_on_load": self.store.embedded if self.store else 0,

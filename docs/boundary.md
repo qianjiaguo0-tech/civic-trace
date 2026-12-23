@@ -6,6 +6,31 @@
 
 **状态为合成候选，已双审发布 0 对。** 无内部工单、真实判责、法务签字或运营验收。当前 16 个区各对应一个场景组，区名是提供的业务地。区级差异没有全面核验。不能把 16 个区理解成 16 套完整权责清单。2026-12-16 为本次实验观察日，其他日期需重新核实效力和适用范围。
 
+## 职责边界精排实验
+
+[训练程序](../civic/sh_boundary_train.py)先校验分组、来源和样本摘要。只用 [train 的 228 对](results/boundary-v1/train.candidates.jsonl)更新 9 → 12 → 1 MLP 的权重，初始化来自 1,696 对旧样本训练出的 [基础 MLP](../data/shanghai/semantic_ranker.json)。保持 BGE-M3 冻结。单条样本由问题、目标段落和竞争段落构成。输入只用工单正文改写后的词项特征、区和日期特征、BGE-M3 摘要余弦相似度。标签、原因和触发词不传给打分器。异区诊断和隔离样本不进入训练。
+
+使用成对逻辑损失，并惩罚参数偏离基础权重的幅度。学习率 0.02、0.1、0.25，正则系数 0.001、0.01、0.1，步数 20、100、300。仅在 45 对开发候选上选择参数，先最大化原 RRF 前十重排后的 MRR@10，再按成对正确数、较低损失打破平局。本轮选中 0.25、0.001、300。测试集的 17 条查询对应 50 对，选完参数才计算测试指标。
+
+| 指标 | 原 MLP | 边界 MLP |
+|---|---:|---:|
+| 边界测试集正例高于负例 | 50/50 | 50/50 |
+| 边界测试集成对损失 | 0.10879 | 0.02613 |
+| 边界测试集原前十重排后主条款第一 | 15/17 | 15/17 |
+| 工作台常规题主条款第一 | 65/84 | 66/84 |
+| 工作台挑战题主条款第一 | 16/24 | 16/24 |
+| 工作台挑战题 Recall@5 | 98.96% | 97.92% |
+
+前十中还包含未被选作负例的其他政策，成对全对仍可能有其他政策排在主条款前。[边界报告](results/boundary-v1/comparison.json)评估固定候选池内的独立精排。[工作台报告](results/boundary-v1/workbench.json)用同一 pgvector 快照跑两次完整工作流，包括 RRF 和元数据加分。132 题推荐部门没有变化，24 条范围外均未推荐。挑战题中一条餐饮选址咨询的 AIR4 掉出前五。合成小样本结果不足以证明整体排序或实际派单准确率提升。
+
+### 复现
+
+从项目根目录运行 `python -m civic.sh_boundary_train`。默认读取冻结的 [BGE-M3 余弦分数](results/boundary-v1/boundary_cosine.json)，输出到 `artifacts/boundary-training/`。如需重算向量，使用原模型版本和本机 Ollama，运行 `python -m civic.sh_boundary_train --refresh --output artifacts/recomputed`，选择新的输出目录。复现命令不会覆盖仓库权重。
+
+项目 pg-bge 演示加载本次生成的 [boundary_ranker.json](../data/shanghai/boundary_ranker.json)，界面注明合成未双审。用 `CIVIC_SH_RANK=semantic` 切换回基础 MLP，`pairwise` 切回线性模型，修改环境变量后重启服务。外部 `CIVIC_SH_CROSS` 仍优先。离线模式不加载神经网络。配好工作台依赖、原文、数据库和模型后运行 `python -m civic.sh_boundary_eval` 可对照两份仓库权重。报告写入 `artifacts/boundary-training/workbench.json`。
+
+本实验仅使用标记为 `synthetic_unreviewed` 的冻结合成数据。保留原有双审发布流程及 Cross-Encoder 训练入口的校验，不生成任何审核签名，没有微调预训练 Cross-Encoder。
+
 ## 可核对的失败案例
 
 普陀区住宅工地来电先提及夜间证明的核发，再问谁对住建主管项目的连续施工工序必要性出具意见。融合排序把核发段排到第 1，目标意见段排到第 2。两段都来自[夜间作业证明管理办法](https://www.shanghai.gov.cn/gwk/search/content/88c480e139424317a6c7f0ac63502d16)第十二条，负例只限核发段。一般的噪声处罚问题需要补充依据。

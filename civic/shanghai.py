@@ -507,6 +507,7 @@ def source_version():
             "school",
             "ranker",
             "semantic_ranker",
+            "boundary_ranker",
             "sources",
         )
     ]

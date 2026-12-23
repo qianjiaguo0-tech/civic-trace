@@ -109,6 +109,8 @@ GET /api/shanghai/search?q=餐饮油烟&district=浦东新区&day=2026-12-10&rol
 
 ### 同一快照的合成题对照
 
+本节保留原 MLP 的历史实验。复现时请显式设置 `CIVIC_SH_RANK=semantic`。当前 pg-bge 演示默认启用[职责边界模型](boundary.md)，`GET /api/shanghai/demo` 的 `ranker` 和 `boundary_training_pairs` 可核对实际模型和训练对数。
+
 2026-12-18 在 pg-bge 模式运行原 100 题，受理日保持 2026-12-10，84 题范围内，16 题范围外。仅切换 Filters.boost 的返回值。两次都启用硬筛选和新补查。下表是首次检索，数据用于开发，不能据此推算真实业务准确率。
 
 | 模式 | 主条款第一 | Recall@5 | 前五证据集齐 | Recall@10 | 发起补查 |

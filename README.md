@@ -8,7 +8,9 @@
 
 [职责边界困难负样本实验](docs/boundary.md) · [下载离线复核页](docs/results/boundary-v1/index.html) · [运行报告](docs/results/boundary-v1/report.json)
 
-生态环境、城管及街镇、市场监管、住建四个方向共 102 条合成查询，检出 323 对待复核候选，15 对出现负例排名领先。实验独立于工作台。
+上海 pg-bge 演示默认使用[职责边界 MLP](data/shanghai/boundary_ranker.json)。先用 1,696 对旧样本训练基础模型，再用 228 对合成边界样本更新权重，45 对选参数，50 对测试。样本尚未双审。可查看[训练代码](civic/sh_boundary_train.py)、[27 组参数与测试结果](docs/results/boundary-v1/comparison.json)及[工作台同快照对照](docs/results/boundary-v1/workbench.json)。
+
+运行 `python -m civic.sh_boundary_train` 可离线复现第二阶段。测试集主条款第一仍为 15/17。工作台常规题主条款第一由 65/84 增到 66/84，挑战集 Recall@5 由 98.96% 降至 97.92%。这些数据只用于演示和开发。设 `CIVIC_SH_RANK=semantic` 后重启可回到原 MLP。
 
 [工作台](http://127.0.0.1:8756/) · [上海 Agent 的 State、接口与数据维护](docs/shanghai.md) · [标准工单](docs/examples/shanghai-ticket.json) · [政策与条款](data/shanghai/policies.json) · [16 区部门出处](data/shanghai/directory.json)
 

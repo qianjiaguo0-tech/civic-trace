@@ -28,6 +28,8 @@
 
 ### 训练和对照
 
+当前 pg-bge 演示默认用 [职责边界二阶段模型](boundary.md)。下方 1,696 对实验对应基础 MLP。复现历史基线时先设 `$env:CIVIC_SH_RANK="semantic"`。离线模式仍使用线性排序器。
+
 数据库模式加载 [9 → 12 → 1 的小型排序网络](../civic/sh_semantic.py)。保留 BGE-M3 编码器权重不变，在原 8 个特征中加入摘要的向量余弦相似度，使用同一批 1,696 组困难样本对训练。模型文件在 [semantic_ranker.json](../data/shanghai/semantic_ranker.json)。BGE-Reranker-v2-m3 未进行微调。执行以下命令需先启动数据库与 Ollama，准备好 bge-m3、qwen3:4b 和原文。
 
 ```powershell

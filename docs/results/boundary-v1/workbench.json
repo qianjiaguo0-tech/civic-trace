@@ -1,0 +1,153 @@
+{
+  "base": {
+    "runtime": {
+      "retrieval_through": "2026-12-23",
+      "storage": "PostgreSQL + pgvector",
+      "encoder": "Ollama · BGE-M3",
+      "intent_parser": "规则 + BGE-M3 + Qwen3",
+      "ranker": "BGE + MLP",
+      "boundary_training_pairs": 0,
+      "snapshot_id": "846e48e64eb83b5e022f4931c4a5c6ad343297fb74d667f05fb6e6ca7b53c47e",
+      "chunks": 68,
+      "embedded_on_load": 0,
+      "reused_on_load": 0,
+      "originals": 8,
+      "parents": 27
+    },
+    "weights": "e4ed1f03d278a5f52de388b0cefe5f06ede765a3f1609d4b73c1073f7fd2e120",
+    "benchmark": {
+      "n": 84,
+      "main_hits@1": 65,
+      "main_hits@10": 84,
+      "main_MRR@10": 0.8779761904761905,
+      "macro_recall@5": 0.9821428571428571,
+      "macro_recall@10": 1.0,
+      "complete@5": 81,
+      "complete@10": 84,
+      "supplement": 3,
+      "all_hits": 84,
+      "suggested": 71,
+      "out": 16,
+      "out_suggested": 0
+    },
+    "challenge": {
+      "n": 24,
+      "main_hits@1": 16,
+      "main_hits@10": 24,
+      "main_MRR@10": 0.8194444444444444,
+      "macro_recall@5": 0.9895833333333334,
+      "macro_recall@10": 1.0,
+      "complete@5": 23,
+      "complete@10": 24,
+      "supplement": 1,
+      "all_hits": 24,
+      "suggested": 20,
+      "out": 8,
+      "out_suggested": 0
+    }
+  },
+  "boundary": {
+    "runtime": {
+      "retrieval_through": "2026-12-23",
+      "storage": "PostgreSQL + pgvector",
+      "encoder": "Ollama · BGE-M3",
+      "intent_parser": "规则 + BGE-M3 + Qwen3",
+      "ranker": "BGE + MLP · 职责边界实验（合成未双审）",
+      "boundary_training_pairs": 228,
+      "snapshot_id": "846e48e64eb83b5e022f4931c4a5c6ad343297fb74d667f05fb6e6ca7b53c47e",
+      "chunks": 68,
+      "embedded_on_load": 0,
+      "reused_on_load": 0,
+      "originals": 8,
+      "parents": 27
+    },
+    "weights": "7b454755007e49a3b1f008d6b6a692f41da08436ecce102aaa2522463810d03a",
+    "benchmark": {
+      "n": 84,
+      "main_hits@1": 66,
+      "main_hits@10": 84,
+      "main_MRR@10": 0.8839285714285714,
+      "macro_recall@5": 0.9821428571428571,
+      "macro_recall@10": 1.0,
+      "complete@5": 81,
+      "complete@10": 84,
+      "supplement": 3,
+      "all_hits": 84,
+      "suggested": 71,
+      "out": 16,
+      "out_suggested": 0
+    },
+    "challenge": {
+      "n": 24,
+      "main_hits@1": 16,
+      "main_hits@10": 24,
+      "main_MRR@10": 0.8194444444444444,
+      "macro_recall@5": 0.9791666666666666,
+      "macro_recall@10": 1.0,
+      "complete@5": 23,
+      "complete@10": 24,
+      "supplement": 1,
+      "all_hits": 24,
+      "suggested": 20,
+      "out": 8,
+      "out_suggested": 0
+    }
+  },
+  "differences": [
+    {
+      "text": "餐饮商家的烟道一直往外冒油烟，如何投诉",
+      "main": "AIR18",
+      "old": [
+        "AIR9",
+        "AIR18",
+        "AIR16",
+        "AIR4",
+        "SHOP13"
+      ],
+      "new": [
+        "AIR18",
+        "AIR9",
+        "AIR16",
+        "AIR4",
+        "SHOP13"
+      ]
+    },
+    {
+      "text": "饭店后厨排烟管直冲居民楼，请问哪个单位能受理投诉",
+      "main": "AIR18",
+      "old": [
+        "AIR18",
+        "AIR9",
+        "AIR16",
+        "SHOP29",
+        "SHOP13"
+      ],
+      "new": [
+        "AIR18",
+        "AIR9",
+        "AIR16",
+        "SHOP29",
+        "AIR4"
+      ]
+    },
+    {
+      "text": "想在公寓楼下租个铺子卖炒饭，准备签约前问问这里有没有限制",
+      "main": "AIR7",
+      "old": [
+        "AIR7",
+        "AIR9",
+        "AIR16",
+        "AIR18",
+        "AIR4"
+      ],
+      "new": [
+        "AIR7",
+        "AIR9",
+        "AIR16",
+        "AIR18",
+        "HOME9"
+      ]
+    }
+  ],
+  "department_changes": 0
+}
